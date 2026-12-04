@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timaci × GoHighLevel: Integration Spec</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#FF6B12;--magenta:#D6246E;--violet:#8E1F8C;--plum:#5A0E55;--black:#0E0B0D;--ink:#24101F;--soft:#FAF7F9;--line:#EEE6EC;--muted:#7A6875;
+--grad:linear-gradient(120deg,#FF6B12 0%,#D6246E 55%,#8E1F8C 100%);--d:'Nunito',sans-serif;--b:'DM Sans',sans-serif;--m:'DM Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--ink);font-family:var(--b);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.top{background:var(--black);color:#fff;padding:16px 48px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5}
+.top img{height:30px}
+.top b{font-family:var(--d);font-weight:800;font-size:18px}.top b span{color:#FF8A2B}
+.top em{margin-left:auto;font-style:normal;font-family:var(--m);font-size:12px;color:rgba(255,255,255,.55)}
+.gl{height:4px;background:var(--grad)}
+.layout{display:grid;grid-template-columns:240px 1fr;gap:48px;max-width:1280px;margin:0 auto;padding:48px 48px 120px}
+.toc{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:1px;font-size:13.5px}
+.toc .k{font-family:var(--d);font-weight:800;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.toc a{color:var(--ink);text-decoration:none;padding:5px 10px;border-radius:7px;display:flex;gap:10px}
+.toc a span{font-family:var(--m);font-size:11px;color:var(--orange);padding-top:2px;min-width:18px}
+.toc a:hover{background:var(--soft)}
+main{min-width:0}
+.eb{font-family:var(--d);font-weight:800;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--orange)}
+h1{font-family:var(--d);font-weight:900;font-size:clamp(36px,4.6vw,58px);line-height:1;letter-spacing:-.025em;margin:14px 0 18px}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:var(--d);font-weight:900;font-size:30px;line-height:1.1;letter-spacing:-.015em;margin-bottom:6px}
+h3{font-family:var(--d);font-weight:800;font-size:18px;margin:26px 0 10px}
+h4{font-family:var(--d);font-weight:800;font-size:15.5px;margin:0 0 4px}
+p{text-wrap:pretty;margin:8px 0}
+.lede{font-size:17.5px;color:var(--muted);max-width:760px}
+section{margin-top:72px;scroll-margin-top:90px}
+.sh{display:flex;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding-top:20px;margin-bottom:16px}
+.sh .n{font-family:var(--m);font-size:13px;color:var(--orange)}
+.muted{color:var(--muted)}
+code,.mono{font-family:var(--m);font-size:12.5px}
+code{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:1px 5px;white-space:nowrap}
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px;margin:12px 0}
+th{background:var(--soft);font-family:var(--d);font-weight:800;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:left;padding:11px 14px;vertical-align:bottom}
+td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+td b{font-weight:600}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
+.meta div{padding:14px 18px;border-right:1px solid var(--line)}
+.meta div:last-child{border:none}
+.meta span{display:block;font-family:var(--d);font-weight:800;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.meta b{font-family:var(--d);font-weight:800;font-size:15px}
+.arch{display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr;align-items:stretch;margin:20px 0}
+.sys{border:1.5px solid var(--line);border-radius:16px;padding:18px}
+.sys.k{border-color:var(--black)}
+.sys .t{font-family:var(--d);font-weight:900;font-size:19px}
+.sys .r{font-family:var(--d);font-weight:800;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+.sys ul{margin-top:8px;padding-left:16px;font-size:13.5px;color:var(--muted)}
+.arr{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--m);font-size:10.5px;color:var(--muted);text-align:center;gap:4px}
+.arr i{font-style:normal;font-size:20px;color:var(--orange)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 4px}
+.flow span{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:600;background:#fff}
+.flow span.e{background:var(--black);color:#fff;border-color:var(--black)}
+.flow i{font-style:normal;color:var(--orange)}
+.wf{border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
+.wf-h{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 18px;background:var(--soft)}
+.wf-id{font-family:var(--m);font-size:12px;background:var(--black);color:#fff;border-radius:7px;padding:3px 8px}
+.wf-h h4{margin:0}
+.wf-acc{font-family:var(--d);font-weight:800;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.wf-b{padding:14px 18px;display:grid;grid-template-columns:120px 1fr;gap:6px 16px;font-size:13.5px}
+.wf-b .l{font-family:var(--d);font-weight:800;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);padding-top:3px}
+.wf-b ol{padding-left:18px}
+.wf-b li{margin:3px 0}
+.note{border:1.5px dashed #E8C9B4;background:#FFF8F2;border-radius:12px;padding:12px 16px;font-size:13.5px;color:#7A3A0F;margin:14px 0}
+.note b{font-family:var(--d);font-weight:800}
+.warn{border-left:4px solid var(--magenta);background:#FFF7FA;border-radius:0 12px 12px 0;padding:12px 16px;font-size:13.5px;margin:14px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.box ul,.list{padding-left:18px;font-size:14px}
+.box li,.list li{margin:4px 0}
+.chk{list-style:none;padding:0;columns:2;column-gap:28px;font-size:13.5px}
+.chk li{break-inside:avoid;padding:6px 0 6px 28px;position:relative;border-bottom:1px dashed var(--line)}
+.chk li::before{content:"";position:absolute;left:0;top:9px;width:15px;height:15px;border:1.5px solid #CDBFC9;border-radius:4px}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ph .box{position:relative}
+.ph .box .n{font-family:var(--d);font-weight:900;font-size:34px;color:var(--orange);line-height:1}
+.tag{display:inline-block;font-family:var(--m);font-size:11.5px;background:#FFEFE4;color:#B4450C;border-radius:6px;padding:1px 7px;margin:2px 2px 2px 0}
+.tag.k{background:#F1E9EF;color:var(--plum)}
+@media (max-width:980px){.layout{grid-template-columns:1fr;padding:32px 20px 80px}.toc{display:none}.arch{grid-template-columns:1fr}.arr{transform:rotate(90deg);height:40px}.two,.ph{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}.chk{columns:1}.wf-b{grid-template-columns:1fr}}
+@media print{.top{position:static;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toc{display:none}.layout{grid-template-columns:1fr;padding:24px}section{break-inside:auto}.wf,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="top"><img src="assets/mark-white.png" alt=""><b>timaci<span>.pro</span></b><em>Integration Spec · v1.0 · Dec 3, 2026</em></div>
+<div class="gl"></div>
+<div class="layout">
+<nav class="toc">
+  <div class="k">Contents</div>
+  <a href="#s1"><span>01</span>Overview & goals</a>
+  <a href="#s2"><span>02</span>Architecture</a>
+  <a href="#s3"><span>03</span>Account structure</a>
+  <a href="#s4"><span>04</span>Pipelines</a>
+  <a href="#s5"><span>05</span>Custom fields & values</a>
+  <a href="#s6"><span>06</span>Tags</a>
+  <a href="#s7"><span>07</span>Products & pricing</a>
+  <a href="#s8"><span>08</span>Calendars & forms</a>
+  <a href="#s9"><span>09</span>Coach workflows</a>
+  <a href="#s10"><span>10</span>HQ workflows</a>
+  <a href="#s11"><span>11</span>Integrations</a>
+  <a href="#s12"><span>12</span>Data & privacy</a>
+  <a href="#s13"><span>13</span>Rollout phases</a>
+  <a href="#s14"><span>14</span>QA checklist</a>
+  <a href="#s15"><span>15</span>Open questions</a>
+</nav>
+<main>
+
+<header>
+  <div class="eb">For the developer &amp; automation specialist</div>
+  <h1>Timaci × GoHighLevel<br><span>Integration Spec</span></h1>
+  <p class="lede">How to connect timaci.pro, Teachable and the Timaci coach portal to GoHighLevel (GHL), so every licensed coach gets a ready-to-use client pipeline and Timaci HQ can manage applications, licenses and course buyers in one place.</p>
+  <div class="meta">
+    <div><span>Owner</span><b>Timaci HQ · Anna Goodwin</b></div>
+    <div><span>Systems</span><b>GHL · WordPress · Teachable</b></div>
+    <div><span>Status</span><b>Draft for build</b></div>
+    <div><span>Design refs</span><b>Portal prototypes</b></div>
+  </div>
+  <div class="note"><b>Assumptions to confirm before building:</b> (1) Timaci has a GHL <b>Agency</b> account (Unlimited or SaaS Pro). (2) timaci.pro runs on <b>WordPress</b>. (3) Payments run through <b>Stripe</b> connected to GHL. (4) Each licensed coach gets <b>their own GHL sub-account</b>. If any of these are wrong, see <a href="#s15">Open questions</a>.</div>
+</header>
+
+<section id="s1">
+  <div class="sh"><span class="n">01</span><h2>Overview &amp; goals</h2></div>
+  <div class="two">
+    <div class="box"><h4>What we're building</h4><ul>
+      <li>A <b>"Timaci Coach" snapshot</b> (template account) that every licensed coach receives: pipelines, fields, calendars, forms, follow-ups and email/SMS templates, ready on day one.</li>
+      <li>A <b>Timaci HQ sub-account</b> for Pro applications, licensing and renewals, Teachable course buyers and the client "Find a Coach" intake.</li>
+      <li><b>Connections</b> between timaci.pro (directory and apply page), Teachable (the $99 singles course and the couples course) and GHL.</li>
+    </ul></div>
+    <div class="box"><h4>Success criteria</h4><ul>
+      <li>A directory inquiry reaches the right coach's GHL within <b>1 minute</b>, with an instant reply to the lead.</li>
+      <li>Every lead gets a structured follow-up until they book, enroll or move to Nurture. No lead is left without a next step.</li>
+      <li>A new licensed coach is <b>fully set up in under 30 minutes</b> (sub-account, snapshot, custom values, directory live).</li>
+      <li>Licenses renew automatically. When a license lapses, the directory listing comes down.</li>
+      <li>Package prices follow the Timaci price rules (see <a href="#s7">07</a>).</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="sh"><span class="n">02</span><h2>Architecture</h2></div>
+  <p class="muted">Each system owns one job. Don't duplicate data across systems unless it's listed below as synced.</p>
+  <div class="arch">
+    <div class="sys"><div class="r">Brand &amp; training</div><div class="t">timaci.pro (WordPress)</div><ul><li>Coach directory &amp; profiles</li><li>Pro application page</li><li>Coach portal (Method + Grow Your Practice)</li><li>Interactive worksheets (future)</li></ul></div>
+    <div class="arr"><i>⇄</i>forms · webhooks<br>API v2</div>
+    <div class="sys k"><div class="r">Business engine</div><div class="t">GoHighLevel</div><ul><li>Contacts, pipelines, opportunities</li><li>Calendars &amp; Strategy Session booking</li><li>Payments, payment plans, subscriptions</li><li>Email / SMS automations</li><li>Coach sub-accounts (snapshot)</li></ul></div>
+    <div class="arr"><i>⇄</i>webhooks<br>Zapier / Make</div>
+    <div class="sys"><div class="r">Self-guided courses</div><div class="t">Teachable</div><ul><li>Singles course ($99, 27 lessons)</li><li>Couples course (new)</li><li>Affiliate program (stays here)</li></ul></div>
+  </div>
+  <h3>System of record</h3>
+  <table>
+    <tr><th>Data</th><th>Lives in</th><th>Synced to</th><th>Notes</th></tr>
+    <tr><td>Coach profile, bio, photo, package prices shown publicly</td><td><b>WordPress</b></td><td>—</td><td>Coach edits these in the portal ("Profile &amp; Packages").</td></tr>
+    <tr><td>Coach license status, level, renewal date</td><td><b>GHL HQ</b></td><td>WordPress (publish/unpublish)</td><td>GHL webhook updates WP when status changes.</td></tr>
+    <tr><td>Client leads, bookings, payments, stage</td><td><b>GHL coach sub-account</b></td><td>—</td><td>Each coach sees only their own clients.</td></tr>
+    <tr><td>Client Method progress (current lesson)</td><td><b>GHL coach sub-account</b></td><td>Portal (read, phase 3)</td><td>Number field <code>current_lesson</code>, 1–20.</td></tr>
+    <tr><td>Worksheet answers (DRiT, Top 5, Rencya…)</td><td><b>Portal</b> (or PDF until then)</td><td>GHL: status only</td><td>Sensitive. See <a href="#s12">12</a>.</td></tr>
+    <tr><td>Course purchases &amp; affiliate commissions</td><td><b>Teachable</b></td><td>GHL HQ (contact + tags)</td><td>Affiliate attribution stays in Teachable.</td></tr>
+  </table>
+</section>
+
+<section id="s3">
+  <div class="sh"><span class="n">03</span><h2>GHL account structure</h2></div>
+  <table>
+    <tr><th>Account</th><th>Type</th><th>Purpose</th><th>Who has access</th></tr>
+    <tr><td><b>Timaci Agency</b></td><td>Agency</td><td>Owns the snapshot, billing (SaaS mode) and all sub-accounts.</td><td>Timaci admin only</td></tr>
+    <tr><td><b>Timaci HQ</b></td><td>Sub-account</td><td>Pro applications, licensing, renewals, Teachable buyers, the "Find a Coach" intake when the client hasn't chosen a coach, Lead Pro program.</td><td>Timaci team</td></tr>
+    <tr><td><b>Timaci Coach: [Coach Name]</b></td><td>Sub-account (one per coach)</td><td>The coach's own pipeline, calendar, payments and follow-ups. Loaded from the snapshot.</td><td>That coach (+ Timaci admin for support)</td></tr>
+    <tr><td><b>Snapshot: "Timaci Coach v1"</b></td><td>Snapshot</td><td>Template for all coach sub-accounts. Version it (v1, v1.1…) and push updates to existing coaches.</td><td>Timaci admin</td></tr>
+  </table>
+  <div class="note"><b>Naming convention:</b> sub-accounts <code>Timaci Coach – Hannah Smith</code> · workflows <code>W01 · New Directory Inquiry</code> · fields <code>snake_case</code> · tags <code>lowercase-hyphen</code>. Prefix HQ-only workflows with <code>H</code>.</div>
+  <div class="warn"><b>SaaS mode (recommended):</b> lets you charge coaches for the GHL account as part of the yearly license (e.g. bundled into the $497–$997/yr license) and rebill SMS/email usage. Confirm your agency plan supports it.</div>
+</section>
+
+<section id="s4">
+  <div class="sh"><span class="n">04</span><h2>Pipelines &amp; stages</h2></div>
+
+  <h3>P1 · Client Enrollment <span class="muted mono">· coach sub-account</span></h3>
+  <div class="flow"><span>New Inquiry</span><i>→</i><span>Contacted</span><i>→</i><span>Strategy Session Booked</span><i>→</i><span>Session Completed</span><i>→</i><span>Recommendation Sent</span><i>→</i><span class="e">Enrolled</span></div>
+  <div class="flow"><span>No-show</span><span>Nurture</span><span>Lost (reason required)</span></div>
+  <p class="muted">Opportunity value = price of <code>package_interest</code>. Lost reasons: Price · Timing · Chose another coach · Not a fit · No response.</p>
+
+  <h3>P2 · Active Clients: Method Progress <span class="muted mono">· coach sub-account</span></h3>
+  <div class="flow"><span>Clarity · L1–3</span><i>→</i><span>Foundation · L4–8</span><i>→</i><span>Launch · L9–12</span><i>→</i><span>Decide &amp; Commit · L13–15</span><i>→</i><span>Build &amp; Sustain · L16–20</span><i>→</i><span class="e">Graduated</span><i>→</i><span>Circle Member</span></div>
+  <p class="muted">Stage moves automatically when the coach updates <code>current_lesson</code> (see W05). Couples clients use the same pipeline with the tag <span class="tag">client-couple</span>, and their stages follow the couples modules.</p>
+
+  <h3>P3 · Pro Applications &amp; Licensing <span class="muted mono">· HQ</span></h3>
+  <div class="flow"><span>Applied</span><i>→</i><span>Screening Call</span><i>→</i><span>Accepted</span><i>→</i><span>Training Paid</span><i>→</i><span>In Training</span><i>→</i><span>Licensing Review</span><i>→</i><span class="e">Licensed · Directory Live</span></div>
+  <div class="flow"><span>Declined</span><span>Renewal Due</span><span>Lapsed</span></div>
+  <p class="muted">Split by <code>training_path</code>: Experienced Pro (1 week) · Career Starter (2–3 weeks) · Educator (free, verification) · Directory-only (already trained).</p>
+
+  <h3>P4 · Course Buyers <span class="muted mono">· HQ</span></h3>
+  <div class="flow"><span>Purchased</span><i>→</i><span>Started</span><i>→</i><span>50% Complete</span><i>→</i><span>Completed</span><i>→</i><span class="e">Booked Strategy Session</span></div>
+  <p class="muted">Fed by Teachable webhooks. Goal: move self-guided buyers to a licensed coach.</p>
+</section>
+
+<section id="s5">
+  <div class="sh"><span class="n">05</span><h2>Custom fields &amp; custom values</h2></div>
+  <h3>Contact fields: coach snapshot (clients)</h3>
+  <table>
+    <tr><th>Field key</th><th>Type</th><th>Options / format</th><th>Used by</th></tr>
+    <tr><td><code>lead_source</code></td><td>Dropdown</td><td>Timaci Directory · Instagram · Referral Partner · Workshop · Teachable Course · Website · Other</td><td>W01, reporting</td></tr>
+    <tr><td><code>referral_partner</code></td><td>Text</td><td>Partner name</td><td>W10</td></tr>
+    <tr><td><code>relationship_stage</code></td><td>Dropdown</td><td>Single · Dating · In a relationship / Couple</td><td>Routing, couples</td></tr>
+    <tr><td><code>partner_name</code> / <code>partner_email</code></td><td>Text / Email</td><td>Couples only</td><td>Couples intake</td></tr>
+    <tr><td><code>inquiry_message</code></td><td>Large text</td><td>From the directory form</td><td>W01 personalization</td></tr>
+    <tr><td><code>package_interest</code></td><td>Dropdown</td><td>Strategy Session · Clarity · Foundation · Foundation + Launch · Complete · VIP Matchmaking · Couples Alignment · Circle</td><td>Opportunity value</td></tr>
+    <tr><td><code>package_enrolled</code></td><td>Dropdown</td><td>Same as above</td><td>W04, W05</td></tr>
+    <tr><td><code>session_credit_amount</code></td><td>Monetary</td><td>e.g. 200</td><td>W03, W04</td></tr>
+    <tr><td><code>session_credit_expiry</code></td><td>Date</td><td>Session date + 7 days</td><td>W03</td></tr>
+    <tr><td><code>payment_plan</code></td><td>Dropdown</td><td>Paid in full · 3 payments · 4 payments</td><td>W04</td></tr>
+    <tr><td><code>current_lesson</code></td><td>Number</td><td>1–20 (singles) · 1–24 (couples)</td><td>W05, P2 stage</td></tr>
+    <tr><td><code>timaci_identity</code></td><td>Dropdown</td><td>Timaci Ready · Timaci Believer</td><td>Lesson 8</td></tr>
+    <tr><td><code>worksheets_complete</code></td><td>Checkbox (multi)</td><td>DRiT · Gifts · Top 5 · Qualities · Time Frame · Kiskii · Rencya · Ready/Believer</td><td>Status only, never answers</td></tr>
+    <tr><td><code>testimonial_consent</code></td><td>Dropdown</td><td>Full name · First name · Initials · Anonymous · No</td><td>W06</td></tr>
+    <tr><td><code>circle_status</code></td><td>Dropdown</td><td>Invited · Active · Paused · Cancelled</td><td>W07</td></tr>
+  </table>
+
+  <h3>Contact fields: HQ (professionals)</h3>
+  <table>
+    <tr><th>Field key</th><th>Type</th><th>Options / format</th></tr>
+    <tr><td><code>training_path</code></td><td>Dropdown</td><td>Experienced Pro · Career Starter · Educator · Directory-only · Lead Pro interest</td></tr>
+    <tr><td><code>profession</code></td><td>Dropdown</td><td>Dating coach · Relationship coach · Therapist · Matchmaker · Educator · New to the field</td></tr>
+    <tr><td><code>license_level</code></td><td>Dropdown</td><td>Level I Licensed Coach · Level II Licensed Matchmaker · Level III Master / Lead Pro</td></tr>
+    <tr><td><code>license_number</code></td><td>Text</td><td><code>TL-YYYY-####</code></td></tr>
+    <tr><td><code>license_issue_date</code> / <code>license_renewal_date</code></td><td>Date</td><td>Renewal = issue + 1 year</td></tr>
+    <tr><td><code>ghl_location_id</code></td><td>Text</td><td>The coach's sub-account ID (set by H03)</td></tr>
+    <tr><td><code>directory_slug</code> / <code>directory_url</code></td><td>Text / URL</td><td>e.g. <code>hannah-smith</code></td></tr>
+    <tr><td><code>lead_pro_referrer</code></td><td>Text</td><td>Lead Pro who trained this coach (for commission)</td></tr>
+    <tr><td><code>marketing_track</code></td><td>Dropdown</td><td>Included · Add-on purchased · Not purchased</td></tr>
+    <tr><td><code>educator_verified</code></td><td>Checkbox</td><td>School email / proof received</td></tr>
+  </table>
+
+  <h3>Custom values (set per coach after snapshot load)</h3>
+  <p class="muted">Used in every email/SMS template so the snapshot works for every coach without edits.</p>
+  <table>
+    <tr><th>Custom value</th><th>Example</th></tr>
+    <tr><td><code>{{custom_values.coach_first_name}}</code> / <code>coach_full_name</code></td><td>Hannah / Hannah Smith</td></tr>
+    <tr><td><code>coach_directory_url</code></td><td>https://timaci.pro/professional/hannah-smith/</td></tr>
+    <tr><td><code>strategy_session_booking_link</code></td><td>GHL calendar link</td></tr>
+    <tr><td><code>price_strategy</code> · <code>price_clarity</code> · <code>price_foundation</code> · <code>price_launch</code> · <code>price_complete</code> · <code>price_vip</code> · <code>price_couples</code></td><td>200 · 1295 · 3200 · 4800 · …</td></tr>
+    <tr><td><code>payment_link_[package]</code></td><td>GHL payment link per package</td></tr>
+    <tr><td><code>credit_window_days</code></td><td>7</td></tr>
+    <tr><td><code>worksheet_link_drit</code>, <code>_timeframe</code>, …</td><td>Portal or PDF links</td></tr>
+  </table>
+</section>
+
+<section id="s6">
+  <div class="sh"><span class="n">06</span><h2>Tags</h2></div>
+  <table>
+    <tr><th>Group</th><th>Tags</th></tr>
+    <tr><td>Source</td><td><span class="tag">src-directory</span><span class="tag">src-instagram</span><span class="tag">src-referral</span><span class="tag">src-workshop</span><span class="tag">src-teachable</span></td></tr>
+    <tr><td>Client type</td><td><span class="tag">client-single</span><span class="tag">client-dating</span><span class="tag">client-couple</span></td></tr>
+    <tr><td>Status</td><td><span class="tag">strategy-booked</span><span class="tag">strategy-noshow</span><span class="tag">recommendation-sent</span><span class="tag">enrolled</span><span class="tag">graduated</span><span class="tag">nurture</span><span class="tag">do-not-contact</span></td></tr>
+    <tr><td>Package</td><td><span class="tag">pkg-clarity</span><span class="tag">pkg-foundation</span><span class="tag">pkg-launch</span><span class="tag">pkg-complete</span><span class="tag">pkg-vip</span><span class="tag">pkg-couples</span><span class="tag">circle-active</span></td></tr>
+    <tr><td>Course (HQ)</td><td><span class="tag k">course-singles</span><span class="tag k">course-couples</span><span class="tag k">course-complete</span><span class="tag k">affiliate-referred</span></td></tr>
+    <tr><td>Pro (HQ)</td><td><span class="tag k">pro-applied</span><span class="tag k">path-experienced</span><span class="tag k">path-starter</span><span class="tag k">path-educator</span><span class="tag k">path-directory</span><span class="tag k">licensed</span><span class="tag k">license-lapsed</span><span class="tag k">lead-pro</span></td></tr>
+  </table>
+  <p class="muted">Rule: <b>tags trigger workflows and filter lists. Fields hold data.</b> Don't use tags for values that change often, like the current lesson.</p>
+</section>
+
+<section id="s7">
+  <div class="sh"><span class="n">07</span><h2>Products, pricing &amp; payments</h2></div>
+  <div class="warn"><b>Price rule (non-negotiable):</b> no product priced between <b>$200 and $1,000</b>. Offers are either an easy yes (≤ $200) or a committed investment (≥ $1,000). Subscriptions stay ≤ $199/month.</div>
+  <table>
+    <tr><th>Product (GHL)</th><th>Type</th><th>Licensed range</th><th>Master / Founder</th><th>Payment plan</th></tr>
+    <tr><td><b>Strategy Session</b> (45–60 min)</td><td>One-time, paid at booking</td><td>$150 – $200</td><td>$200</td><td>—</td></tr>
+    <tr><td><b>Timaci Clarity</b> · 3 sessions · L1–3</td><td>One-time</td><td>$1,195 – $1,495</td><td>$2,999</td><td>Optional</td></tr>
+    <tr><td><b>Timaci Foundation</b> · 8 sessions · L1–8</td><td>One-time / plan</td><td>$2,800 – $3,600</td><td>$7,999</td><td>3 payments</td></tr>
+    <tr><td><b>Foundation + Launch</b> · 12 sessions · L1–12</td><td>One-time / plan</td><td>$4,200 – $5,400</td><td>$11,999 – $13,999</td><td>3–4 payments</td></tr>
+    <tr><td><b>Timaci Complete</b> · 20 sessions</td><td>One-time / plan</td><td>$6,800 – $8,500</td><td>$17,999</td><td>4 payments</td></tr>
+    <tr><td><b>VIP Matchmaking</b> · 20 sessions + 6 introductions</td><td>One-time / plan</td><td>$14,999 – $19,999</td><td>$24,999 – $34,999</td><td>4–6 payments</td></tr>
+    <tr><td><b>Couples Alignment</b> · 6–8 sessions</td><td>One-time / plan</td><td>$2,400 – $2,995</td><td>$5,999</td><td>3 payments</td></tr>
+    <tr><td><b>Timaci Circle</b></td><td>Monthly subscription</td><td>$149 – $199 / mo</td><td>same</td><td>Annual option</td></tr>
+    <tr><td><b>Introductions Add-on</b> · 3 introductions</td><td>One-time</td><td>$3,500 – $4,500</td><td>—</td><td>Optional</td></tr>
+  </table>
+  <ul class="list">
+    <li><b>Strategy Session credit:</b> create one coupon per coach, <code>STRATEGY200</code> (fixed amount = <code>session_credit_amount</code>), valid on package products only. W03 sends it, W04 confirms it was used. If GHL can't set an expiry per contact, W03 should remove the link and send an "expired" message on day 8.</li>
+    <li><b>Price ranges:</b> GHL doesn't enforce ranges. The coach sets prices in the portal (sliders lock the range), and HQ updates the coach's products and custom values. Phase 3: sync automatically via the API.</li>
+    <li><b>Teachable products</b> stay in Teachable: singles course $99, couples course $99–$197.</li>
+  </ul>
+</section>
+
+<section id="s8">
+  <div class="sh"><span class="n">08</span><h2>Calendars &amp; forms</h2></div>
+  <div class="two">
+    <div class="box"><h4>Calendars (coach snapshot)</h4><ul>
+      <li><b>Strategy Session:</b> 45–60 min, Zoom/Google Meet link, <b>payment at booking</b> (Stripe), 12 h minimum notice, 15 min buffer, intake survey attached.</li>
+      <li><b>Coaching Session:</b> 60 min, enrolled clients only (hidden link, or booked by the coach).</li>
+      <li><b>Couples Session:</b> 75 min, collects both partners' emails.</li>
+      <li><b>Workshop:</b> event calendar or GHL event, with capacity.</li>
+    </ul></div>
+    <div class="box"><h4>Calendars (HQ)</h4><ul>
+      <li><b>Pro Screening Call:</b> 20 min, round-robin across the Timaci team / Lead Pros.</li>
+      <li><b>Licensing Review:</b> 30 min.</li>
+    </ul></div>
+  </div>
+  <h3>Forms &amp; surveys</h3>
+  <table>
+    <tr><th>Form</th><th>Account</th><th>Where it's embedded</th><th>Key fields</th><th>Triggers</th></tr>
+    <tr><td><b>F1 · Contact [Coach]</b></td><td>Coach</td><td>Coach's timaci.pro profile ("Get in touch")</td><td>Name, email, phone, relationship_stage, inquiry_message, SMS consent</td><td>W01</td></tr>
+    <tr><td><b>F2 · Strategy Session Intake</b></td><td>Coach</td><td>Booking confirmation</td><td>Last relationship, what they want, timeline, budget readiness</td><td>W02</td></tr>
+    <tr><td><b>F3 · Send Recommendation</b> (internal)</td><td>Coach</td><td>Coach uses it after the session</td><td>Contact, recommended package, notes</td><td>W03</td></tr>
+    <tr><td><b>F4 · Lesson Update</b> (internal)</td><td>Coach</td><td>Coach, after each session</td><td>Contact, current_lesson, worksheets_complete, notes</td><td>W05</td></tr>
+    <tr><td><b>F5 · Couples Intake</b></td><td>Coach</td><td>After enrollment</td><td>Both partners' names/emails, years together, top concern</td><td>W04-C</td></tr>
+    <tr><td><b>F6 · Testimonial &amp; Consent</b></td><td>Coach</td><td>Lesson 20 email</td><td>The 4 testimonial prompts, testimonial_consent, signature</td><td>W06</td></tr>
+    <tr><td><b>F7 · Workshop Registration</b></td><td>Coach</td><td>Landing page / social</td><td>Name, email, phone, source</td><td>W09</td></tr>
+    <tr><td><b>F8 · Find a Coach</b></td><td>HQ</td><td>timaci.pro (general)</td><td>Location, online/in person, single/couple, budget</td><td>H07</td></tr>
+    <tr><td><b>F9 · Become a Timaci Pro</b></td><td>HQ</td><td>timaci.pro/apply (replaces the current form)</td><td>Name, profession, training_path, experience, goals, school email (educators)</td><td>H01</td></tr>
+  </table>
+  <p class="muted">All client-facing forms need an <b>SMS consent checkbox</b> (A2P 10DLC compliance) and a link to the privacy policy.</p>
+</section>
+
+<section id="s9">
+  <div class="sh"><span class="n">09</span><h2>Coach workflows <span class="muted" style="font-size:16px">(in the snapshot)</span></h2></div>
+  <p class="muted">Message copy comes from the portal's <b>Script Library</b>. Every message is signed by <code>{{custom_values.coach_first_name}}</code>. Quiet hours: no SMS before 8:00 or after 20:00 in the contact's timezone.</p>
+
+  <div class="wf"><div class="wf-h"><span class="wf-id">W01</span><h4>New Directory Inquiry</h4><span class="wf-acc">Coach</span></div><div class="wf-b">
+    <span class="l">Trigger</span><span>F1 submitted (or inbound webhook from timaci.pro, see <a href="#s11">11</a>)</span>
+    <span class="l">Actions</span><ol>
+      <li>Create/update contact · add <span class="tag">src-directory</span> · set <code>lead_source</code>.</li>
+      <li>Create opportunity in <b>P1 → New Inquiry</b>, value = <code>price_clarity</code>.</li>
+      <li><b>Instant</b> email + SMS to lead: thank-you reflecting <code>inquiry_message</code>, booking link, DRiT worksheet.</li>
+      <li>Internal notification to coach (push + SMS): "New Timaci inquiry: reply within 2 hours."</li>
+      <li>Wait 2 business hours → if not booked and no outbound reply, send reminder task to coach.</li>
+      <li>Wait 24 h → if not booked: follow-up #1 (email + SMS).</li>
+      <li>Wait 48 h → if not booked: follow-up #2 (email).</li>
+      <li>Day 7 → if not booked: move to <b>Nurture</b>, add <span class="tag">nurture</span>, start W08.</li>
+    </ol>
+    <span class="l">Exit</span><span>Appointment booked on the Strategy Session calendar · contact replies (send to coach, pause automation) · <span class="tag">do-not-contact</span></span>
+  </div></div>
+
+  <div class="wf"><div class="wf-h"><span class="wf-id">W02</span><h4>Strategy Session Booked</h4><span class="wf-acc">Coach</span></div><div class="wf-b">
+    <span class="l">Trigger</span><span>Appointment booked (Strategy Session calendar)</span>
+    <span class="l">Actions</span><ol>
+      <li>Move opportunity → <b>Strategy Session Booked</b> · add <span class="tag">strategy-booked</span>.</li>
+      <li>Confirmation email with the F2 intake link + DRiT worksheet ("Bring your 5–7 DRiT").</li>
+      <li>Reminders: 24 h (email + SMS) · 1 h (SMS).</li>
+      <li><b>Appointment status = Showed</b> → move → <b>Session Completed</b>, set <code>session_credit_expiry</code> = today + 7, create coach task "Send recommendation (F3) today."</li>
+      <li><b>Status = No-show</b> → move → <b>No-show</b>, add <span class="tag">strategy-noshow</span>, send rebook message at 15 min and 24 h. After 2 no-shows → Nurture.</li>
+    </ol>
+  </div></div>
+
+  <div class="wf"><div class="wf-h"><span class="wf-id">W03</span><h4>Recommendation &amp; 7-Day Credit</h4><span class="wf-acc">Coach</span></div><div class="wf-b">
+    <span class="l">Trigger</span><span>F3 submitted, or opportunity moved to <b>Recommendation Sent</b></span>
+    <span class="l">Actions</span><ol>
+      <li>Set <code>package_interest</code> + opportunity value · add <span class="tag">recommendation-sent</span>.</li>
+      <li><b>Day 0:</b> recap email: their pattern, the recommended package, what they'll leave with, investment + payment plan, payment link, credit code <code>STRATEGY200</code>, expiry date.</li>
+      <li><b>Day 3:</b> value email + Time Frame worksheet.</li>
+      <li><b>Day 6:</b> "Your credit ends tomorrow" email + SMS.</li>
+      <li><b>Day 8:</b> credit-expired note (no pressure) · coach task: personal check-in.</li>
+      <li><b>Day 14:</b> personal check-in email → if no purchase, move to <b>Nurture</b>.</li>
+    </ol>
+    <span class="l">Exit</span><span>Payment received for any package product (W04)</span>
+  </div></div>
+
+  <div class="wf"><div class="wf-h"><span class="wf-id">W04</span><h4>Package Purchased → Enrolled</h4><span class="wf-acc">Coach</span></div><div class="wf-b">
+    <span class="l">Trigger</span><span>Order submitted / payment received (any package product) · or invoice paid</span>
+    <span class="l">Actions</span><ol>
+      <li>Move P1 opportunity → <b>Enrolled (Won)</b> · remove from W01/W03 · add <span class="tag">enrolled</span> + package tag.</li>
+      <li>Set <code>package_enrolled</code>, <code>payment_plan</code>, <code>current_lesson</code> = 1.</li>
+      <li>Create opportunity in <b>P2 → Clarity · L1–3</b>.</li>
+      <li>Welcome email: what to expect, link to book Session 1, portal/worksheet access, the 8-step overview.</li>
+      <li>If <span class="tag">client-couple</span> → send F5 Couples Intake to <b>both</b> partners (W04-C branch).</li>
+      <li>Notify coach · create task "Book Session 1."</li>
+      <li>Payment plan: GHL handles installments. On a failed payment, notify coach + client dunning (3 attempts).</li>
+    </ol>
+  </div></div>
+
+  <div class="wf"><div class="wf-h"><span class="wf-id">W05</span><h4>Lesson Progress &amp; Homework</h4><span class="wf-acc">Coach</span></div><div class="wf-b">
+    <span class="l">Trigger</span><span>F4 submitted, or <code>current_lesson</code> changed</span>
+    <span class="l">Actions</span><ol>
+      <li>If/else on <code>current_lesson</code> → move P2 stage (1–3 Clarity · 4–8 Foundation · 9–12 Launch · 13–15 Decide · 16–20 Build).</li>
+      <li>Send that lesson's homework + worksheet (see the map below).</li>
+      <li>If the lesson is the last one in their package → start the upgrade offer (e.g. Clarity → Foundation, $ credit for 7 days).</li>
+      <li>At lesson 18 → Circle preview email. At lesson 20 → W06.</li>
+    </ol>
+  </div></div>
+  <table>
+    <tr><th>Lesson</th><th>Homework email + attachment</th><th>Lesson</th><th>Homework email + attachment</th></tr>
+    <tr><td>1</td><td>DRiT worksheet · sharing script</td><td>6</td><td>Kiskii questions · mock conversation</td></tr>
+    <tr><td>2</td><td>Natural Gifts · real-life examples</td><td>7</td><td>Rencya 7 Keys · 3 early-date questions</td></tr>
+    <tr><td>3</td><td>Top 5 Needs · shareable statement</td><td>8</td><td>Ready / Believer · identity statement</td></tr>
+    <tr><td>4</td><td>Relationship Qualities · read daily 1 min</td><td>9–12</td><td>Profile, app strategy map, Kiskii script, first-date plan</td></tr>
+    <tr><td>5</td><td>Time Frame · negotiables vs. non-negotiables</td><td>13–20</td><td>Post-date analysis, progression, exclusivity, maintenance plan</td></tr>
+  </table>
+
+  <div class="wf"><div class="wf-h"><span class="wf-id">W06</span><h4>Graduation, Testimonial &amp; Circle Invite</h4><span class="wf-acc">Coach</span></div><div class="wf-b">
+    <span class="l">Trigger</span><span><code>current_lesson</code> = final lesson of their package, or P2 moved to <b>Graduated</b></span>
+    <span class="l">Actions</span><ol>
+      <li>Congratulations email · add <span class="tag">graduated</span>.</li>
+      <li>Day 2: F6 testimonial + consent form (never auto-publish; coach approves).</li>
+      <li>Day 3: Timaci Circle invitation (graduation offer) with the subscription link.</li>
+      <li>Day 30: "How are you doing?" check-in → referral ask.</li>
+    </ol>
+  </div></div>
+
+  <div class="wf"><div class="wf-h"><span class="wf-id">W07</span><h4>Timaci Circle Membership</h4><span class="wf-acc">Coach</span></div><div class="wf-b">
+    <span class="l">Trigger</span><span>Subscription started (Circle product)</span>
+    <span class="l">Actions</span><ol>
+      <li>Set <code>circle_status</code> = Active · P2 → <b>Circle Member</b> · add <span class="tag">circle-active</span>.</li>
+      <li>Monthly: Kiskii Check-In reminder + group call link.</li>
+      <li>Failed payment → dunning. Cancelled → <code>circle_status</code> = Cancelled + exit survey.</li>
+    </ol>
+  </div></div>
+
+  <div class="wf"><div class="wf-h"><span class="wf-id">W08 – W10</span><h4>Nurture · Workshops · Referral Partners</h4><span class="wf-acc">Coach</span></div><div class="wf-b">
+    <span class="l">W08</span><span>Nurture: 2 emails/month teaching one Timaci concept (DRiT, Kiskii, Time Frame…), each ending with the Strategy Session link. Exit on booking.</span>
+    <span class="l">W09</span><span>Workshop: F7 → confirmation → 24 h / 1 h reminders → post-event offer (event-only Strategy Session) → replay for no-shows.</span>
+    <span class="l">W10</span><span>Referral partner: when a contact with <code>referral_partner</code> enrolls → coach task "thank-you note to [partner]" + optional partner email.</span>
+  </div></div>
+</section>
+
+<section id="s10">
+  <div class="sh"><span class="n">10</span><h2>HQ workflows</h2></div>
+
+  <div class="wf"><div class="wf-h"><span class="wf-id">H01</span><h4>Pro Application Received</h4><span class="wf-acc">HQ</span></div><div class="wf-b">
+    <span class="l">Trigger</span><span>F9 submitted (timaci.pro/apply)</span>
+    <span class="l">Actions</span><ol>
+      <li>Create opportunity in <b>P3 → Applied</b> · add <span class="tag k">pro-applied</span> + path tag.</li>
+      <li>Branch by <code>training_path</code>:
+        <ul><li><b>Experienced / Career Starter</b> → send the Screening Call booking link.</li>
+        <li><b>Educator</b> → check the email domain (.edu / school) or request proof → if verified, set <code>educator_verified</code> → send free license onboarding (non-commercial terms).</li>
+        <li><b>Directory-only</b> → verify existing Timaci training → send the directory subscription link.</li>
+        <li><b>Lead Pro interest</b> → notify Anna · no auto-reply beyond a thank-you (invitation only).</li></ul></li>
+      <li>Follow-up at 48 h and 5 days if no screening call is booked.</li>
+    </ol>
+  </div></div>
+
+  <div class="wf"><div class="wf-h"><span class="wf-id">H02</span><h4>Accepted → Training Paid → In Training</h4><span class="wf-acc">HQ</span></div><div class="wf-b">
+    <span class="l">Trigger</span><span>Opportunity moved to <b>Accepted</b> → send training payment link (per path). Payment received → <b>Training Paid</b>.</span>
+    <span class="l">Actions</span><ol>
+      <li>Grant portal access (WordPress user, via webhook) with the role matching the path: Method only, or Method + Grow Your Practice.</li>
+      <li>Set <code>marketing_track</code> = Included (Career Starter, Lead Pro) or Not purchased.</li>
+      <li>Send the training schedule · move → <b>In Training</b>.</li>
+      <li>If <code>lead_pro_referrer</code> is set → log commission (e.g. 25% of the training fee) and notify finance.</li>
+    </ol>
+  </div></div>
+
+  <div class="wf"><div class="wf-h"><span class="wf-id">H03</span><h4>Licensed → Create Coach Account → Directory Live</h4><span class="wf-acc">HQ</span></div><div class="wf-b">
+    <span class="l">Trigger</span><span>Opportunity moved to <b>Licensed</b></span>
+    <span class="l">Actions</span><ol>
+      <li>Generate <code>license_number</code>, set <code>license_issue_date</code> + <code>license_renewal_date</code> (+1 year) · add <span class="tag k">licensed</span>.</li>
+      <li><b>Create sub-account</b> from snapshot "Timaci Coach vX" (SaaS mode auto-provision, or manually in phase 1) · save <code>ghl_location_id</code>.</li>
+      <li>Set the coach's custom values (name, directory URL, prices within their level's range, booking link).</li>
+      <li>Webhook → WordPress: publish the directory profile, embed F1 + the Strategy Session calendar for that location.</li>
+      <li>Welcome email: GHL login, license certificate PDF, Timaci Licensed badge, the Grow Your Practice start link.</li>
+      <li>Start the license renewal subscription (yearly), or log the renewal date if paid separately.</li>
+    </ol>
+  </div></div>
+
+  <div class="wf"><div class="wf-h"><span class="wf-id">H04</span><h4>License Renewal &amp; Lapse</h4><span class="wf-acc">HQ</span></div><div class="wf-b">
+    <span class="l">Trigger</span><span>Date-based on <code>license_renewal_date</code></span>
+    <span class="l">Actions</span><ol>
+      <li>60 / 30 / 7 days before → renewal reminder (P3 → <b>Renewal Due</b> at 30 days).</li>
+      <li>Renewal paid → update dates, keep <span class="tag k">licensed</span>.</li>
+      <li>Not paid at +14 days grace → <b>Lapsed</b>: add <span class="tag k">license-lapsed</span> · webhook → WordPress <b>unpublish profile</b> · pause the coach's sub-account (SaaS) · notify the coach.</li>
+    </ol>
+  </div></div>
+
+  <div class="wf"><div class="wf-h"><span class="wf-id">H05</span><h4>Teachable Course Buyer</h4><span class="wf-acc">HQ</span></div><div class="wf-b">
+    <span class="l">Trigger</span><span>Inbound webhook from Teachable (sale / enrollment), via Zapier/Make or GHL's Inbound Webhook trigger</span>
+    <span class="l">Actions</span><ol>
+      <li>Create/update contact · add <span class="tag k">course-singles</span> or <span class="tag k">course-couples</span> · add <span class="tag k">affiliate-referred</span> if Teachable sends an affiliate ID.</li>
+      <li>P4 → <b>Purchased</b>.</li>
+      <li>Day 3: "How to get the most from the Method" email.</li>
+      <li>Day 10 + on <span class="tag k">course-complete</span>: "Work with a licensed Timaci coach" → F8 Find a Coach / directory.</li>
+      <li>Singles buyer who later sets <code>relationship_stage</code> = Couple → offer the couples course.</li>
+    </ol>
+  </div></div>
+
+  <div class="wf"><div class="wf-h"><span class="wf-id">H06 – H07</span><h4>Lead Pro Program · Find a Coach Routing</h4><span class="wf-acc">HQ</span></div><div class="wf-b">
+    <span class="l">H06</span><span>Lead Pro: invited coaches get <span class="tag k">lead-pro</span>, a free license (H04 skipped) and a training referral link that sets <code>lead_pro_referrer</code> on new applicants.</span>
+    <span class="l">H07</span><span>Find a Coach (F8): match on location / online / single-couple / budget → choose a coach (round-robin among matching licensed coaches, or manual in phase 1) → create the contact + opportunity <b>in that coach's sub-account</b> via API (see 11.2) → the coach's W01 starts.</span>
+  </div></div>
+</section>
+
+<section id="s11">
+  <div class="sh"><span class="n">11</span><h2>Integrations</h2></div>
+
+  <h3>11.1 · timaci.pro (WordPress) → coach GHL: directory inquiries</h3>
+  <div class="two">
+    <div class="box"><h4>Phase 1: embeds (recommended to start)</h4><ul>
+      <li>Store on each WP coach profile: <code>ghl_form_embed</code> (F1) and <code>ghl_calendar_embed</code> (Strategy Session).</li>
+      <li>The profile template renders both in the "Get in touch" and "Book" sections.</li>
+      <li>No custom code, and it goes live quickly. Downside: the GHL form styling needs custom CSS to match the brand (Nunito / DM Sans, black buttons, orange accents).</li>
+    </ul></div>
+    <div class="box"><h4>Phase 2: native WP form + API</h4><ul>
+      <li>The branded WP form posts to a server endpoint (WP REST route or serverless function).</li>
+      <li>The endpoint looks up the coach's <code>ghl_location_id</code> → calls GHL API v2 <code>POST /contacts/upsert</code>, then <code>POST /opportunities/</code> in that location, pipeline P1 / stage New Inquiry.</li>
+      <li>Auth: a GHL Private Integration token / OAuth app at agency level with <code>contacts.write</code>, <code>opportunities.write</code>.</li>
+      <li>Add a tag that triggers W01 (<span class="tag">src-directory</span>).</li>
+      <li>Never expose API tokens in the browser.</li>
+    </ul></div>
+  </div>
+
+  <h3>11.2 · GHL HQ → WordPress: license status &amp; access</h3>
+  <table>
+    <tr><th>Event in GHL</th><th>Webhook payload</th><th>WordPress action</th></tr>
+    <tr><td>H02 Training Paid</td><td>email, name, training_path, marketing_track</td><td>Create a WP user · assign role <code>timaci_trainee</code> (+ <code>grow_access</code> if included)</td></tr>
+    <tr><td>H03 Licensed</td><td>email, license_level, license_number, ghl_location_id, embeds</td><td>Role → <code>timaci_pro</code> · create/publish the directory profile · store the embeds</td></tr>
+    <tr><td>Marketing add-on purchased</td><td>email</td><td>Add <code>grow_access</code> (unlocks Grow Your Practice in the portal)</td></tr>
+    <tr><td>H04 Lapsed</td><td>email</td><td>Set the profile to draft · remove <code>timaci_pro</code></td></tr>
+  </table>
+  <p class="muted">Secure the WP endpoint with a shared secret header (e.g. <code>X-Timaci-Signature</code>) and log every call.</p>
+
+  <h3>11.3 · Teachable → GHL HQ</h3>
+  <ul class="list">
+    <li>Use Teachable webhooks (New Sale, New Enrollment, Lecture/Course Completed) if your Teachable plan includes them. Otherwise use <b>Zapier/Make</b> with the Teachable app.</li>
+    <li>Target: a GHL HQ workflow with an <b>Inbound Webhook</b> trigger (premium action), or Zapier's "Create/Update Contact" + "Add Tag".</li>
+    <li>Map: email, name, course name → tag, sale price, coupon, <b>affiliate ID</b> (if available) → <code>affiliate-referred</code>.</li>
+    <li>Affiliate payouts stay in Teachable. GHL only records them for reporting.</li>
+  </ul>
+
+  <h3>11.4 · Coach portal ↔ GHL <span class="muted mono">(phase 3)</span></h3>
+  <ul class="list">
+    <li>The portal "Clients" list reads from the coach's GHL location: contacts in P2 with <code>current_lesson</code>, package and next appointment.</li>
+    <li>The portal "Leads" board reads P1 opportunities (or links out to GHL's pipeline view in phases 1–2).</li>
+    <li>"Lesson Update" in the portal writes <code>current_lesson</code> + <code>worksheets_complete</code> back to GHL (triggers W05).</li>
+    <li>"Profile &amp; Packages" writes prices to WP and GHL custom values / products.</li>
+  </ul>
+</section>
+
+<section id="s12">
+  <div class="sh"><span class="n">12</span><h2>Data, privacy &amp; compliance</h2></div>
+  <div class="warn"><b>Do not store worksheet answers in GHL.</b> Rencya covers sex, money, children and end agreements, which is highly sensitive. GHL stores <b>status only</b> (<code>worksheets_complete</code>). The answers stay in the portal (access-controlled) or on the client's own PDF.</div>
+  <ul class="list">
+    <li><b>SMS:</b> register A2P 10DLC for HQ and each coach sub-account (or use a shared brand/campaign under the agency, if eligible). Every form has consent + STOP language.</li>
+    <li><b>Email:</b> authenticate a sending domain (SPF, DKIM, DMARC) for HQ (e.g. <code>mail.timaci.pro</code>). Coaches may use their own domain or a Timaci subdomain.</li>
+    <li><b>Therapists:</b> licensed therapists using Timaci may have HIPAA obligations. GHL isn't HIPAA-compliant by default, so advise therapists not to put clinical notes in GHL.</li>
+    <li><b>Testimonials:</b> publish only with a signed F6 and the consent level chosen. Never pressure a confidential client.</li>
+    <li><b>Access:</b> coaches see only their own sub-account. HQ admins need documented support access. Remove access within 24 h when a license lapses.</li>
+    <li><b>Couples:</b> each partner is their own contact, linked by <code>partner_email</code>. Neither partner sees the other's private reflections.</li>
+  </ul>
+</section>
+
+<section id="s13">
+  <div class="sh"><span class="n">13</span><h2>Rollout phases</h2></div>
+  <div class="ph">
+    <div class="box"><div class="n">1</div><h4>Foundation · ~2–3 weeks</h4><ul>
+      <li>HQ sub-account: P3, P4, F9, H01–H04</li>
+      <li>Snapshot v1: P1, P2, fields, custom values, calendars, F1–F6, W01–W06</li>
+      <li>Directory embeds (11.1, phase 1)</li>
+      <li>Pilot with 2 coaches (e.g. Hannah)</li>
+    </ul></div>
+    <div class="box"><div class="n">2</div><h4>Connect · ~2–3 weeks</h4><ul>
+      <li>Teachable → HQ (H05)</li>
+      <li>GHL → WP license webhooks (11.2)</li>
+      <li>W07–W10, couples branch, Circle</li>
+      <li>SaaS mode billing for coaches</li>
+      <li>Roll out to all licensed coaches</li>
+    </ul></div>
+    <div class="box"><div class="n">3</div><h4>Unify · later</h4><ul>
+      <li>Native WP forms → API (11.1, phase 2)</li>
+      <li>Find a Coach routing (H07)</li>
+      <li>Portal ↔ GHL sync (11.4)</li>
+      <li>Interactive worksheets in the portal</li>
+      <li>Network-wide reporting dashboard</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="s14">
+  <div class="sh"><span class="n">14</span><h2>QA checklist</h2></div>
+  <ul class="chk">
+    <li>A directory inquiry creates a contact + P1 opportunity in the correct coach account</li>
+    <li>The lead gets the instant email + SMS within 1 minute</li>
+    <li>The coach gets an internal notification</li>
+    <li>Booking a Strategy Session stops W01 and starts W02</li>
+    <li>The Strategy Session requires payment at booking</li>
+    <li>Show / No-show statuses route correctly</li>
+    <li>F3 sets the package and starts W03 with the correct expiry date</li>
+    <li>The STRATEGY200 coupon works on packages only</li>
+    <li>A package payment stops W03, marks Won and creates the P2 opportunity</li>
+    <li>Payment plan installments + failed-payment dunning work</li>
+    <li>Changing current_lesson moves the P2 stage and sends the right homework</li>
+    <li>The couples branch emails both partners</li>
+    <li>Graduation sends the testimonial form + Circle invite</li>
+    <li>No product is priced between $200 and $1,000</li>
+    <li>SMS quiet hours and STOP handling work</li>
+    <li>Pro application branches by training path</li>
+    <li>Educator verification gates the free license</li>
+    <li>Licensed → sub-account created from the latest snapshot</li>
+    <li>Licensed → WP profile published with working embeds</li>
+    <li>Lapsed → WP profile unpublished + access removed</li>
+    <li>Teachable sale → HQ contact with the course tag + affiliate flag</li>
+    <li>No worksheet answers are stored in GHL fields</li>
+    <li>Every email renders with the coach's custom values (no blank merge fields)</li>
+    <li>Snapshot update pushes to existing coaches without overwriting their prices</li>
+  </ul>
+</section>
+
+<section id="s15">
+  <div class="sh"><span class="n">15</span><h2>Open questions for Timaci</h2></div>
+  <table>
+    <tr><th>#</th><th>Question</th><th>Why it matters</th></tr>
+    <tr><td>1</td><td>Is the GHL account an <b>Agency</b> plan? Which tier (Unlimited / SaaS Pro)?</td><td>Sub-accounts, snapshots and SaaS rebilling depend on it.</td></tr>
+    <tr><td>2</td><td>Does each coach get their own sub-account, or do leads stay in one shared account?</td><td>It changes P1, routing and privacy.</td></tr>
+    <tr><td>3</td><td>Is the GHL account included in the yearly license fee, or billed separately?</td><td>SaaS plan configuration.</td></tr>
+    <tr><td>4</td><td>Final price for each training path (Experienced, Career Starter, Directory-only) and the yearly license?</td><td>H01/H02 payment links.</td></tr>
+    <tr><td>5</td><td>Does your Teachable plan include webhooks? Is the affiliate ID exposed?</td><td>Native webhook vs. Zapier/Make.</td></tr>
+    <tr><td>6</td><td>Who builds the WordPress side (profile embeds, webhook endpoint, user roles)?</td><td>Developer vs. automation scope.</td></tr>
+    <tr><td>7</td><td>Lead Pro commission %, and how it's paid?</td><td>H02 / H06.</td></tr>
+    <tr><td>8</td><td>Do coaches use their own phone numbers / sending domains, or Timaci's?</td><td>A2P registration and deliverability.</td></tr>
+    <tr><td>9</td><td>Should the singles course lesson count (27) and coach lessons (20) be aligned in all copy?</td><td>Email and page consistency.</td></tr>
+  </table>
+  <p class="muted" style="margin-top:24px">Questions about this spec: contact Timaci HQ. Design references: <b>Timaci Academy Portal</b>, <b>Grow Your Practice</b>, <b>Couples Program</b> and <b>Packages &amp; Pricing</b> prototypes.</p>
+</section>
+
+</main>
+</div>
+</body>
+</html>

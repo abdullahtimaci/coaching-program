@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="genspark-artifact-type" content="paged_book">
+<title>The Timaci Coaching & Matchmaking Program — Professional Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>window.PagedConfig = { after: () => window.__pbv_attach?.() };</script>
+<script src="paged.polyfill.js"></script>
+<link rel="stylesheet" href="paged_book_viewer.css">
+<script src="paged_book_viewer.js" defer></script>
+<style>
+:root{--orange:#FF6B12;--magenta:#D6246E;--violet:#8E1F8C;--black:#0E0B0D;--ink:#1F1A1D;--soft:#F7F5F6;--line:#E7E2E5;--muted:#6F666B;
+--grad:linear-gradient(90deg,#FF6B12 0%,#D6246E 55%,#8E1F8C 100%);--d:'Nunito',sans-serif;--b:'DM Sans',sans-serif;--m:'DM Mono',monospace}
+@page{size:8.5in 11in;margin:0.85in 0.8in 0.9in 0.8in;
+  @top-left{content:"TIMACI · PROFESSIONAL GUIDE";font-family:'Nunito',sans-serif;font-weight:800;font-size:7pt;letter-spacing:.22em;color:#9A9095}
+  @top-right{content:string(chap);font-family:'Nunito',sans-serif;font-weight:800;font-size:7pt;letter-spacing:.16em;color:#9A9095;text-transform:uppercase}
+  @bottom-center{content:counter(page);font-family:'DM Mono',monospace;font-size:8pt;color:#0E0B0D}
+}
+@page :first{margin:0;@top-left{content:none}@top-right{content:none}@bottom-center{content:none}}
+@page bleed{margin:0;@top-left{content:none}@top-right{content:none}@bottom-center{content:none}}
+@page toc{@top-right{content:"Contents"}}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--b);color:var(--ink);font-size:10pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+p{margin:0 0 9pt;text-wrap:pretty;orphans:3;widows:3}
+b,strong{font-weight:600;color:var(--black)}
+.eb{font-family:var(--d);font-weight:800;font-size:7.5pt;letter-spacing:.28em;text-transform:uppercase;color:var(--orange)}
+h1{font-family:var(--d);font-weight:900;font-size:30pt;line-height:1.02;letter-spacing:-.02em;color:var(--black);margin:6pt 0 16pt;text-wrap:balance}
+h2{font-family:var(--d);font-weight:800;font-size:14pt;line-height:1.2;color:var(--black);margin:18pt 0 7pt;break-after:avoid}
+h3{font-family:var(--d);font-weight:800;font-size:11pt;color:var(--black);margin:12pt 0 4pt;break-after:avoid}
+ul,ol{margin:0 0 10pt;padding-left:16pt}
+li{margin:0 0 5pt;text-wrap:pretty}
+ul li::marker{color:var(--orange)}
+ol li::marker{font-family:var(--d);font-weight:900;color:var(--orange)}
+
+/* COVER */
+.cover{height:11in;width:8.5in;background:var(--black);color:#fff;position:relative;overflow:hidden;padding:0.85in 0.8in 0.7in;display:flex;flex-direction:column}
+.cover::before{content:"";position:absolute;right:-1.6in;top:1.2in;width:6.4in;height:6.4in;background:url(assets/mark-white.png) center/contain no-repeat;opacity:.06}
+.cover .gl{position:absolute;left:0;right:0;top:0;height:6pt;background:var(--grad)}
+.cv-top{display:flex;align-items:center;gap:12pt}
+.cv-top img{width:44pt}
+.cv-word{font-family:var(--d);font-weight:800;font-size:20pt;line-height:1}
+.cv-word span{color:#FF8A2B}
+.cv-tag{font-family:var(--d);font-weight:700;font-size:6.5pt;letter-spacing:.32em;color:rgba(255,255,255,.55);margin-top:4pt}
+.cv-eb{margin-top:1.5in;font-family:var(--d);font-weight:800;font-size:8pt;letter-spacing:.32em;color:#FF8A2B}
+.cv-h{font-family:var(--d);font-weight:900;font-size:50pt;line-height:.98;letter-spacing:-.03em;margin:14pt 0 18pt}
+.cv-h span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cv-lede{font-size:12pt;line-height:1.55;color:rgba(255,255,255,.75);max-width:5in}
+.cv-list{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(255,255,255,.18)}
+.cv-list div{padding:11pt 12pt 11pt 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:9pt;color:rgba(255,255,255,.82);display:flex;gap:10pt}
+.cv-list b{font-family:var(--m);font-weight:500;font-size:8pt;color:#FF8A2B}
+.cv-by{margin-top:22pt;display:flex;justify-content:space-between;align-items:flex-end;font-size:8.5pt;color:rgba(255,255,255,.6)}
+.cv-by strong{color:#fff;font-family:var(--d);font-weight:800;font-size:10.5pt;display:block}
+.cv-sites{font-family:var(--m);font-size:7.5pt;text-align:right;line-height:1.7}
+
+/* TOC */
+.toc{page:toc;break-before:page}
+.toc h1{margin-bottom:22pt}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:grid;grid-template-columns:30pt 1fr auto;gap:8pt;align-items:baseline;padding:9pt 0;border-bottom:1px solid var(--line);margin:0}
+.toc li .n{font-family:var(--m);font-size:8.5pt;color:var(--orange)}
+.toc li a{font-family:var(--d);font-weight:800;font-size:11.5pt;color:var(--black);text-decoration:none}
+.toc li a::after{content:target-counter(attr(href),page);font-family:var(--m);font-weight:400;font-size:9pt;color:var(--muted);float:right}
+.toc .fine{margin-top:26pt;font-size:8pt;color:var(--muted);line-height:1.55}
+
+/* CHAPTERS */
+.ch{break-before:page}
+.ch-open{position:relative;padding-bottom:14pt;margin-bottom:18pt;border-bottom:1px solid var(--line)}
+.ch-open::after{content:"";position:absolute;left:0;bottom:-1px;width:64pt;height:3pt;background:var(--grad)}
+.ch-num{font-family:var(--d);font-weight:900;font-size:64pt;line-height:.8;letter-spacing:-.04em;color:var(--black);margin-bottom:10pt}
+.ch-num.o{color:var(--orange)}
+.ch h1{string-set:chap content()}
+.lead{font-size:12pt;line-height:1.55;color:var(--ink)}
+
+/* callouts */
+.call{background:var(--soft);border-radius:10pt;padding:13pt 16pt;margin:14pt 0;break-inside:avoid;position:relative;overflow:hidden}
+.call::before{content:"";position:absolute;left:0;right:0;top:0;height:3pt;background:var(--grad)}
+.call .k{font-family:var(--d);font-weight:800;font-size:7pt;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);margin-bottom:4pt}
+.call p:last-child{margin:0}
+.dark{background:var(--black);color:#fff;border-radius:12pt;padding:18pt 20pt;margin:16pt 0;break-inside:avoid;position:relative;overflow:hidden}
+.dark::after{content:"";position:absolute;right:-30pt;top:-30pt;width:120pt;height:120pt;background:url(assets/mark-white.png) center/contain no-repeat;opacity:.08}
+.dark .k{font-family:var(--d);font-weight:800;font-size:7pt;letter-spacing:.24em;text-transform:uppercase;color:#FF8A2B;margin-bottom:6pt}
+.dark p{color:rgba(255,255,255,.85);margin:0;font-size:10.5pt}
+.dark b,.dark strong{color:#fff}
+.pull{font-family:var(--d);font-weight:800;font-size:15pt;line-height:1.3;color:var(--black);margin:14pt 0;padding:4pt 0 4pt 0;break-inside:avoid}
+.pull span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* tables */
+table{width:100%;border-collapse:separate;border-spacing:0;margin:10pt 0 14pt;font-size:8.6pt;line-height:1.45;break-inside:avoid;border:1px solid var(--line);border-radius:8pt;overflow:hidden}
+th{background:var(--black);color:#fff;font-family:var(--d);font-weight:800;font-size:7pt;letter-spacing:.14em;text-transform:uppercase;text-align:left;padding:7pt 9pt;vertical-align:bottom}
+td{padding:7pt 9pt;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#FBFAFA}
+td.n{font-family:var(--d);font-weight:900;font-size:12pt;color:var(--orange);width:22pt}
+td.t{font-family:var(--d);font-weight:800;color:var(--black)}
+td.p{font-family:var(--d);font-weight:900;font-size:11pt;color:var(--black);white-space:nowrap}
+.who{font-family:var(--d);font-weight:800;font-size:7pt;letter-spacing:.08em;text-transform:uppercase;padding:2pt 6pt;border-radius:99pt;white-space:nowrap}
+.who.c{background:#FFEBDD;color:#B4450C}.who.m{background:var(--black);color:#fff}.who.b{background:var(--soft);color:var(--black);border:1px solid var(--line)}
+tr.rec td{background:#FFF6EF}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10pt;margin:10pt 0 14pt;break-inside:avoid}
+.card{border:1px solid var(--line);border-radius:10pt;padding:12pt 14pt}
+.card.k{background:var(--black);border-color:var(--black);color:#fff}
+.card.k h3{color:#fff}.card.k p{color:rgba(255,255,255,.8)}
+.card h3{margin-top:0}
+.card p:last-child{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:28pt;margin-bottom:8pt;break-inside:avoid}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-1pt;width:19pt;height:19pt;border-radius:50%;background:var(--black);color:#fff;font-family:var(--d);font-weight:900;font-size:8.5pt;display:flex;align-items:center;justify-content:center}
+
+.ladder{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6pt;margin:12pt 0;break-inside:avoid}
+.ladder div{border-radius:10pt;padding:12pt;text-align:center}
+.ladder div:nth-child(1){background:var(--soft)}
+.ladder div:nth-child(2){background:#FFEBDD}
+.ladder div:nth-child(3){background:var(--black);color:#fff}
+.ladder b{display:block;font-family:var(--d);font-weight:900;font-size:22pt;line-height:1;color:inherit}
+.ladder span{font-size:8pt}
+
+.loop{display:flex;flex-wrap:wrap;gap:4pt;align-items:center;margin:8pt 0 0}
+.loop span{border:1px solid rgba(255,255,255,.25);border-radius:99pt;padding:3pt 9pt;font-size:8.5pt;color:#fff}
+.loop i{font-style:normal;color:#FF8A2B}
+
+.team{display:grid;grid-template-columns:1fr 1fr;gap:10pt;margin:10pt 0;break-inside:avoid}
+.ph{aspect-ratio:1;border-radius:10pt;background:repeating-linear-gradient(135deg,#F7F5F6 0 6pt,#EEEAEC 6pt 12pt);display:flex;align-items:center;justify-content:center;font-family:var(--m);font-size:7pt;color:var(--muted);margin-bottom:8pt;max-height:120pt;width:100%}
+.ph-img{width:100%;height:215pt;object-fit:cover;object-position:50% 12%;border-radius:10pt;display:block;margin-bottom:8pt}
+.person h3{margin:0}
+.person .role{font-family:var(--d);font-weight:800;font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin:2pt 0 6pt}
+.names{display:flex;flex-wrap:wrap;gap:5pt;margin:6pt 0 12pt}
+.names span{border:1px solid var(--line);border-radius:99pt;padding:3pt 10pt;font-family:var(--d);font-weight:800;font-size:9pt}
+
+/* brand chapter */
+.kit{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8pt;margin:10pt 0 14pt;break-inside:avoid}
+.kit div{border:1px solid var(--line);border-radius:10pt;padding:11pt 12pt}
+.kit div:nth-child(4){background:var(--black);border-color:var(--black);color:#fff}
+.kit div:nth-child(4) h3{color:#fff}.kit div:nth-child(4) p{color:rgba(255,255,255,.78)}
+.kit span{font-family:var(--m);font-size:7.5pt;color:var(--orange)}
+.kit h3{margin:3pt 0 4pt;font-size:11pt}
+.kit p{font-size:8.6pt;line-height:1.45;margin:0}
+.pal-ex{display:flex;flex-direction:column;gap:8pt;margin:10pt 0 14pt;break-inside:avoid}
+.pal-row{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:5pt;align-items:stretch}
+.pal-k{font-family:var(--d);font-weight:800;font-size:8pt;color:var(--black);display:flex;align-items:center;padding-right:6pt;line-height:1.3}
+.sw{border-radius:8pt;height:52pt;padding:6pt 8pt;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;font-family:var(--m);font-size:6.5pt}
+.sw b{font-family:var(--d);font-weight:800;font-size:8.5pt;color:inherit}
+.sw.lt{color:var(--black);border:1px solid var(--line)}
+.cobrand{display:grid;grid-template-columns:2.1in 1fr;gap:16pt;align-items:center;margin:10pt 0 14pt;break-inside:avoid}
+.cobrand ul{margin:0}
+.cb-lock{border:1px solid var(--line);border-radius:12pt;padding:18pt 16pt;text-align:center;background:#fff;position:relative;overflow:hidden}
+.cb-lock::before{content:"";position:absolute;left:0;right:0;top:0;height:3pt;background:#2F3E36}
+.cb-name{font-family:var(--d);font-weight:900;font-size:19pt;line-height:1;color:#2F3E36}
+.cb-sub{font-size:7.5pt;color:var(--muted);margin-top:4pt}
+.cb-bar{height:1px;background:var(--line);margin:12pt 0 10pt}
+.cb-badge{display:inline-flex;align-items:center;gap:6pt;font-family:var(--d);font-weight:800;font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase;color:var(--black)}
+.cb-badge img{width:18pt}
+
+/* who chapter */
+.who-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8pt;margin:10pt 0 14pt;break-inside:avoid}
+.who-grid div{border:1px solid var(--line);border-radius:10pt;padding:11pt 12pt}
+.who-grid span{font-family:var(--m);font-size:7.5pt;color:var(--orange)}
+.who-grid h3{margin:3pt 0 4pt;font-size:10.5pt}
+.who-grid p{font-size:8.6pt;line-height:1.45;margin:0}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:10pt;margin:10pt 0 14pt;break-inside:avoid}
+.fit>div{border-radius:10pt;padding:13pt 15pt}
+.fit .k{font-family:var(--d);font-weight:800;font-size:7pt;letter-spacing:.24em;text-transform:uppercase;margin-bottom:8pt}
+.fit ul{margin:0;padding-left:14pt;font-size:9pt}
+.fit-y{background:var(--black);color:#fff}
+.fit-y .k{color:#FF8A2B}
+.fit-y li{color:rgba(255,255,255,.88)}
+.fit-n{border:1px solid var(--line)}
+.fit-n .k{color:var(--muted)}
+.fit-n ul li::marker{color:var(--muted)}
+
+/* closing */
+.close{page:bleed;break-before:page;height:11in;width:8.5in;background:var(--black);color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1in}
+.close .gl{position:absolute;left:0;right:0;top:0;height:6pt;background:var(--grad)}
+.close img{width:90pt;margin-bottom:28pt}
+.close .q{font-family:var(--d);font-weight:900;font-size:30pt;line-height:1.1;letter-spacing:-.02em;max-width:5.6in}
+.close .q span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.close .sig{margin-top:22pt;font-size:11pt;color:rgba(255,255,255,.7)}
+.close .rule{display:flex;align-items:center;gap:12pt;margin:34pt 0 0;font-family:var(--d);font-weight:700;font-size:8pt;letter-spacing:.34em;color:#FF8A2B;width:4in}
+.close .rule::before,.close .rule::after{content:"";flex:1;height:1.5pt;background:#FF8A2B}
+.close .rule::after{background:var(--violet)}
+.close .sites{position:absolute;bottom:.7in;left:0;right:0;font-family:var(--m);font-size:8pt;color:rgba(255,255,255,.55);line-height:1.8}
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail">The Timaci Coaching &amp; Matchmaking Program: a professional guide to the combined system, training, directory and marketing.</template>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="gl"></div>
+  <div class="cv-top"><img src="assets/mark-white.png" alt=""><div><div class="cv-word">timaci<span>.academy</span></div><div class="cv-tag">LOVE, STRUCTURED.</div></div></div>
+  <div class="cv-eb">COACHING &amp; MATCHMAKING · ONE SYSTEM</div>
+  <div class="cv-h">The Timaci Coaching &amp; Matchmaking <span>Program</span></div>
+  <p class="cv-lede">Coaching prepares the heart. Matchmaking finds the partner. One patented system does both, and this book shows you exactly how it works, how you get trained, and how singles find you on Timaci.Pro.</p>
+  <div class="cv-list">
+    <div><b>01</b>Why coaching + matchmaking belong in one system</div>
+    <div><b>02</b>Inside Timaci.Academy: the 20-lesson training &amp; your license</div>
+    <div><b>03</b>Inside Timaci.Pro: the directory where clients find you</div>
+    <div><b>04</b>Your marketing engine: reels, ads &amp; automation, taught</div>
+  </div>
+  <div class="cv-by"><div><strong>Anna Goodwin</strong>Creator of the Timaci Method™ · with Megan Ullmann, VP Timaci.Pro</div><div class="cv-sites">Timaci.com<br>Timaci.Academy<br>Timaci.Pro</div></div>
+</section>
+
+<!-- TOC -->
+<section class="toc">
+  <div class="eb">The Timaci Program · Professional Guide</div>
+  <h1>Contents</h1>
+  <ol>
+    <li><span class="n">00</span><a href="#c0">How to Use This Book</a></li>
+    <li><span class="n">01</span><a href="#c1">Why Coaching &amp; Matchmaking Belong Together</a></li>
+    <li><span class="n">02</span><a href="#c2">The Problem With Choosing Only One</a></li>
+    <li><span class="n">03</span><a href="#c3">The Timaci Method™: Your Shared Toolkit</a></li>
+    <li><span class="n">04</span><a href="#c4">The Combined System: A Client's Journey Through Timaci</a></li>
+    <li><span class="n">05</span><a href="#c5">Inside Timaci.Academy: Your Training &amp; License</a></li>
+    <li><span class="n">06</span><a href="#c6">Inside Timaci.Pro: Where Clients Find You</a></li>
+    <li><span class="n">07</span><a href="#c7">Your Marketing Engine: Reels, Ads &amp; Automation</a></li>
+    <li><span class="n">08</span><a href="#cb">Your Personal Brand: Built With You</a></li>
+    <li><span class="n">09</span><a href="#c8">Start With $0: Your Free Toolkit &amp; Going Organic</a></li>
+    <li><span class="n">10</span><a href="#c9">Your Setup &amp; Your Money: How Timaci Pays You</a></li>
+    <li><span class="n">11</span><a href="#cw">Who This Program Is For</a></li>
+    <li><span class="n">12</span><a href="#c11">Meet the Team Behind the Method</a></li>
+    <li><span class="n">13</span><a href="#c12">Take the First Step</a></li>
+  </ol>
+  <p class="fine">The Timaci Method™ is a utility-patented, eight-stage relationship framework created by Anna Goodwin, Tanoia LLC. Timaci.Academy trains and licenses professionals; Timaci.Pro is the directory where singles find them. Program details, prices, and inclusions described in this book reflect the program as of publication and may be updated. Confirm current details at Timaci.Academy.</p>
+</section>
+
+<!-- 00 -->
+<section class="ch" id="c0">
+  <div class="ch-open"><div class="ch-num o">00</div><div class="eb">Before you start</div><h1>How to Use This Book</h1></div>
+  <p class="lead">This book is for two readers at once:</p>
+  <div class="two">
+    <div class="card"><h3>You, the professional</h3><p>Or future professional: a coach, matchmaker, therapist, teacher, or career-changer who wants to help people find and keep love, and wants to see exactly what the Timaci Program gives you before you commit to anything.</p></div>
+    <div class="card k"><h3>The people you serve</h3><p>Because everything in this system ultimately points to one outcome: singles who stop wasting years and start building intentional love with someone aligned.</p></div>
+  </div>
+  <p>By the last page, you'll know three things with total clarity:</p>
+  <ol class="steps">
+    <li><b>The philosophy:</b> why the Timaci program fuses coaching and matchmaking into one system, and why that fusion is the whole point (Chapters 1–4).</li>
+    <li><b>The training:</b> what you learn inside Timaci.Academy, the three enrollment paths, and how your license works (Chapter 5).</li>
+    <li><b>The visibility:</b> how Timaci.Pro puts you in front of singles who are actively looking, how we build your personal brand with you, and how the marketing engine fills your calendar (Chapters 6–8).</li>
+  </ol>
+  <div class="call"><div class="k">A promise up front</div><p>Nothing in this book asks you to abandon what you already do. If you're already a coach, matchmaking is the missing half. If you're already a matchmaker, coaching is the missing half. If you're neither yet, you're about to learn both, as one skill, in one system.</p></div>
+  <h2>Two questions, answered honestly</h2>
+  <h3>“Do I have to choose between coaching and matchmaking?”</h3>
+  <p>No. That's the old model, and this book explains why it fails clients, and how the combined model serves them better while building you a stronger business.</p>
+  <h3>“Do I need a big audience or marketing experience to start?”</h3>
+  <p>No. The Academy includes marketing training, your tools, and your first year on Timaci.Pro free. The visibility piece is built into the program, not left to you.</p>
+</section>
+
+<!-- 01 -->
+<section class="ch" id="c1">
+  <div class="ch-open"><div class="ch-num">01</div><div class="eb">Chapter one</div><h1>Why Coaching &amp; Matchmaking Belong Together</h1></div>
+  <p class="lead">For decades, the relationship industry has been split in two.</p>
+  <p>On one side: <b>coaches</b>. They do beautiful inner work: self-awareness, confidence, healing, clarity. A client leaves coaching knowing exactly who they are and what they need. And then… they go back to the same dating apps, alone, to find their own partner.</p>
+  <p>On the other side: <b>matchmakers</b>. They do beautiful introductions: vetted, hand-selected, intentional. A client meets wonderful people. And then… they meet them unprepared, repeating the same patterns that broke every relationship before.</p>
+  <p class="pull">Each half keeps failing at <span>the other half's job.</span></p>
+  <h2>The two halves of the same human need</h2>
+  <table>
+    <tr><th></th><th>Coaching alone</th><th>Matchmaking alone</th></tr>
+    <tr><td class="t">What it does brilliantly</td><td>Prepares the person: gifts, needs, standards, timing, communication</td><td>Provides the people: vetted, aligned, intentional introductions</td></tr>
+    <tr><td class="t">Where it stops</td><td>The client must still find their own partner, usually back on the apps</td><td>The client meets great people with no preparation to recognize or keep the right one</td></tr>
+    <tr><td class="t">The client's gap</td><td>“I know what I want. But where is the person?”</td><td>“The people are wonderful. So why does it keep falling apart?”</td></tr>
+  </table>
+  <p>You already know how this ends, because you've watched it: the coached client can't find anyone, and the matched client can't keep anyone. Both are half-served.</p>
+  <h2>The Timaci answer: one system, both halves</h2>
+  <p>The Timaci coaching and matchmaking program was built on a strong belief: <b>coaching and matchmaking are not two industries. They are two halves of one system.</b> A person needs to be prepared before they can recognize the right partner, and they need to be introduced to actually meet them. Preparation without introduction is a mirror. Introduction without preparation is a lottery.</p>
+  <p>So in the Timaci system, the professional learns both. You prepare your client with the Method, and you connect them with aligned partners: through your own introductions, and through the network of every other Timaci professional on Timaci.Pro.</p>
+  <div class="dark"><div class="k">The one-sentence version</div><p>Timaci trains you to prepare hearts and bring them together, so no client is ever left holding half of what they need. That is why the program says: <b>coaching and matchmaking, one system, Before · During · Forever.</b></p></div>
+</section>
+
+<!-- 02 -->
+<section class="ch" id="c2">
+  <div class="ch-open"><div class="ch-num">02</div><div class="eb">Chapter two</div><h1>The Problem With Choosing Only One</h1></div>
+  <p class="lead">Let's look closer at what happens to real people inside each half-industry, because as a professional, your business model decides how completely your clients are served.</p>
+  <h2>The coached-but-single client</h2>
+  <p>Anna Goodwin (founder of the Method, coach and matchmaker for over 20 years, and former owner of It's Just Lunch, Colorado) watched this pattern for two decades. A client finishes coaching: she knows her gifts, she can name her Top 5 Needs, she can run a Kiskii conversation in her sleep. Then she opens a dating app at 11 p.m. and meets… whoever the algorithm sends.</p>
+  <p>All that clarity, applied to a pool of unvetted strangers. The coaching was real. The outcomes still stalled, because <b>clarity needs a supply of aligned people to apply itself to.</b></p>
+  <h2>The matched-but-unprepared client</h2>
+  <p>Now the mirror image. A matchmaker introduces a wonderful man to a wonderful woman. Within three dates it collapses, not because either person was wrong, but because nobody had surfaced their Top 5 Needs, their time frame, or their Rencya values. Two good people, misaligned on the life they were each trying to build. The matchmaker's work wasn't wasted. It was undermined by the missing preparation.</p>
+  <h2>What this costs you as a professional</h2>
+  <ul>
+    <li><b>Outcomes:</b> half-served clients get half-results, and your reputation rides on results.</li>
+    <li><b>Referrals:</b> a client who found and kept love refers for years. A client who stalled, politely doesn't.</li>
+    <li><b>Revenue:</b> coaching-only practices must constantly re-fill the top of the funnel; matchmaking-only practices finish when the intro is made. The combined system serves a client from first session to lasting relationship: a longer, deeper, more valuable relationship with every client.</li>
+    <li><b>Fulfillment:</b> you became a professional to see people happy. The combined system is the only version where you see the whole story happen.</li>
+  </ul>
+  <div class="call"><div class="k">The proof is in the directory</div><p>Look at the Timaci.Pro directory and you'll see the proof in the titles: nearly every professional there is listed as a coach <i>and</i> matchmaker: therapists, wellness practitioners, and dating coaches who added the other half. Many Timaci professionals do both. That's not a coincidence. It's the design.</p></div>
+</section>
+
+<!-- 03 -->
+<section class="ch" id="c3">
+  <div class="ch-open"><div class="ch-num">03</div><div class="eb">Chapter three</div><h1>The Timaci Method™: Your Shared Toolkit</h1></div>
+  <p class="lead">Every Timaci coach and matchmaker works from the same patented framework: a structured, eight-stage method for building relationships with clarity, Daily Respect, and emotional alignment. The name comes from intimacy, because that's what the whole system protects.</p>
+  <p>You'll master all eight stages in your Academy training. Here's the map:</p>
+  <table>
+    <tr><th>#</th><th>Stage</th><th>What it gives the client</th><th>Who uses it most</th></tr>
+    <tr><td class="n">1</td><td class="t">Your Gifts</td><td>Know the natural value they bring: stop performing, start expressing</td><td><span class="who c">Coach</span></td></tr>
+    <tr><td class="n">2</td><td class="t">Manifest the Relationship</td><td>A clear vision of the dynamic they're building, not a fantasy partner</td><td><span class="who c">Coach</span></td></tr>
+    <tr><td class="n">3</td><td class="t">Home Chemistry &amp; DRiT</td><td>Peace that feels like home + the daily respect that sustains it</td><td><span class="who b">Both</span></td></tr>
+    <tr><td class="n">4</td><td class="t">Top 5 Relationship Needs</td><td>Two universal needs + three personal ones: a compass for every decision</td><td><span class="who b">Both</span></td></tr>
+    <tr><td class="n">5</td><td class="t">Communication Before the Kiskii Date</td><td>Values exchanged before chemistry clouds judgment</td><td><span class="who b">Both</span></td></tr>
+    <tr><td class="n">6</td><td class="t">The Kiskii Date</td><td>A “miracle” first date: alignment confirmed, presence over performance</td><td><span class="who m">Matchmaker</span></td></tr>
+    <tr><td class="n">7</td><td class="t">Rencya Negotiation</td><td>Seven life areas negotiated openly: finances, lifestyle, children, intimacy, and more</td><td><span class="who b">Both</span></td></tr>
+    <tr><td class="n">8</td><td class="t">Timaci Believer</td><td>The identity that makes it last: love is not found, it's built</td><td><span class="who b">Both</span></td></tr>
+  </table>
+  <h2>Why one shared method changes your practice</h2>
+  <ul>
+    <li><b>A common language.</b> When every professional on Timaci.Pro speaks “Top 5 Needs,” “DRiT,” “Kiskii,” and “Rencya,” clients can move between coaching and matchmaking, and between professionals, without ever restarting from zero.</li>
+    <li><b>A shared network.</b> Your prepared clients can be introduced to matches prepared by other Timaci professionals. Your directory profile is an entry into a network, not just a listing.</li>
+    <li><b>A provable process.</b> The Method is utility-patented and structured. You can show a skeptical client exactly what they'll do and why it works, in weeks, not years.</li>
+  </ul>
+  <div class="dark"><div class="k">Love is a skill</div><p>That's the phrase you'll hear everywhere at Timaci, and the Method is simply the curriculum for teaching it: <b>Before</b> (self-awareness), <b>During</b> (dating and choosing well), <b>Forever</b> (building and keeping).</p></div>
+</section>
+
+<!-- 04 -->
+<section class="ch" id="c4">
+  <div class="ch-open"><div class="ch-num">04</div><div class="eb">Chapter four</div><h1>The Combined System: A Client's Journey Through Timaci</h1></div>
+  <p class="lead">Philosophy is easy to agree with. So let's make it concrete: here is what one client's journey looks like when coaching and matchmaking run as one system.</p>
+  <h2>Meet “Maria,” 42</h2>
+  <p>The composite client every Timaci professional learns to serve. Maria is accomplished, thoughtful, and tired. Two long relationships that went nowhere, a string of app dates that blurred together, and a quiet fear that she's missed her window. In the old world, she'd sign up with a coach <i>or</i> a matchmaker. In the Timaci world, she gets both halves from day one:</p>
+  <table>
+    <tr><th>Phase</th><th>What you do · coach hat</th><th>What you do · matchmaker hat</th></tr>
+    <tr><td class="t">1. Prepare</td><td>Guided exercises: her Gifts, her Top 5 Needs, her DRiT list, her time frame. She writes her Timaci Dating Profile.</td><td>You learn her deeply, because you'll be matching her yourself.</td></tr>
+    <tr><td class="t">2. Align</td><td>Rehearse the pre-Kiskii conversation and the Rencya questions until they feel natural, not rehearsed.</td><td>Introduce vetted, aligned candidates from your own network and other Timaci professionals' client pools.</td></tr>
+    <tr><td class="t">3. Date</td><td>Pre-date intentions, post-date analysis, green flags and red flags. She's never dating blind.</td><td>Curate the pipeline; adjust the search as her clarity sharpens.</td></tr>
+    <tr><td class="t">4. Choose</td><td>Exclusivity, commitment, and time-frame conversations, with words for every hard moment.</td><td>Support the transition as matches become relationship.</td></tr>
+    <tr><td class="t">5. Keep</td><td>Rencya negotiations, conflict and repair, long-term stability rituals.</td><td>Periodic check-ins as the relationship matures.</td></tr>
+  </table>
+  <h2>The professional's choice of hats</h2>
+  <p>Some Timaci professionals run both hats themselves. Others specialize and work the network: a coaching-heavy professional refers prepared clients to matchmaking-heavy colleagues, and receives their prepared clients in return. Either way, the client never falls into a gap, because the whole network shares one method, one language, and one directory.</p>
+  <div class="call"><div class="k">Why singles trust it</div><p>“Timaci Certified” tells them one thing simply: this professional is licensed in the Method, trained to teach love as a skill, and held to one shared standard of practice. Their story, specialties, programs, a free gift, and their first-call price are all on their profile before a client ever texts them.</p></div>
+  <h2>What it looks like on Timaci.Pro right now</h2>
+  <p>A single searching for help lands on Timaci.Pro and finds professionals like <b>Hannah Smith</b> (Relationship/Life Coach and Matchmaker), <b>Erica Berkowitz</b> (Licensed Therapist &amp; Timaci-Trained Relationship Coach), <b>Terra Cunningham</b> (Timaci Coach &amp; Matchmaker), and <b>Sunshine Sea Carr</b> (Professional Matchmaker &amp; Embodiment Coach, 25+ years). Different backgrounds, one framework. That's the vision of the directory: not a list of strangers, but a network of bilingual professionals, fluent in both preparation and introduction.</p>
+</section>
+
+<!-- 05 -->
+<section class="ch" id="c5">
+  <div class="ch-open"><div class="ch-num">05</div><div class="eb">Chapter five</div><h1>Inside Timaci.Academy: Your Training &amp; License</h1></div>
+  <p class="lead">Timaci.Academy is where you learn the whole craft: the Method, the matchmaking, and the marketing. “Welcome to changing people's lives, one at a time.” Here is exactly what's inside.</p>
+  <h2>The curriculum: everything in one program</h2>
+  <ul>
+    <li><b>20 lessons: the Timaci Method™ + matchmaking.</b> The full eight-stage Method and the matchmaking method, from first meeting to lasting relationship. You learn to prepare clients (Emotional Readiness, Gifts, Core Relationship Structure, Manifestation, Timeframe, Kiskii, Rencya, Believer identity) and to operate the matchmaking practice around them: vetting, matching, date strategy, and progression.</li>
+    <li><b>Marketing training.</b> How to find clients and grow your name, with live training every week. You'll learn the reels-and-ads engine in Chapter 7 of this book as part of your program.</li>
+    <li><b>Your complete business plan.</b> Built around how many hours a week you want to work: full-time practice or a careful side entrance.</li>
+    <li><b>Marketing tools included.</b> Metricool (content scheduling) and GoHighLevel (funnels, calendar, follow-up) training is part of the program. No prior tech experience assumed.</li>
+    <li><b>Timaci.Pro membership: first year free.</b> Your directory listing goes live as soon as you've trained and been approved.</li>
+  </ul>
+  <h2>Choose your training path</h2>
+  <table>
+    <tr><th>Path</th><th>For whom</th><th>What you get</th><th>Tuition</th></tr>
+    <tr><td class="t">Premium Launch</td><td>Professionals who want their setup built for them</td><td>Career Launch training plus a booking page, a connected calendar, and follow-up emails built for your practice</td><td class="p">$6,000</td></tr>
+    <tr class="rec"><td class="t">Career Launch<br><span class="who c" style="margin-top:4pt;display:inline-block">Recommended</span></td><td>Career starters building a coaching or matchmaking practice</td><td>The 20-lesson Method + matchmaking training, marketing skills with Metricool and GoHighLevel, business plan, marketing tools included. Three-year professional license after training and approval.</td><td class="p">$2,500<br><span style="font-family:var(--b);font-weight:400;font-size:7.5pt;color:var(--muted)">payment plans available</span></td></tr>
+    <tr><td class="t">Professional Certification</td><td>Coaches, teachers, therapists &amp; other professionals</td><td>Add the Timaci Method™ and matchmaking to what you already do: the fastest path for established professionals</td><td class="p">$1,200</td></tr>
+  </table>
+  <p style="font-size:9pt;color:var(--muted)">Seats are limited each month. If the current month is full, you apply for the next and keep your place in line.</p>
+  <h2>The 5 steps to launch your Timaci career</h2>
+  <ol class="steps">
+    <li><b>Choose:</b> select your Academy program.</li>
+    <li><b>Enroll:</b> pay your tuition (payment plans available on Career Launch).</li>
+    <li><b>Sign:</b> complete your NDA and License Agreement. This protects the Method, your practice, and the network's shared standard.</li>
+    <li><b>Train:</b> live on Zoom, with Megan Ullmann (VP, Timaci.Pro) welcoming every new professional and training you on your marketing plan.</li>
+    <li><b>Join Timaci.Pro:</b> your first year of membership is free; singles can find you immediately.</li>
+  </ol>
+  <h2>Your license</h2>
+  <p>Completing training and approval grants your professional license to teach and apply the Timaci Method™ (a three-year professional license on Career Launch). “Timaci Certified” is what lets a stranger trust you before she's met you. It says you're licensed in a patented method and trained to teach love as a skill you can learn.</p>
+  <div class="dark"><div class="k">Free Q&amp;A first</div><p>Not ready to enroll? Join the free live Q&amp;A, <b>Wednesdays 7:00 PM ET</b>. Meet Anna on Zoom, ask anything, and see if the Academy is right for you. No pressure, no obligation.</p></div>
+</section>
+
+<!-- 06 -->
+<section class="ch" id="c6">
+  <div class="ch-open"><div class="ch-num">06</div><div class="eb">Chapter six</div><h1>Inside Timaci.Pro: Where Clients Find You</h1></div>
+  <p class="lead">You can be the most gifted coach and matchmaker in the country and still have an empty calendar if the right people can't find you. Timaci.Pro solves the visibility problem: it's the directory where singles search, compare, and contact Timaci professionals.</p>
+  <h2>What a single person sees</h2>
+  <p>The singles' journey on Timaci.Pro is deliberately simple:</p>
+  <ol class="steps">
+    <li><b>Tell us what you need.</b> Search by name, type of professional, specialty, or location, from grief and divorce to dating after 40.</li>
+    <li><b>Meet professionals before committing.</b> Each profile tells a story: the professional's background, top specialties, the Timaci programs they offer, plus a free gift and a discount on their packages, exclusive to directory visitors.</li>
+    <li><b>Text or make an appointment.</b> A quick text with any question, or a low-cost first call to see if it feels right.</li>
+    <li><b>Grow, find love, keep it.</b> Work one-on-one with a Timaci coach or matchmaker. Love is a skill, learned step by step.</li>
+  </ol>
+  <h2>What your profile gives you</h2>
+  <ul>
+    <li><b>Qualified, ready traffic.</b> Visitors to Timaci.Pro are not passive scrollers. They arrived looking for exactly what you do, and the site's own FAQ pre-answers their three big questions: what a matchmaker or love coach does, what it costs, and whether sessions are online or in person.</li>
+    <li><b>Trust before the first hello.</b> “Timaci Certified” on your profile carries the weight of the patented Method, the license, and the network standard.</li>
+    <li><b>Your offers, your prices.</b> Every professional lists their own prices; most start with a first call so the fit is checked both ways before any commitment.</li>
+    <li><b>Privacy by design.</b> A single's details go only to the professional they contact: no shared pools, no spam, and texts can be stopped any time with a reply of STOP.</li>
+    <li><b>First year free.</b> Your first year of Timaci.Pro membership is included in your Academy training.</li>
+  </ul>
+  <h2>More than a listing: a professional community</h2>
+  <p>Timaci.Pro membership also plugs you into the professional side of the network: the community of fellow coach-matchmakers, the AI-automation training that runs your follow-up and booking for you, the recorded avatar-led trainings, and a live webinar with Anna and Megan every month. And because every professional on the directory shares the Method, referrals flow both ways: your prepared clients meet their prepared clients.</p>
+  <div class="dark"><div class="k">The visibility loop</div>
+    <div class="loop"><span>Academy trains you</span><i>→</i><span>Timaci.Pro displays you</span><i>→</i><span>Singles contact you</span><i>→</i><span>The Method turns a first call into a client</span><i>→</i><span>Your results write your reviews</span><i>→</i><span>The next single finds you faster</span></div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="ch" id="c7">
+  <div class="ch-open"><div class="ch-num">07</div><div class="eb">Chapter seven</div><h1>Your Marketing Engine: Reels, Ads &amp; Automation</h1></div>
+  <p class="lead">The Academy's marketing training teaches you to build your own visibility beyond the directory: deliberately simple, deliberately cheap, and taught step by step even if you've never posted a reel or run an ad in your life. This is the same engine described in our companion book, <i>How To Run Ads For Free</i>. The short version:</p>
+  <h2>One channel, two reels a day</h2>
+  <table>
+    <tr><th>Channel</th><th>Best for</th></tr>
+    <tr><td class="t">Instagram</td><td>25–45 serious daters</td></tr>
+    <tr><td class="t">TikTok</td><td>Fastest reach, youngest audience</td></tr>
+    <tr><td class="t">Facebook</td><td>35–65, the classic matchmaking client</td></tr>
+    <tr><td class="t">YouTube Shorts</td><td>Deep-trust researchers</td></tr>
+  </table>
+  <ul>
+    <li><b>Choose ONE channel</b> that fits your clients.</li>
+    <li><b>Post 2 reels a day:</b> a value reel in the morning, a connection reel in the evening. Batch all 14 for the week in one 90-minute sitting.</li>
+    <li><b>Three ways to make them:</b> free ready-made reels from the Timaci library, your own AI avatar (built once, speaks your scripts), or filmed yourself. Pick what you'll actually sustain.</li>
+    <li><b>Schedule everything in Metricool</b> (included with your training) so posting happens on autopilot.</li>
+  </ul>
+  <h2>The $5/day ad &amp; the comment-to-DM loop</h2>
+  <ul>
+    <li>Simple, clear ads on Facebook &amp; Instagram, starting at <b>$5/day</b>, pointing cold traffic at your profile and your offer.</li>
+    <li>A viewer comments → your automation instantly DMs the right link → the call books on your calendar.</li>
+    <li>The loop works while you sleep; you just take the calls.</li>
+    <li><b>Track everything:</b> UTM tags on every link tell you which channel brings the calls, so you post where it pays.</li>
+  </ul>
+  <h2>What the engine is really for</h2>
+  <p>Marketing in the Timaci system isn't about going viral. It's the Kiskii principle applied to your business: communicate clearly who you are, what you provide, and who it's for, and let the aligned people step forward while the misaligned filter themselves out. <b>Your clients self-select. You never chase.</b></p>
+  <div class="call"><div class="k">Wherever you're starting from</div><p>Already have marketing skills? The engine multiplies them. Starting from zero? The live weekly training walks you through every click. Either way, the tools (Metricool and GoHighLevel) are part of your program, not extra purchases.</p></div>
+</section>
+
+<!-- 08 -->
+<section class="ch" id="cb">
+  <div class="ch-open"><div class="ch-num o">08</div><div class="eb">Chapter eight · Your brand</div><h1>Your Personal Brand: Built With You</h1></div>
+  <p class="lead">Clients don't book a method. They book a person they trust to teach it. The Timaci Method gives you the credibility; your personal brand is what makes the right client say <i>“that's who I want.”</i> So we don't leave it to chance: <b>Timaci helps you set up your personal brand (your story, your voice, your colors) as part of your program.</b></p>
+  <p>You keep your own name and your own identity. Timaci gives you the structure, the tools and the co-branding that connect you to a patented method and a trusted network.</p>
+
+  <h2>What we build together</h2>
+  <div class="kit">
+    <div><span>01</span><h3>Your lane</h3><p>Who you serve and why you. One clear sentence: <i>“I help singles dating after divorce, 40+, choose alignment over chemistry.”</i></p></div>
+    <div><span>02</span><h3>Your story</h3><p>The three-paragraph story behind your work: where you were, what you learned, why you chose a structured method.</p></div>
+    <div><span>03</span><h3>Your voice</h3><p>How you sound in reels, captions, emails and sessions: three voice words, phrases you use, phrases you never use.</p></div>
+    <div><span>04</span><h3>Your colors</h3><p>A personal palette of 3–4 colors that is yours, and sits comfortably next to the Timaci mark.</p></div>
+    <div><span>05</span><h3>Your look</h3><p>Fonts, photo direction and a simple style for your reels, profile and website, so everything looks like one person.</p></div>
+    <div><span>06</span><h3>Your co-brand</h3><p>How to show “Timaci Certified” alongside your name, the right way, on every page and post.</p></div>
+  </div>
+
+  <h2>Your voice: three words, used everywhere</h2>
+  <p>We help you choose three voice words and turn them into simple rules you can follow in every caption, email and session. Here's an example for a coach whose voice is <b>warm · direct · hopeful</b>:</p>
+  <table>
+    <tr><th>Voice word</th><th>Sounds like</th><th>Never sounds like</th></tr>
+    <tr><td class="t">Warm</td><td>“I've been where you are. You're not too late.”</td><td>Clinical, distant, lecturing</td></tr>
+    <tr><td class="t">Direct</td><td>“Chemistry isn't enough. Here's what to look for instead.”</td><td>Vague, hedging, over-explaining</td></tr>
+    <tr><td class="t">Hopeful</td><td>“Love is a skill, and you can learn it.”</td><td>Fear-based, pressuring, “last chance”</td></tr>
+  </table>
+  <p>Your voice always carries the Timaci language (DRiT, Top 5 Needs, Kiskii, Rencya), so clients hear one method, and still hear <i>you</i>.</p>
+
+  <h2>Your colors: your own, next to ours</h2>
+  <p>Your palette is chosen around your personality, your clients and your story. Timaci's colors stay with the Timaci mark and the “Timaci Certified” badge, so your brand is always yours.</p>
+  <div class="pal-ex">
+    <div class="pal-row"><div class="pal-k">Example · a warm, grounded coach</div><div class="sw" style="background:#2F3E36"><b>Forest</b>#2F3E36</div><div class="sw" style="background:#C9A27E"><b>Sand</b>#C9A27E</div><div class="sw lt" style="background:#F4EFE8"><b>Linen</b>#F4EFE8</div><div class="sw" style="background:#B5543A"><b>Clay</b>#B5543A</div></div>
+    <div class="pal-row"><div class="pal-k">Example · a modern, polished matchmaker</div><div class="sw" style="background:#1C2B44"><b>Navy</b>#1C2B44</div><div class="sw" style="background:#D9B8B0"><b>Blush</b>#D9B8B0</div><div class="sw lt" style="background:#FFFFFF"><b>White</b>#FFFFFF</div><div class="sw" style="background:#A88B4C"><b>Gold</b>#A88B4C</div></div>
+  </div>
+
+  <h2>Co-branding: you + Timaci Certified</h2>
+  <div class="cobrand">
+    <div class="cb-lock"><div class="cb-name">Your Name</div><div class="cb-sub">Relationship Coach &amp; Matchmaker</div><div class="cb-bar"></div><div class="cb-badge"><img src="assets/mark.png" alt=""><span>Timaci Certified</span></div></div>
+    <ul>
+      <li><b>Your name leads.</b> Your brand is the headline; “Timaci Certified” is the trust mark beneath it.</li>
+      <li><b>The badge stays as designed.</b> Use the official Timaci mark and badge files we give you, without changing the colors or shape.</li>
+      <li><b>Same words, everywhere.</b> “Timaci Certified Coach &amp; Matchmaker” on your profile, website, bio and email signature.</li>
+      <li><b>Protected by your license.</b> The License Agreement explains exactly where and how the Timaci name can appear.</li>
+    </ul>
+  </div>
+
+  <h2>What you walk away with</h2>
+  <table>
+    <tr><th>Asset</th><th>Where you use it</th></tr>
+    <tr><td class="t">Personal brand guide</td><td>Your lane, story, voice words, palette, fonts and photo direction, all on a few pages</td></tr>
+    <tr><td class="t">Timaci.Pro profile copy</td><td>Headline, story and package descriptions, written in your voice</td></tr>
+    <tr><td class="t">Reel &amp; post templates in your colors</td><td>Ready to schedule in Metricool alongside the free Timaci reel library</td></tr>
+    <tr><td class="t">Bio, email signature &amp; co-brand badge</td><td>Social profiles, emails, presentations</td></tr>
+    <tr><td class="t">Branded email templates</td><td>Your GoHighLevel follow-ups and nurture emails</td></tr>
+    <tr><td class="t">Website starter</td><td>When you're ready for your own domain (Chapter 10)</td></tr>
+  </table>
+  <div class="dark"><div class="k">Why it matters</div><p>The free reels get you started. <b>Your brand is what makes people book.</b> When your story, voice and colors are clear, every reel, profile view and email does the same job: it tells the right client you're the person to help them, and lets the wrong ones filter themselves out.</p></div>
+</section>
+
+<section class="ch" id="c8">
+  <div class="ch-open"><div class="ch-num">09</div><div class="eb">Chapter nine · Zero-budget start</div><h1>Start With $0: Your Free Toolkit &amp; Going Organic</h1></div>
+  <p class="lead">Maybe the tuition isn't the question. Right now, the marketing budget is. Good news: the Timaci Program is built so you can launch your entire client pipeline with literally $0. Timaci gives you three tools free, teaches you the routine, and the only thing you spend is patience and consistency. This chapter is the exact how-to.</p>
+  <h2>Your free toolkit (included in the program)</h2>
+  <table>
+    <tr><th>Tool</th><th>What it does for you</th><th>What you do with it</th></tr>
+    <tr><td class="t">Free stock reels</td><td>A library of ready-made, branded reels you can post as your own content</td><td>Fill your channel from day one, before you've ever filmed anything</td></tr>
+    <tr><td class="t">Metricool (free)</td><td>Schedules and auto-publishes your reels on your chosen channel</td><td>Batch once a week; Metricool posts on schedule while you serve clients</td></tr>
+    <tr><td class="t">GoHighLevel (free)</td><td>Your email marketing, follow-up, and funnel engine</td><td>Captures leads from your reels and sells for you automatically</td></tr>
+  </table>
+  <h2>Step 1: Choose the ONE channel that works best for you</h2>
+  <p>Before you post anything, pick the single social channel where your clients actually are: Instagram (25–45 serious daters), TikTok (youngest, fastest reach), Facebook (35–65, the classic matchmaking client), or YouTube Shorts (deep-trust researchers). One channel. Not two, not five. Chapter 7's comparison table and your Academy marketing training walk you through choosing, and once you choose, you build depth there for 90 days.</p>
+  <h2>Step 2: Post the free reels, then grow into your own</h2>
+  <p><b>Week one:</b> post the free stock reels Timaci gives you. Download, schedule in Metricool, done. Your channel looks alive immediately.</p>
+  <p><b>Then we teach you the next level:</b> how to post your own reels and build a personal brand with your own voice. Same rhythm, but the content is yours, filmed on your phone or created with an AI avatar built to look and sound like you (we teach this step by step, and it's optional; plenty of professionals thrive on library reels forever). Your own voice is the long game: the free reels get you started, your voice is what makes people book.</p>
+  <h2>Step 3: Automate the posting: Metricool + AI</h2>
+  <p>Here's the modern shortcut we teach inside the program: connect Metricool to Claude or ChatGPT and the AI drafts your captions, your hooks, and your posting plan, which then flow straight into Metricool's queue, automatically scheduled for the channel you chose. Your week of content can now be planned, written, and scheduled in a single sitting. We teach this connection in the training; it's the difference between “posting” and “running a system.”</p>
+  <h2>Step 4: Use the Timaci community &amp; Timaci page</h2>
+  <ul>
+    <li><b>Complete your Timaci.Pro profile 100%.</b> It's your storefront, your trust badge (“Timaci Certified”), and one of your two client sources (Chapter 10).</li>
+    <li><b>Show up in the community daily (20 minutes):</b> comment substantively on fellow professionals' posts, ask and answer, claim your lane (“I work with singles dating after divorce, 40+”), announce client capacity. The community is your first referral engine: your prepared clients meet their prepared clients.</li>
+    <li><b>Leverage the official Timaci page:</b> reshare its content with your own take, comment early on its posts (a free ad to thousands of your ideal clients), and tag Timaci in your best posts. Amplification costs you nothing.</li>
+    <li><b>Attend the live webinars and weekly Q&amp;A:</b> free visibility with the people most likely to refer you.</li>
+  </ul>
+  <h2>Your first 30 days, $0: the checklist</h2>
+  <table>
+    <tr><th>Week</th><th>Do this</th></tr>
+    <tr><td class="n">1</td><td>Choose your channel · complete Timaci.Pro profile · post first free reels · introduce yourself in the community</td></tr>
+    <tr><td class="n">2</td><td>Daily rhythm locked: 2 reels/day scheduled in Metricool · daily community commenting · reshare Timaci page content</td></tr>
+    <tr><td class="n">3</td><td>GoHighLevel email marketing live · first own reels or AI avatar · connect AI drafting to Metricool</td></tr>
+    <tr><td class="n">4</td><td>Announce client capacity · ask the community for referrals · review DMs, opt-ins, and first conversations</td></tr>
+  </table>
+  <div class="call"><div class="k">The honest math</div><p>Organic-only is slower than adding ads, but it is not slow. A professional who works this daily typically sees first DM conversations in weeks 2–3 and first booked calls within the month. The engine runs on patience and consistency, and when you later add the $5/day ad, you're fueling an engine that's already running.</p></div>
+</section>
+
+<!-- 09 -->
+<section class="ch" id="c9">
+  <div class="ch-open"><div class="ch-num">10</div><div class="eb">Chapter ten</div><h1>Your Setup &amp; Your Money: How Timaci Pays You</h1></div>
+  <p class="lead">Chapter 9 showed you how to start with $0. This chapter shows you where the setup lives, and exactly how money reaches you. The design principle is simple: <b>you can start selling immediately, with zero tech, and earn more as your own platform grows.</b></p>
+  <h2>Your web presence, in stages</h2>
+  <table>
+    <tr><th>Stage</th><th>Where you sell from</th><th>Setup time</th></tr>
+    <tr><td class="t">Now</td><td>Your page on Timaci.pro: sell your packages immediately</td><td>Less than a week</td></tr>
+    <tr><td class="t">Later</td><td>Your own domain and website. We help you set it up (using our Hostinger account to start)</td><td>When you're ready</td></tr>
+    <tr><td class="t">Already have a site?</td><td>We help you update it as needed: keep your domain, add the Timaci pieces</td><td>Ongoing support</td></tr>
+  </table>
+  <p>You are never required to build a website to begin. Your Timaci.Pro page is live in under a week and fully sellable on day one. The website comes later, when you want it, and we build it with you.</p>
+  <h2>Two ways clients find you</h2>
+  <div class="two">
+    <div class="card"><h3>1 · Visibility on Timaci.pro</h3><p>Singles search the directory by specialty and location, find your completed profile, and contact you directly. This is the <b>passive engine</b>: it works because of where you are, not what you post.</p></div>
+    <div class="card k"><h3>2 · Your organic reels</h3><p>The reels you post on your chosen social channel feed people into your GoHighLevel email marketing. Every viewer who opts in enters a system that follows up, nurtures, and sells for you, flowing to affiliates and coaches in the 1-on-1 program. This is the <b>active engine</b>: it works because of what you post.</p></div>
+  </div>
+  <p>Run both and they compound: the directory catches the searchers, the reels catch the scrollers, and GoHighLevel makes sure neither one ever leaks.</p>
+  <h2>How you get paid</h2>
+  <table>
+    <tr><th>What you sell</th><th>Your share</th><th>How</th></tr>
+    <tr><td class="t">Timaci courses (including via a $5/day ad, if you choose to run one)</td><td class="p">50%</td><td>Your referral link / your ad → sale → commission</td></tr>
+    <tr><td class="t">1-on-1 coaching programs</td><td class="p">50–70%</td><td>Client enrolls through you → your share of the program, depending on the program</td></tr>
+    <tr><td class="t">Your own packages on YOUR website (once set up)</td><td class="p">100%</td><td>You keep everything. We helped you build the store; it's yours.</td></tr>
+    <tr><td class="t">Your packages on your Timaci.Pro page</td><td class="p" style="font-size:9pt">From day one</td><td>Start selling immediately, before the website exists</td></tr>
+  </table>
+  <div class="ladder"><div><b>50%</b><span>Timaci courses</span></div><div><b>50–70%</b><span>1-on-1 programs</span></div><div><b>100%</b><span>Your own website</span></div></div>
+  <p><b>Read that table again: the path goes 50% → 50–70% → 100%.</b> Timaci's split rewards you for growing your own platform. The program is designed to make itself less necessary over time, not more. We win by building your brand, not renting it.</p>
+  <h2>The sales ladder: e-book → course → coaching</h2>
+  <p>Everything sells in one sequence, and the automation does the climbing for you:</p>
+  <ol class="steps">
+    <li><b>The e-book sells first:</b> low price, low risk, instant trust.</li>
+    <li><b>The email marketing in GoHighLevel then sells the courses</b> to everyone who bought the e-book, automatically, on a schedule you don't touch.</li>
+    <li><b>Coaching sells last:</b> the same email system presents your 1-on-1 packages to the people who already bought the course. By the time a human conversation happens, they've already said yes twice.</li>
+  </ol>
+  <h2>So what is YOUR job?</h2>
+  <p>This is the part professionals love most. You already have the coaching program: the Method, the training, the tools. The automation runs the funnel. Which means your weekly focus comes down to three things:</p>
+  <ol class="steps">
+    <li><b>Post reels:</b> 2 a day on your one channel (batched, scheduled, AI-assisted).</li>
+    <li><b>Follow up with clients:</b> the human moments no system should replace.</li>
+    <li><b>Communicate:</b> take the calls, run the sessions, be the professional they came for.</li>
+  </ol>
+  <p>Everything else (lead capture, email sequences, the e-book-to-course-to-coaching ladder, scheduling) is automatic inside GoHighLevel.</p>
+  <div class="dark"><div class="k">The whole business in one sentence</div><p>Choose one channel, post two reels a day, let the free tools and automation sell the ladder (e-book → course → coaching), start earning on your Timaci.Pro page in under a week, add a $5/day ad when you're ready, and grow toward 100% on your own website, patiently and consistently, until your personal brand does the selling for you.</p></div>
+</section>
+
+<!-- WHO -->
+<section class="ch" id="cw">
+  <div class="ch-open"><div class="ch-num">11</div><div class="eb">Chapter eleven</div><h1>Who This Program Is For</h1></div>
+  <p class="lead">The Timaci Program was built for people who want to help others find and keep love, and are ready to do it with structure. There are many doors in. Here are the people who walk through them.</p>
+  <div class="who-grid">
+    <div><span>01</span><h3>Dating &amp; relationship coaches</h3><p>You already do the inner work. Timaci adds the missing half (matchmaking), plus a patented method and a directory that sends you clients.</p></div>
+    <div><span>02</span><h3>Matchmakers</h3><p>You already make great introductions. Timaci adds the preparation, so your matches recognize the right person and keep them.</p></div>
+    <div><span>03</span><h3>Therapists &amp; counselors</h3><p>Add a structured, non-clinical relationship framework to your practice, and a new way to serve singles and couples.</p></div>
+    <div><span>04</span><h3>Life &amp; wellness professionals</h3><p>Coaches, stylists, holistic and embodiment practitioners whose clients already talk to them about love.</p></div>
+    <div><span>05</span><h3>Career changers</h3><p>No coaching background yet? Career Launch teaches you the Method, matchmaking and the business, step by step.</p></div>
+    <div><span>06</span><h3>Teachers &amp; educators</h3><p>Bring healthy-relationship skills to students. A complimentary academic license is available for classroom use.</p></div>
+  </div>
+
+  <h2>This program is a fit if you…</h2>
+  <div class="fit">
+    <div class="fit-y"><div class="k">It's for you</div><ul>
+      <li>Want to help people build intentional, lasting relationships</li>
+      <li>Believe love is a skill that can be learned</li>
+      <li>Like structure, and want a proven method to teach from</li>
+      <li>Are willing to post, follow up and show up consistently</li>
+      <li>Want to build your own brand inside a trusted network</li>
+      <li>Value privacy, respect and clear standards</li>
+    </ul></div>
+    <div class="fit-n"><div class="k">It's not for you if you…</div><ul>
+      <li>Want a get-rich-quick business with no consistent effort</li>
+      <li>Prefer to improvise without a framework</li>
+      <li>Aren't comfortable talking about money, intimacy or timelines</li>
+      <li>Want to change or rebrand the Method as your own</li>
+      <li>Aren't willing to follow the license and network standards</li>
+    </ul></div>
+  </div>
+
+  <h2>Which path fits where you are?</h2>
+  <table>
+    <tr><th>If you are…</th><th>Start with</th><th>Tuition</th></tr>
+    <tr><td class="t">An established coach, therapist, teacher or professional</td><td>Professional Certification: add the Method and matchmaking to what you already do</td><td class="p">$1,200</td></tr>
+    <tr class="rec"><td class="t">New to coaching or matchmaking</td><td>Career Launch: the Method, matchmaking, marketing and your business plan</td><td class="p">$2,500</td></tr>
+    <tr><td class="t">Ready to launch, and want your setup done for you</td><td>Premium Launch: Career Launch plus your booking page, calendar and follow-ups built</td><td class="p">$6,000</td></tr>
+  </table>
+  <div class="dark"><div class="k">Not sure yet?</div><p>Join the free <b>Wednesday 7:00 PM ET</b> Q&amp;A with Anna. Ask anything, and you'll know quickly whether this program is right for you.</p></div>
+</section>
+
+<!-- 11 -->
+<section class="ch" id="c11">
+  <div class="ch-open"><div class="ch-num">12</div><div class="eb">Chapter twelve</div><h1>Meet the Team Behind the Method</h1></div>
+  <p class="lead">A program is only as good as the people who teach it. Here's who you'll learn from:</p>
+  <div class="team">
+    <div class="person"><img class="ph-img" src="assets/anna-goodwin.jpg" alt="Anna Goodwin, founder of the Timaci Method"><h3>Anna Goodwin</h3><div class="role">Founder · Creator of the Timaci Method™</div><p>Coach and matchmaker for over 20 years, former owner of It's Just Lunch, Colorado, and founder of Tanoia LLC. Anna built the Timaci Method after two decades of watching prepared-but-single clients and matched-but-unprepared clients each fail alone, and the combined system is her answer. Her mission: <b>“Change lives for great happiness. Loneliness ends here.”</b></p></div>
+    <div class="person"><img class="ph-img" src="assets/megan-ullmann.jpg" alt="Megan Ullmann, VP Timaci.Pro" style="object-position:50% 22%"><h3>Megan Ullmann</h3><div class="role">VP, Timaci.Pro</div><p>Megan teaches every new professional personally and trains you on your marketing plan. She oversees Timaci.Pro and Timaci.Academy, teaches the AI-automation training, and co-hosts the monthly live webinar with Anna. You will be assigned with an onboarding person to assist you with getting access to the tools you need and help you along the way with any questions you may have. </p></div>
+  </div>
+  <h2>The Lead Timaci Professionals</h2>
+  <div class="two">
+    <div class="card"><h3>Dr. Carol Morgan</h3><p><b>Lead Timaci License.</b> Ph.D.-level relationship and communication expert helping clients apply the Method for results in weeks, not years. Her lead-professional session: “This Is Gold.”</p></div>
+    <div class="card"><h3>Erica Berkowitz, LCSW</h3><p><b>Licensed Therapist &amp; Timaci-Trained Relationship Coach</b>, blending clinical expertise with the Method. Her lead-professional session: “The Timaci Method.”</p></div>
+  </div>
+  <h2>And the network you join</h2>
+  <div class="names"><span>Hannah Smith</span><span>Sunshine Sea Carr</span><span>Zenya Brazy</span><span>Terra Cunningham</span><span>Angelica Lara</span></div>
+  <p>Coaches, matchmakers, therapists, and holistic practitioners who each took a different door into the Program, and now serve clients as one network, on one method, on one directory. When you join, your name goes on that same wall at Timaci.Pro.</p>
+  <div class="call"><div class="k">Hear them before you apply</div><p>Timaci.Academy features the recorded sessions from Dr. Carol Morgan and Erica Berkowitz: real lead professionals, teaching real content. Watch them and you'll know within minutes whether this room is for you.</p></div>
+</section>
+
+<!-- 12 -->
+<section class="ch" id="c12">
+  <div class="ch-open"><div class="ch-num o">13</div><div class="eb">Chapter thirteen · Your move</div><h1>Take the First Step</h1></div>
+  <p class="lead">You've seen the whole system now: why coaching and matchmaking belong together, how the patented Method connects them, what the Academy trains and licenses, and how Timaci.Pro makes you visible to the singles who need you.</p>
+  <p>Everything left is one decision. Here's the gentle, no-pressure way to make it:</p>
+  <div class="dark"><div class="k">Start with the free Wednesday Q&amp;A</div><p>Every <b>Wednesday at 7:00 PM ET</b>, Anna hosts a free live Q&amp;A on Zoom. Meet her, ask your questions, and see if the Timaci Academy is right for you. It's optional, free, and there's no follow-up ambush. Just clarity, which is rather the point of everything we teach.</p></div>
+  <h2>Then, if it feels aligned: apply</h2>
+  <ol class="steps">
+    <li><b>Choose your path:</b> Professional Certification ($1,200), Career Launch ($2,500, payment plans), or Premium Launch ($6,000, setup built for you).</li>
+    <li><b>Enroll:</b> seats are limited each month; if this month is full, you're first in line for the next.</li>
+    <li><b>Sign</b> your NDA and License Agreement.</li>
+    <li><b>Train:</b> live on Zoom, welcomed personally by Megan Ullmann.</li>
+    <li><b>Join Timaci.Pro:</b> first year free. Singles find you. Your practice begins.</li>
+  </ol>
+  <h2>Where to go</h2>
+  <table>
+    <tr><th>Site</th><th>What it's for</th></tr>
+    <tr><td class="t">Timaci.Academy</td><td>Program details, the three training paths, lead-professional videos, free Q&amp;A, and your application</td></tr>
+    <tr><td class="t">Timaci.Pro</td><td>The professional directory: see real profiles, how singles search, and where your page will live. Already a professional? Apply to join the directory.</td></tr>
+    <tr><td class="t">Timaci.com</td><td>The Method itself: the book, the course, the ecosystem behind it all</td></tr>
+  </table>
+</section>
+
+<!-- CLOSING -->
+<section class="close">
+  <div class="gl"></div>
+  <img src="assets/mark-white.png" alt="Timaci mark">
+  <div class="q">Coaching prepares the heart.<br>Matchmaking brings the heart home.<br><span>One system does both.</span></div>
+  <div class="sig">“Welcome to changing people's lives, one at a time.” — Anna Goodwin</div>
+  <div class="rule">LOVE, STRUCTURED.</div>
+  <div class="sites">Easy · Happy · Last — www.Timaci.com · www.Timaci.Academy · www.Timaci.Pro<br>Prices and program inclusions reflect the program as of publication and may change; seats are limited monthly.<br>The Timaci Method™ is a utility patent of Tanoia LLC. © 2026 Tanoia LLC. All rights reserved.</div>
+</section>
+</body>
+</html>
