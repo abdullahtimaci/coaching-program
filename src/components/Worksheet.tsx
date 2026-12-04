@@ -251,7 +251,8 @@ function WorksheetEditor({ tool, index, mode, initial, viewingName }: Props) {
 
       <div className="ws-foot">
         <Link href={`/method/curriculum/${tool.lesson}`} className="lnk"><Icon name="book" size={14} /> Open Lesson {pad(tool.lesson)}</Link>
-        <span className="mono muted">© Timaci Method · Anna Goodwin · Tanoia LLC</span>
+        {/* Entity and form from the ebook ("© 2026 Tanoia LLC") and README ("Timaci Method™ (creator: Anna Goodwin, Tanoia LLC)"). */}
+        <span className="mono muted">© 2026 Tanoia LLC · The Timaci Method™ · Anna Goodwin</span>
       </div>
     </div>
   );
