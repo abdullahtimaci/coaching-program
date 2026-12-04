@@ -9,7 +9,7 @@ import { LessonBlocks } from "@/components/LessonBlocks";
 import { LessonView, type LessonSection } from "@/components/LessonView";
 import { Eyebrow, Motif, TopBar, type Crumb } from "@/components/ui";
 import { CLERK_ENABLED } from "@/lib/auth-config";
-import { toHandout } from "@/lib/handout";
+import { clientVisible, toHandout } from "@/lib/handout";
 import { CLIENT_SECTIONS, LESSONS, SECTION_META, lessonByN, pad, phaseOf, toolFor } from "@/lib/method";
 import { viewerRole } from "@/lib/viewer";
 
@@ -43,16 +43,19 @@ export default async function LessonPage({ params }: Props) {
    * in client wording, are rendered, so coach content never reaches their browser.
    */
   const buildSections = (handoutOnly: boolean): LessonSection[] =>
-    SECTION_META.filter(([k]) => l.sections[k]?.length && (!handoutOnly || CLIENT_SECTIONS.includes(k))).map(([k, label]) => {
+    SECTION_META.filter(([k]) => l.sections[k]?.length && (!handoutOnly || CLIENT_SECTIONS.includes(k))).flatMap(([k, label]): LessonSection[] => {
       const lines = l.sections[k]!;
       const client = CLIENT_SECTIONS.includes(k);
       const handoutLines = client ? toHandout(n, k, lines) : [];
-      const handout = client ? <LessonBlocks lines={handoutLines} /> : undefined;
-      // For clients, drop flagged coach lead-ins entirely so their text never reaches the browser.
-      const clientOnly = <LessonBlocks lines={handoutLines.filter((x) => typeof x === "string")} />;
-      return handoutOnly
-        ? { key: k, label, client, body: clientOnly }
-        : { key: k, label, client, body: <LessonBlocks lines={lines} />, handoutBody: handout };
+      const visible = clientVisible(handoutLines);
+      const clientEmpty = client && visible.length === 0;
+      // For clients, coach-facing lines are dropped entirely so their text never reaches the browser.
+      if (handoutOnly) return clientEmpty ? [] : [{ key: k, label, client, body: <LessonBlocks lines={visible} /> }];
+      return [{
+        key: k, label, client, clientEmpty,
+        body: <LessonBlocks lines={lines} />,
+        handoutBody: client ? <LessonBlocks lines={handoutLines} /> : undefined,
+      }];
     });
 
   const hero = (

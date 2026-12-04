@@ -2,14 +2,14 @@
 // "1. ..." -> numbered list (following lines become sub-lines), "- ..." -> bullets,
 // quoted lines -> gradient-bar blockquotes, lines ending in ":" -> labels.
 // Flagged lines (coach-facing lead-ins hidden from the Client handout) render as HandoutFlag.
-import type { HandoutLine } from "@/lib/handout";
+import type { FlaggedLine, HandoutLine } from "@/lib/handout";
 import { HandoutFlag } from "./HandoutFlag";
 
 type Block =
   | { t: "ol"; items: { text: string; sub: string[] }[] }
   | { t: "ul"; items: string[] }
   | { t: "q" | "lab" | "p"; text: string }
-  | { t: "flag"; id: string; text: string };
+  | { t: "flag"; id: string; text: string; reason: FlaggedLine["reason"] };
 
 const isQuote = (s: string) => /^[“"]/.test(s);
 
@@ -24,7 +24,7 @@ function parse(lines: HandoutLine[]): Block[] {
   for (const raw of lines) {
     if (typeof raw !== "string") {
       flush();
-      out.push({ t: "flag", id: raw.id, text: raw.text });
+      out.push({ t: "flag", id: raw.id, text: raw.text, reason: raw.reason });
       continue;
     }
     const num = raw.match(/^(\d+)\.\s+(.*)$/);
@@ -81,7 +81,7 @@ export function LessonBlocks({ lines }: { lines: HandoutLine[] }) {
           case "q":
             return <blockquote key={i} className="ls-q">{b.text}</blockquote>;
           case "flag":
-            return <HandoutFlag key={i} id={b.id} text={b.text} />;
+            return <HandoutFlag key={i} id={b.id} text={b.text} reason={b.reason} />;
           case "lab":
             return <div key={i} className="ls-lab">{b.text}</div>;
           default:

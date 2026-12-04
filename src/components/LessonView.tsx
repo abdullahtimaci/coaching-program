@@ -10,8 +10,10 @@ export type LessonSection = {
   /** Shown in the Client handout */
   client: boolean;
   body: React.ReactNode;
-  /** Client-handout version (coach-facing lead-ins hidden/flagged) */
+  /** Client-handout version (coach-facing lines hidden/flagged) */
   handoutBody?: React.ReactNode;
+  /** Nothing left for clients once coach-facing lines are hidden (e.g. Objective) */
+  clientEmpty?: boolean;
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -42,7 +44,8 @@ export function LessonView({
   // Clients can't open the Curriculum overview, so their breadcrumb starts at Today.
   const shownCrumbs = isStaff ? crumbs : [{ label: "Today", href: "/method/today" }, ...crumbs.slice(1)];
   const mode = isStaff ? picked : "client";
-  const shown = mode === "coach" ? sections : sections.filter((s) => s.client);
+  // Coaches previewing the handout still see empty sections (with flags); clients don't.
+  const shown = mode === "coach" ? sections : sections.filter((s) => s.client && (isStaff || !s.clientEmpty));
 
   const toggle =
     !isStaff ? (
