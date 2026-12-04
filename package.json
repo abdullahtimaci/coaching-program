@@ -9,6 +9,7 @@
     "lint": "eslint",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "db:migrate:http": "tsx scripts/migrate-http.ts",
     "db:studio": "drizzle-kit studio",
     "handout:flags": "node scripts/handout-flags.mjs",
     "test": "tsx --test tests/*.test.ts"

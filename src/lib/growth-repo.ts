@@ -4,10 +4,17 @@ import { eq } from "drizzle-orm";
 import * as schema from "../db/schema";
 import type { Db, Viewer } from "./clients-repo";
 import { RosterError } from "./clients-repo";
+import type { PublishedProfile } from "../db/schema";
 import { DEFAULT_PACKAGES, sanitizePackages, type PackageSettings } from "./pricing";
+import { profileChecklist } from "./profile-rules";
 
 export type GrowthProfile = { headline: string; niche: string; story: string; packages: PackageSettings };
-export type Growth = GrowthProfile & { playbookDone: number[] };
+export type Growth = GrowthProfile & {
+  playbookDone: number[];
+  /** What was last published (null if never), and when */
+  published: PublishedProfile | null;
+  publishedAt: string | null;
+};
 
 export const PROFILE_LIMITS = { headline: 120, niche: 200, story: 2000 } as const;
 export const PLAYBOOK_LESSONS = 12;
@@ -41,14 +48,36 @@ export function sanitizeProfile(raw: Partial<Record<keyof GrowthProfile, unknown
 export async function getGrowth(db: Db, v: Viewer): Promise<Growth> {
   requireStaff(v);
   const [row] = await db.select().from(coachGrowth).where(eq(coachGrowth.coachUserId, v.userId)).limit(1);
-  if (!row) return { ...DEFAULT_PROFILE, playbookDone: [] };
+  if (!row) return { ...DEFAULT_PROFILE, playbookDone: [], published: null, publishedAt: null };
   return {
     headline: row.headline,
     niche: row.niche,
     story: row.story,
     packages: sanitizePackages(row.packages),
     playbookDone: row.playbookDone,
+    published: row.published ? { ...row.published, packages: sanitizePackages(row.published.packages) } : null,
+    publishedAt: row.publishedAt ? row.publishedAt.toISOString() : null,
   };
+}
+
+/**
+ * Publishes the SAVED draft: refuses unless it is complete, including the photo (the
+ * caller passes the photo from the signed-in account, never from the browser).
+ * Records the snapshot timaci.pro should show; the directory connection itself is not built.
+ */
+export async function publishProfile(db: Db, v: Viewer, photo: { hasPhoto: boolean; url: string | null }) {
+  requireStaff(v);
+  const [row] = await db.select().from(coachGrowth).where(eq(coachGrowth.coachUserId, v.userId)).limit(1);
+  if (!row) throw new RosterError("Save your profile draft first.");
+  const draft = { headline: row.headline, niche: row.niche, story: row.story, packages: sanitizePackages(row.packages) };
+  const check = profileChecklist(draft, photo.hasPhoto);
+  if (!check.complete) {
+    throw new RosterError(`Complete your profile before publishing. Missing: ${check.items.filter((i) => !i.done).map((i) => i.label).join(", ")}.`);
+  }
+  const published: PublishedProfile = { ...draft, photoUrl: photo.url };
+  const publishedAt = new Date();
+  await db.update(coachGrowth).set({ published, publishedAt }).where(eq(coachGrowth.coachUserId, v.userId));
+  return { published, publishedAt: publishedAt.toISOString() };
 }
 
 export async function saveProfile(db: Db, v: Viewer, raw: Partial<Record<keyof GrowthProfile, unknown>>) {

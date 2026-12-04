@@ -78,7 +78,12 @@ export const coachGrowth = pgTable("coach_growth", {
   packages: jsonb("packages").$type<PackageSettings>().notNull(),
   playbookDone: integer("playbook_done").array().notNull().default([]),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  /** Snapshot of the draft at the last "Publish to timaci.pro" (what the directory should show). */
+  published: jsonb("published").$type<PublishedProfile>(),
+  publishedAt: timestamp("published_at", { withTimezone: true }),
 });
+
+export type PublishedProfile = { headline: string; niche: string; story: string; packages: PackageSettings; photoUrl: string | null };
 
 /**
  * Couples Program: two linked partner accounts. Each partner is a row on the coach's

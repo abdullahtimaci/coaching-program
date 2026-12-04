@@ -11,8 +11,9 @@ export default function ProfilePage() {
       <div className="pg-in">
         <DraftNote />
         <div className="note">
-          <b>Not published, no payments.</b> This builds your directory profile and sets your package prices inside the
-          licensed ranges. Publishing to timaci.pro and taking payments wait on Timaci&apos;s pricing decisions.
+          <b>No payments.</b> Build your directory profile and set package prices inside the licensed ranges. Edits save as a
+          draft; publishing records the version timaci.pro shows. The live directory connection and payments wait on
+          Timaci&apos;s pricing decisions.
         </div>
         <ProfileBuilder />
       </div>
