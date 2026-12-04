@@ -72,6 +72,12 @@
 .cp-side { display: flex; flex-direction: column; gap: 14px; }
 .cp-side-c { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: var(--soft); }
 .cp-side .btn { width: 100%; justify-content: center; }
+/* Phones: lesson actions right after the title, sticky under the header (height set by CouplesHeader). */
+.cp-actions-m { position: sticky; top: var(--cp-hd-h, 0px); z-index: 5; display: flex; align-items: center; gap: 10px; margin: 16px -16px 0; padding: 10px 16px; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.cp-actions-m .btn { flex: 1; justify-content: center; min-height: 44px; padding-left: 12px; padding-right: 12px; }
+.cp-actions-m .ls-nav { margin: 0; gap: 6px; }
+.cp-actions-m .ls-nav a { min-height: 44px; }
+.cp-side-actions { display: none; }
 .cp-two { display: grid; gap: 12px; }
 .cp-ref { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
 .cp-ref > span:first-child { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; }
@@ -102,6 +108,7 @@
 .cp-ag-tabs { margin-bottom: 20px; max-width: 100%; overflow-x: auto; flex-wrap: nowrap; }
 .cp-t5 { display: grid; gap: 14px; }
 .cp-t5-c { border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
+.cp-t5 > .cp-mid { order: -1; } /* phones: Shared summary above the two partner lists */
 .cp-t5-who { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; margin-bottom: 14px; }
 .cp-t5-who em { margin-left: auto; font-style: normal; font-family: var(--font-mono); font-weight: 400; font-size: 11px; color: var(--muted); }
 .t5 li.cp-sh { background: #FFF1E6; }
@@ -168,6 +175,8 @@
   .cp-video { aspect-ratio: 16/7; margin: 36px 0; }
   .cp-lgrid { grid-template-columns: 1fr 280px; gap: 48px; align-items: start; }
   .cp-side { position: sticky; top: 96px; }
+  .cp-actions-m { display: none; }
+  .cp-side-actions { display: flex; flex-direction: column; gap: 14px; }
   .cp-two { grid-template-columns: 1fr 1fr; gap: 14px; }
   .cp-shift { grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: center; }
   .cp-shift svg { transform: none; }

@@ -26,6 +26,19 @@ export function CouplesLesson({ n, ownInitial, partnerWrote }: { n: number; ownI
   const isDone = done.includes(n);
   const route = toolRoute(l.tool);
 
+  // Mark complete + Back/Next: in the side panel on desktop, right after the title on phones.
+  const actions = (
+    <>
+      <button type="button" className={"btn " + (isDone ? "btn-g" : "btn-k")} onClick={() => toggleDone(n)} disabled={!canEdit} aria-pressed={isDone}>
+        {isDone ? <><Icon name="check" size={14} /> Completed together</> : "Mark complete, together"}
+      </button>
+      <div className="ls-nav">
+        {n > 1 && <Link href={`/couples/lesson/${n - 1}`} aria-label={`Back to lesson ${n - 1}`}><Icon name="back" size={14} /> {pad(n - 1)}</Link>}
+        {n < CP_LESSONS.length && <Link href={`/couples/lesson/${n + 1}`} className="next" aria-label={`Next: lesson ${n + 1}`}>{pad(n + 1)} <Icon name="arrow" size={14} /></Link>}
+      </div>
+    </>
+  );
+
   return (
     <div className="cp-pg">
       <Link href="/couples" className="cp-back"><Icon name="back" size={16} /> All lessons</Link>
@@ -38,6 +51,9 @@ export function CouplesLesson({ n, ownInitial, partnerWrote }: { n: number; ownI
           <DraftLabel n={n} />
         </div>
       </section>
+
+      {/* Phones: actions right after the title, kept visible under the header while reading. */}
+      <div className="cp-actions-m" role="group" aria-label="Lesson actions">{actions}</div>
 
       <div className="cp-video" role="img" aria-label="Lesson video placeholder"><div><Icon name="play" size={28} /></div><span>Lesson video · Anna Goodwin · ~8 min</span></div>
 
@@ -84,13 +100,7 @@ export function CouplesLesson({ n, ownInitial, partnerWrote }: { n: number; ownI
             <div className="ls-tool-n">{l.tool}</div>
             {route && <Link href={route} className="lnk" style={{ marginTop: 10 }}>Open in {route.endsWith("checkin") ? "Monthly Check-In" : "Our Agreement"} <Icon name="arrow" size={14} /></Link>}
           </div>
-          <button type="button" className={"btn " + (isDone ? "btn-g" : "btn-k")} onClick={() => toggleDone(n)} disabled={!canEdit} aria-pressed={isDone}>
-            {isDone ? <><Icon name="check" size={14} /> Completed together</> : "Mark complete, together"}
-          </button>
-          <div className="ls-nav">
-            {n > 1 && <Link href={`/couples/lesson/${n - 1}`}><Icon name="back" size={14} /> {pad(n - 1)}</Link>}
-            {n < CP_LESSONS.length && <Link href={`/couples/lesson/${n + 1}`} className="next">{pad(n + 1)} <Icon name="arrow" size={14} /></Link>}
-          </div>
+          <div className="cp-side-actions">{actions}</div>
         </aside>
       </div>
     </div>

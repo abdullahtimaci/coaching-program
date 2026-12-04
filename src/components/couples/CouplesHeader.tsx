@@ -4,6 +4,7 @@ import { UserButton } from "@clerk/nextjs";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { useCouples } from "./CouplesProvider";
 
 const TABS = [
@@ -15,9 +16,20 @@ const TABS = [
 export function CouplesHeader() {
   const { mode, names, me, setMe } = useCouples();
   const pathname = usePathname();
+  const ref = useRef<HTMLElement>(null);
+  // Publish the sticky header's height so lesson actions can stick just below it.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const set = () => document.documentElement.style.setProperty("--cp-hd-h", `${el.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   return (
     <>
-      <header className="cp-hd">
+      <header className="cp-hd" ref={ref}>
         <Link href="/couples" className="cp-brand">
           <Image src="/brand/mark-white.png" alt="" width={34} height={29} priority />
           <div><b>timaci</b><span>Couples Program</span></div>
