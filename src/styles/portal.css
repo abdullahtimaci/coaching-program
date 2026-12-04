@@ -349,7 +349,9 @@ a.ls-tool:hover { border-color: var(--orange); background: var(--soft); }
 .dot-done { background: var(--black); border-color: var(--black); }
 .dot-active { border-color: var(--orange); background: radial-gradient(circle, var(--orange) 0 4px, transparent 5px); }
 
-/* Toolkit */
+/* Toolkit: hero and card list share one page rhythm */
+.pg-in.tk-hero { padding-bottom: 0; }
+.pg-in.tk-list { padding-top: 28px; }
 .tk { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .tk-c { border: 1px solid var(--line); border-radius: 20px; padding: 22px; min-height: 210px; display: flex; flex-direction: column; gap: 6px; transition: transform .15s, box-shadow .15s; background: #fff; color: var(--ink); }
 .tk-c:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
