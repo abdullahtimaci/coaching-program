@@ -10,17 +10,17 @@ export type SampleClient = {
   stage: Stage;
   lesson: number;
   status: "Ready" | "Believer";
-  /** e.g. "Thu · 10:00" */
-  next: string;
+  /** Next session, relative to the real day (0 = today, 1 = tomorrow), 24h time */
+  next: { day: 0 | 1; time: string };
   note: string;
 };
 
 export const SAMPLE_CLIENTS: SampleClient[] = [
-  { id: "c1", name: "Danielle Moreau", initials: "DM", stage: "Single", lesson: 6, status: "Believer", next: "Thu · 10:00", note: "Practicing Kiskii permission step. First real conversation this week." },
-  { id: "c2", name: "Marcus Ellery", initials: "ME", stage: "Single", lesson: 11, status: "Believer", next: "Thu · 13:30", note: "Three apps live. Holding the focus rule well." },
-  { id: "c3", name: "Priya & Owen Shah", initials: "PS", stage: "Couple", lesson: 17, status: "Believer", next: "Fri · 09:00", note: "Repair conversation went well. Revisit Rencya: Money." },
-  { id: "c4", name: "Hannah Lowe", initials: "HL", stage: "Single", lesson: 2, status: "Ready", next: "Fri · 15:00", note: "Struggling to name gifts without minimizing." },
-  { id: "c5", name: "Theo Barros", initials: "TB", stage: "Dating", lesson: 14, status: "Believer", next: "Mon · 11:00", note: "Third date Saturday. Observe consistency, not promises." },
+  { id: "c1", name: "Danielle Moreau", initials: "DM", stage: "Single", lesson: 6, status: "Believer", next: { day: 0, time: "10:00" }, note: "Practicing Kiskii permission step. First real conversation this week." },
+  { id: "c2", name: "Marcus Ellery", initials: "ME", stage: "Single", lesson: 11, status: "Believer", next: { day: 0, time: "13:30" }, note: "Three apps live. Holding the focus rule well." },
+  { id: "c3", name: "Priya & Owen Shah", initials: "PS", stage: "Couple", lesson: 17, status: "Believer", next: { day: 0, time: "09:00" }, note: "Repair conversation went well. Revisit Rencya: Money." },
+  { id: "c4", name: "Hannah Lowe", initials: "HL", stage: "Single", lesson: 2, status: "Ready", next: { day: 0, time: "15:00" }, note: "Struggling to name gifts without minimizing." },
+  { id: "c5", name: "Theo Barros", initials: "TB", stage: "Dating", lesson: 14, status: "Believer", next: { day: 1, time: "11:00" }, note: "Third date Saturday. Observe consistency, not promises." },
 ];
 
 export const SAMPLE_COACH = {
@@ -30,6 +30,14 @@ export const SAMPLE_COACH = {
   firstName: "Anna",
   license: { no: "TL-2026-0148", issued: "Jul 2026", level: "II · Matchmaker", renewalDays: 214, progress: 0.72, casesLogged: 7, casesRequired: 10 },
 };
+
+const DAY_WORD = ["Today", "Tomorrow"] as const;
+/** "Today · 10:00" */
+export const nextShort = (n: SampleClient["next"]) => `${DAY_WORD[n.day]} · ${n.time}`;
+/** "today at 10:00" */
+export const nextLong = (n: SampleClient["next"]) => `${DAY_WORD[n.day].toLowerCase()} at ${n.time}`;
+/** Minutes after midnight, for ordering and picking the next session */
+export const nextMinutes = (n: SampleClient["next"]) => { const [h, m] = n.time.split(":").map(Number); return h * 60 + m; };
 
 /** The client the "client" demo role signs in as. */
 export const SAMPLE_CLIENT_USER = SAMPLE_CLIENTS[0];

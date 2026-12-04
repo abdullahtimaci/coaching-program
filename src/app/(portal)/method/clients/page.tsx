@@ -8,7 +8,7 @@ import { getDb } from "@/db";
 import { listClients } from "@/lib/clients-repo";
 import { ensureViewerUser, getViewer, isLive } from "@/lib/live";
 import { LESSONS, lessonByN, pad } from "@/lib/method";
-import { SAMPLE_CLIENTS } from "@/lib/sample";
+import { SAMPLE_CLIENTS, nextShort } from "@/lib/sample";
 
 const crumbs = [{ label: "Clients" }];
 const title = <div><Eyebrow orange>Roster</Eyebrow><h1 className="h-l">Clients</h1></div>;
@@ -90,7 +90,7 @@ function SampleClients() {
         <span><span className="mono">{pad(c.lesson)}</span> {lessonByN(c.lesson)?.title}</span>
         <Progress lesson={c.lesson} />
         <span className={`id-${c.status.toLowerCase()}`}>Timaci {c.status}</span>
-        <span className="mono">{c.next}</span>
+        <span className="mono">{nextShort(c.next)}</span>
       </Link>
     ),
   }));

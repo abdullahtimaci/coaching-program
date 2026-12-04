@@ -10,14 +10,9 @@ import { getDb } from "@/db";
 import { linkClientAccount, listClients, ownClientRecord } from "@/lib/clients-repo";
 import { getViewer, isLive } from "@/lib/live";
 import { LESSONS, lessonByN, pad } from "@/lib/method";
-import { SAMPLE_CLIENTS, SAMPLE_CLIENT_USER, SAMPLE_COACH } from "@/lib/sample";
+import { SAMPLE_CLIENTS, SAMPLE_CLIENT_USER, SAMPLE_COACH, nextLong, nextMinutes } from "@/lib/sample";
+import { UpNext } from "@/components/UpNext";
 
-const DAYS: Record<string, string> = { Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday", Sat: "Saturday", Sun: "Sunday" };
-const sessionTime = (next: string) => next.split("·")[1]?.trim() ?? next;
-const sessionLong = (next: string) => {
-  const [d, t] = next.split("·").map((s) => s.trim());
-  return `${DAYS[d] ?? d} at ${t}`;
-};
 const NUMBER_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 const countWord = (n: number) => NUMBER_WORDS[n] ?? String(n);
 const firstSentence = (s: string) => s.split(".")[0] + ".";
@@ -28,7 +23,7 @@ export default function TodayPage() {
     return (
       <ByRole
         coach={<CoachToday {...sampleCoachData()} />}
-        client={<ClientToday firstName={me.name.split(" ")[0]} lesson={me.lesson} identity={me.status} lede={`Your next session is ${sessionLong(me.next)}. Read the handout before you meet.`} />}
+        client={<ClientToday firstName={me.name.split(" ")[0]} lesson={me.lesson} identity={me.status} lede={`Your next session is ${nextLong(me.next)}. Read the handout before you meet.`} />}
       />
     );
   }
@@ -61,9 +56,11 @@ async function LiveClientToday() {
   );
 }
 
-type TodaySession = { id: string; href: string; time: string; initials: string; name: string; lesson: number; stage: string; when: string };
+/** day: 0 = today, 1 = tomorrow; minutes after midnight; when: "today at 10:00" */
+type TodaySession = { id: string; href: string; time: string; initials: string; name: string; lesson: number; stage: string; when: string; day: number; minutes: number };
 type CoachTodayData = {
   firstName: React.ReactNode;
+  /** Today's and upcoming sessions; the list shows today's, Up next picks the first not yet started */
   sessions: TodaySession[];
   stats: { active: number; believers: number; total: number; exclusive: number };
   lede: string;
@@ -73,9 +70,9 @@ type CoachTodayData = {
 
 /** Demo: the labelled sample practice from the design prototype. */
 function sampleCoachData(): CoachTodayData {
-  const sessions = SAMPLE_CLIENTS.slice(0, 4).map((c) => ({
-    id: c.id, href: `/method/clients/${c.id}`, time: sessionTime(c.next), initials: c.initials, name: c.name,
-    lesson: c.lesson, stage: c.stage, when: sessionLong(c.next),
+  const sessions = SAMPLE_CLIENTS.map((c) => ({
+    id: c.id, href: `/method/clients/${c.id}`, time: c.next.time, initials: c.initials, name: c.name,
+    lesson: c.lesson, stage: c.stage, when: nextLong(c.next), day: c.next.day, minutes: nextMinutes(c.next),
   }));
   return {
     firstName: SAMPLE_COACH.firstName,
@@ -115,9 +112,9 @@ async function LiveCoachToday() {
 
 const countBy = (xs: number[]) => xs.reduce<Record<number, number>>((m, x) => ({ ...m, [x]: (m[x] ?? 0) + 1 }), {});
 
-function CoachToday({ firstName, sessions, stats, lede, stepCounts, hasClients }: CoachTodayData) {
-  const next = sessions[0];
-  const L = next ? lessonByN(next.lesson)! : null;
+function CoachToday({ firstName, sessions: all, stats, lede, stepCounts, hasClients }: CoachTodayData) {
+  const ordered = [...all].sort((a, b) => a.day - b.day || a.minutes - b.minutes);
+  const sessions = ordered.filter((x) => x.day === 0);
   return (
     <>
       <TopBar
@@ -167,23 +164,32 @@ function CoachToday({ firstName, sessions, stats, lede, stepCounts, hasClients }
             )}
           </section>
 
-          {next && L ? (
-            <section className="card card-feat">
-              <Eyebrow orange>Up next · Prepare</Eyebrow>
-              <div className="up-n">Lesson {pad(L.n)}</div>
-              <h2 className="h-l">{L.title}</h2>
-              <p className="sub-m">{L.subtitle}. With {next.name}, {next.when}.</p>
-              <div className="up-p">“{firstSentence(L.principle)}”</div>
-              <Link href={`/method/curriculum/${L.n}`} className="btn btn-k"><Icon name="play" size={14} /> Open lesson plan</Link>
-            </section>
-          ) : (
-            <section className="card card-feat">
-              <Eyebrow orange>Up next</Eyebrow>
-              <h2 className="h-l">Nothing scheduled.</h2>
-              <p className="sub-m">{hasClients ? "Prepare from your clients' current lessons." : "Invite a client to start their program."}</p>
-              <Link href="/method/clients" className="btn btn-k"><Icon name={hasClients ? "users" : "plus"} size={14} /> {hasClients ? "Open Clients" : "Invite a client"}</Link>
-            </section>
-          )}
+          <UpNext
+            candidates={ordered.map((x) => {
+              const L = lessonByN(x.lesson)!;
+              return {
+                key: x.id, day: x.day, minutes: x.minutes,
+                node: (
+                  <section className="card card-feat">
+                    <Eyebrow orange>Up next · Prepare</Eyebrow>
+                    <div className="up-n">Lesson {pad(L.n)}</div>
+                    <h2 className="h-l">{L.title}</h2>
+                    <p className="sub-m">{L.subtitle}. With {x.name}, {x.when}.</p>
+                    <div className="up-p">“{firstSentence(L.principle)}”</div>
+                    <Link href={`/method/curriculum/${L.n}`} className="btn btn-k"><Icon name="play" size={14} /> Open lesson plan</Link>
+                  </section>
+                ),
+              };
+            })}
+            empty={
+              <section className="card card-feat">
+                <Eyebrow orange>Up next</Eyebrow>
+                <h2 className="h-l">Nothing scheduled.</h2>
+                <p className="sub-m">{hasClients ? "Prepare from your clients' current lessons." : "Invite a client to start their program."}</p>
+                <Link href="/method/clients" className="btn btn-k"><Icon name={hasClients ? "users" : "plus"} size={14} /> {hasClients ? "Open Clients" : "Invite a client"}</Link>
+              </section>
+            }
+          />
         </div>
 
         <TheEight stepCounts={stepCounts} />
