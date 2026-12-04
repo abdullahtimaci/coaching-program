@@ -45,9 +45,12 @@ export default async function LessonPage({ params }: Props) {
     SECTION_META.filter(([k]) => l.sections[k]?.length && (!handoutOnly || CLIENT_SECTIONS.includes(k))).map(([k, label]) => {
       const lines = l.sections[k]!;
       const client = CLIENT_SECTIONS.includes(k);
-      const handout = client ? <LessonBlocks lines={toHandout(n, k, lines)} /> : undefined;
+      const handoutLines = client ? toHandout(n, k, lines) : [];
+      const handout = client ? <LessonBlocks lines={handoutLines} /> : undefined;
+      // For clients, drop flagged coach lead-ins entirely so their text never reaches the browser.
+      const clientOnly = <LessonBlocks lines={handoutLines.filter((x) => typeof x === "string")} />;
       return handoutOnly
-        ? { key: k, label, client, body: handout }
+        ? { key: k, label, client, body: clientOnly }
         : { key: k, label, client, body: <LessonBlocks lines={lines} />, handoutBody: handout };
     });
 
