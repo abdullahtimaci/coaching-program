@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { CouplesHeader } from "@/components/couples/CouplesHeader";
 import { CouplesProvider } from "@/components/couples/CouplesProvider";
+import { SectionMain } from "@/components/SectionMain";
 import { Eyebrow } from "@/components/ui";
 import { getDb } from "@/db";
 import { couplesViewer } from "@/lib/couples-live";
@@ -15,7 +16,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="cp">
       <CouplesHeader />
-      <main>{children}</main>
+      <SectionMain section="couples">{children}</SectionMain>
     </div>
   );
 }
@@ -54,12 +55,14 @@ function NotInCouple() {
   return (
     <div className="cp">
       <div className="cp-gl" />
+      <SectionMain section="couples">
       <section className="cp-none soon">
         <Eyebrow orange>Couples Program</Eyebrow>
         <h1 className="h-m">This program is for couples.</h1>
         <p>Your coach adds you and your partner to the Couples Program. If you&apos;re expecting to join, ask your coach to send the couple invitation.</p>
         <p><Link href="/method/today" className="lnk">Go to your Today page</Link></p>
       </section>
+      </SectionMain>
     </div>
   );
 }

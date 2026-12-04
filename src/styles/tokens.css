@@ -5,6 +5,8 @@
   /* Orange for small text: 5.47:1 on white, 4.73:1 on --warm-tint (WCAG AA). */
   --orange-text: #B84300;
   --tangerine: #FF8A2B;
+  /* Keyboard focus ring: brand orange that reaches 3:1 (5.47:1 on white). Tangerine on black areas. */
+  --focus: #B84300;
   --magenta: #D6246E;
   --violet: #8E1F8C;
   --plum: #5A0E55;

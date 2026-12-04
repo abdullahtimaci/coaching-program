@@ -162,7 +162,8 @@ function Builder({ photo }: { photo: Photo }) {
                   </button>
                   <div className="pkr-n"><b>{p.name}</b><span>Range {formatPrice(p, p.min)} – {formatPrice(p, p.max)} · {p.sessions}</span></div>
                   <input type="range" min={p.min} max={p.max} step={priceStep(p)} value={s.price} disabled={!s.on}
-                    aria-label={`${p.name} price`} onChange={(e) => setPkg(p.id, { price: Number(e.target.value) })} />
+                    aria-label={`${p.name} price`} aria-valuetext={formatPrice(p, s.price)}
+                    onChange={(e) => setPkg(p.id, { price: Number(e.target.value) })} />
                   <div className="pkr-v">{formatPrice(p, s.price)}</div>
                 </div>
               );

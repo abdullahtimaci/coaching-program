@@ -1,4 +1,5 @@
 import { RoleProvider } from "@/components/role";
+import { SectionMain } from "@/components/SectionMain";
 import { Sidebar } from "@/components/Sidebar";
 
 export default function PortalLayout({ children }: { children: React.ReactNode }) {
@@ -6,7 +7,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
     <RoleProvider>
       <div className="app">
         <Sidebar />
-        <main className="main">{children}</main>
+        <SectionMain section="portal" className="main">{children}</SectionMain>
       </div>
     </RoleProvider>
   );

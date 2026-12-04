@@ -2,12 +2,13 @@ import { SignIn } from "@clerk/nextjs";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import { SectionMain } from "@/components/SectionMain";
 import { Motif } from "@/components/ui";
 import { CLERK_ENABLED } from "@/lib/auth-config";
 
 export default function SignInPage() {
-  return (
-    <main className="auth">
+  const content = (
+    <>
       <div className="auth-brand">
         <Image src="/brand/mark.png" alt="" width={56} height={48} />
         <div className="auth-word">timaci<span>.pro</span></div>
@@ -24,6 +25,8 @@ export default function SignInPage() {
           <p><Link href="/method/today" className="lnk">Open the portal in demo mode</Link></p>
         </div>
       )}
-    </main>
+    </>
   );
+  // One <main> at a time across sections (see SectionMain).
+  return <SectionMain section="auth" className="auth">{content}</SectionMain>;
 }
