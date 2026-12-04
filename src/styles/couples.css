@@ -14,9 +14,11 @@
 .cp-pair .av { width: 30px; height: 30px; font-size: 12px; border: 2px solid var(--black); }
 .cp-pair .av + .av { margin-left: -14px; background: #fff; color: var(--black); }
 .cp-pair-n { display: none; white-space: nowrap; }
-.cp-tabs { grid-column: 1 / -1; display: flex; gap: 4px; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: none; }
+/* Phones: the three tabs share the row (no horizontal scroll at 390px). */
+.cp-tabs { grid-column: 1 / -1; display: flex; gap: 2px; justify-content: space-between; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: none; }
 .cp-tabs::-webkit-scrollbar { display: none; }
-.cp-tabs a { color: rgba(255,255,255,.7); padding: 8px 14px; border-radius: 99px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+.cp-tabs a { color: rgba(255,255,255,.7); padding: 10px 10px; border-radius: 99px; font-weight: 600; font-size: 13.5px; white-space: nowrap; text-align: center; flex: 0 1 auto; }
+@media (max-width: 379px) { .cp-tabs a { padding: 10px 7px; font-size: 12.5px; } }
 .cp-tabs a:hover { color: #fff; }
 .cp-tabs a.on { background: #fff; color: var(--black); }
 .cp-gl { height: 4px; background: var(--grad); }
@@ -168,7 +170,8 @@
 
 @media (min-width: 900px) {
   .cp-hd { grid-template-columns: auto 1fr auto; gap: 32px; padding: 14px 40px; }
-  .cp-tabs { grid-column: auto; padding: 0; margin-left: 12px; }
+  .cp-tabs { grid-column: auto; padding: 0; margin-left: 12px; gap: 4px; justify-content: flex-start; }
+  .cp-tabs a { padding: 8px 14px; font-size: 14px; }
   .cp-pair { justify-self: end; grid-row: auto; grid-column: auto; }
   .cp-pair-n { display: inline; }
   .cp-bar { padding: 10px 40px; }
