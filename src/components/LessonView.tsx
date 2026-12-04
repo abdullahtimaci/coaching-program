@@ -10,6 +10,8 @@ export type LessonSection = {
   /** Shown in the Client handout */
   client: boolean;
   body: React.ReactNode;
+  /** Client-handout version (coach-facing lead-ins hidden/flagged) */
+  handoutBody?: React.ReactNode;
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -17,7 +19,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 /**
  * Coach view shows all nine sections plus Transformation.
  * Client handout shows Objective, Client Exercise, Client Realization, Client Commitment.
- * The client role always gets the handout.
+ * The client role always gets the handout (and so does anyone while the role is still loading).
  */
 export function LessonView({
   crumbs,
@@ -36,11 +38,12 @@ export function LessonView({
 }) {
   const { role } = useRole();
   const [picked, setPicked] = useState<"coach" | "client">("coach");
-  const mode = role === "client" ? "client" : picked;
+  const isStaff = role === "coach" || role === "admin";
+  const mode = isStaff ? picked : "client";
   const shown = mode === "coach" ? sections : sections.filter((s) => s.client);
 
   const toggle =
-    role === "client" ? (
+    !isStaff ? (
       <span className="pill pill-o">Client handout</span>
     ) : (
       <div className="seg seg-sm" role="tablist" aria-label="Lesson view">
@@ -73,7 +76,7 @@ export function LessonView({
                 <span className="ls-sec-n">{pad(i + 1)}</span>
                 <h2 className="h-m">{s.label}</h2>
               </div>
-              <div className="ls-sec-b">{s.body}</div>
+              <div className="ls-sec-b">{mode === "client" && s.handoutBody ? s.handoutBody : s.body}</div>
             </section>
           ))}
           {mode === "coach" && transformation}

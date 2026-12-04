@@ -1,6 +1,7 @@
 // The Timaci Method: lessons, phases, worksheets.
 // Lesson text comes from src/data/lessons.json (real content; do not edit it).
 import lessonsJson from "@/data/lessons.json";
+import { CLIENT_SECTIONS as CLIENT_SECTION_KEYS } from "./handout-rules.mjs";
 
 export type SectionKey =
   | "objective"
@@ -72,7 +73,7 @@ export const SECTION_META: [SectionKey, string][] = [
 ];
 
 /** Sections shown in the Client handout. */
-export const CLIENT_SECTIONS: SectionKey[] = ["objective", "exercise", "realization", "commitment"];
+export const CLIENT_SECTIONS = CLIENT_SECTION_KEYS as SectionKey[];
 
 export const BONUS_LESSONS = [9];
 

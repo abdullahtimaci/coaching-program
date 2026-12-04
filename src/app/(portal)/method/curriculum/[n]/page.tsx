@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon";
 import { LessonBlocks } from "@/components/LessonBlocks";
 import { LessonView, type LessonSection } from "@/components/LessonView";
 import { Eyebrow, Motif } from "@/components/ui";
+import { toHandout } from "@/lib/handout";
 import { CLIENT_SECTIONS, LESSONS, SECTION_META, lessonByN, pad, phaseOf, toolFor } from "@/lib/method";
 
 type Props = { params: Promise<{ n: string }> };
@@ -33,12 +34,17 @@ export default async function LessonPage({ params }: Props) {
   const n = l.n;
   const tool = toolFor(n);
 
-  const sections: LessonSection[] = SECTION_META.filter(([k]) => l.sections[k]?.length).map(([k, label]) => ({
-    key: k,
-    label,
-    client: CLIENT_SECTIONS.includes(k),
-    body: <LessonBlocks lines={l.sections[k]!} />,
-  }));
+  const sections: LessonSection[] = SECTION_META.filter(([k]) => l.sections[k]?.length).map(([k, label]) => {
+    const lines = l.sections[k]!;
+    const client = CLIENT_SECTIONS.includes(k);
+    return {
+      key: k,
+      label,
+      client,
+      body: <LessonBlocks lines={lines} />,
+      handoutBody: client ? <LessonBlocks lines={toHandout(n, k, lines)} /> : undefined,
+    };
+  });
 
   const hero = (
     <div className="ls-hero">

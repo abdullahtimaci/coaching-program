@@ -1,15 +1,19 @@
 // Turns a lesson section's raw lines into structured blocks, as in the prototype:
 // "1. ..." -> numbered list (following lines become sub-lines), "- ..." -> bullets,
 // quoted lines -> gradient-bar blockquotes, lines ending in ":" -> labels.
+// Flagged lines (coach-facing lead-ins hidden from the Client handout) render as HandoutFlag.
+import type { HandoutLine } from "@/lib/handout";
+import { HandoutFlag } from "./HandoutFlag";
 
 type Block =
   | { t: "ol"; items: { text: string; sub: string[] }[] }
   | { t: "ul"; items: string[] }
-  | { t: "q" | "lab" | "p"; text: string };
+  | { t: "q" | "lab" | "p"; text: string }
+  | { t: "flag"; id: string; text: string };
 
 const isQuote = (s: string) => /^[“"]/.test(s);
 
-function parse(lines: string[]): Block[] {
+function parse(lines: HandoutLine[]): Block[] {
   const out: Block[] = [];
   let list: Extract<Block, { t: "ol" | "ul" }> | null = null;
   const flush = () => {
@@ -18,6 +22,11 @@ function parse(lines: string[]): Block[] {
   };
 
   for (const raw of lines) {
+    if (typeof raw !== "string") {
+      flush();
+      out.push({ t: "flag", id: raw.id, text: raw.text });
+      continue;
+    }
     const num = raw.match(/^(\d+)\.\s+(.*)$/);
     const bul = raw.match(/^[-•]\s+(.*)$/);
     if (num) {
@@ -42,7 +51,7 @@ function parse(lines: string[]): Block[] {
   return out;
 }
 
-export function LessonBlocks({ lines }: { lines: string[] }) {
+export function LessonBlocks({ lines }: { lines: HandoutLine[] }) {
   return (
     <>
       {parse(lines).map((b, i) => {
@@ -71,6 +80,8 @@ export function LessonBlocks({ lines }: { lines: string[] }) {
             return <ul key={i} className="ls-ul">{b.items.map((it, j) => <li key={j}>{it}</li>)}</ul>;
           case "q":
             return <blockquote key={i} className="ls-q">{b.text}</blockquote>;
+          case "flag":
+            return <HandoutFlag key={i} id={b.id} text={b.text} />;
           case "lab":
             return <div key={i} className="ls-lab">{b.text}</div>;
           default:
