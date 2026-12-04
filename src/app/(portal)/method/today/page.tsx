@@ -3,11 +3,10 @@ import Link from "next/link";
 import { ByRole } from "@/components/ByRole";
 import { Greeting, TodayDate } from "@/components/clock";
 import { Icon } from "@/components/Icon";
-import { Eyebrow, Pill, TopBar, type PillTone } from "@/components/ui";
+import { Eyebrow, Pill, STAGE_TONE, TopBar } from "@/components/ui";
 import { LESSONS, lessonByN, pad } from "@/lib/method";
-import { SAMPLE_CLIENTS, SAMPLE_CLIENT_USER, SAMPLE_COACH, type Stage } from "@/lib/sample";
+import { SAMPLE_CLIENTS, SAMPLE_CLIENT_USER, SAMPLE_COACH } from "@/lib/sample";
 
-const STAGE_TONE: Record<Stage, PillTone> = { Single: "o", Dating: "m", Couple: "v" };
 const DAYS: Record<string, string> = { Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday", Sat: "Saturday", Sun: "Sunday" };
 const sessionTime = (next: string) => next.split("·")[1]?.trim() ?? next;
 const sessionLong = (next: string) => {
@@ -59,7 +58,7 @@ function CoachToday() {
             </div>
             <div className="sess">
               {sessions.map((c) => (
-                <Link key={c.id} href={`/method/curriculum/${c.lesson}`} className="sess-row">
+                <Link key={c.id} href={`/method/clients/${c.id}`} className="sess-row">
                   <div className="sess-t">{sessionTime(c.next)}</div>
                   <div className="av">{c.initials}</div>
                   <div>
