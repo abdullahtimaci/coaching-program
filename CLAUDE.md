@@ -22,6 +22,8 @@ Couples Program. Next.js (App Router) + TypeScript.
   Route rules live in src/lib/access.ts (used by src/proxy.ts and RoleGate).
 - No Clerk key = demo mode with the sidebar role switch. Setup: docs/setup-auth-and-database.md.
 - Neon Postgres via Drizzle (src/db). Migrations in drizzle/.
+- Roster: coaches invite and see only their own clients; admins see all and reassign.
+  Enforced in src/lib/clients-repo.ts; `npm test` covers it (PGlite, in memory).
 - Client handout hides coach-facing lead-ins; wording goes in src/data/handout-wording.json.
   Regenerate docs/handout-wording-needed.md with `npm run handout:flags`.
 
