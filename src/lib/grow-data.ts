@@ -78,7 +78,7 @@ export const GROW_LESSONS: GrowLesson[] = [
     ],
     "script": "“I help [who] who are tired of [pain] use the Timaci Method™ to [outcome].”",
     "assignment": "Write your niche statement and test it on 3 people in your target group. Do they say “that’s me”?",
-    "metric": "Niche statement approved by your Lead Professional",
+    "metric": "Niche statement approved by your Master Trainer",
     "transform": [
       "I help anyone looking for love.",
       "I help a specific person, with a specific method, toward a specific result."

@@ -20,7 +20,7 @@ export default function PlaybookPage() {
           <div>
             <p className="lede">
               Kept separate from the Method on purpose. The Method is how you coach; this track is how you find and enroll
-              clients. Included for Career Starters and Lead Professionals, and available as an add-on for everyone else.
+              clients. Included for Career Starters and Master Trainers, and available as an add-on for everyone else.
             </p>
             <PlaybookProgress />
           </div>
