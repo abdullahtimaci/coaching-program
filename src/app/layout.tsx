@@ -3,6 +3,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { CLERK_ENABLED } from "@/lib/auth-config";
 import "../styles/tokens.css";
 import "../styles/portal.css";
+import "../styles/grow.css";
 
 // Fonts load from Google Fonts at runtime (next/font needs build-time access to Google, which this sandbox blocks).
 export const metadata: Metadata = {

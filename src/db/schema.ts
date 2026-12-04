@@ -2,6 +2,7 @@
 // Clerk is the source of truth for sign-in and role; `users` mirrors Clerk users so
 // portal data (clients, worksheets, licenses) can reference them.
 import { index, integer, jsonb, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import type { PackageSettings } from "@/lib/pricing";
 import type { Answers } from "@/lib/worksheet";
 
 export const userRole = pgEnum("user_role", ["coach", "client", "admin"]);
@@ -63,3 +64,18 @@ export const clients = pgTable(
   },
   (t) => [index("clients_coach_idx").on(t.coachUserId)],
 );
+
+/**
+ * Grow Your Practice, per coach: directory profile draft, package settings (prices
+ * clamped to the licensed ranges) and Playbook progress. Not published anywhere and no
+ * payments: publishing to timaci.pro / GoHighLevel waits on Anna's pricing decisions.
+ */
+export const coachGrowth = pgTable("coach_growth", {
+  coachUserId: text("coach_user_id").primaryKey(),
+  headline: text("headline").notNull().default(""),
+  niche: text("niche").notNull().default(""),
+  story: text("story").notNull().default(""),
+  packages: jsonb("packages").$type<PackageSettings>().notNull(),
+  playbookDone: integer("playbook_done").array().notNull().default([]),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});

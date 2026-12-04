@@ -1,12 +1,16 @@
-import { ComingSoon } from "@/components/ui";
+import { ScriptLibrary } from "@/components/grow/ScriptLibrary";
 import { RoleGate } from "@/components/role";
+import { DraftNote, TopBar } from "@/components/ui";
 
-const crumbs = [{ label: "Grow Your Practice" }, { label: "Script Library" }];
+const crumbs = [{ label: "Grow Your Practice", href: "/grow" }, { label: "Script Library" }];
 
-export default function Page() {
-  return (<RoleGate crumbs={crumbs}>
-    <ComingSoon draft crumbs={crumbs} eyebrow="Grow Your Practice" title="Script Library">
-      Copy-ready scripts by category.
-    </ComingSoon>
-  </RoleGate>);
+export default function ScriptsPage() {
+  return (
+    <RoleGate crumbs={crumbs}>
+      <TopBar crumbs={crumbs} />
+      <div className="pg-in">
+        <ScriptLibrary note={<DraftNote />} />
+      </div>
+    </RoleGate>
+  );
 }
