@@ -10,6 +10,8 @@ import { other, useCouples } from "./CouplesProvider";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const noop = () => () => {};
+const SCALE_LOW = "Not at all";
+const SCALE_HIGH = "Very much";
 const EMPTY = CHECKIN_QUESTIONS.map(() => 0);
 const SAMPLE_THEIRS = [4, 5, 3, 4, 5];
 
@@ -64,6 +66,7 @@ export function CouplesCheckin({ month: serverMonth, initial, completed }: { mon
         </div>
       </section>
       {error && <div className="form-msg err cp-err" role="alert">{error}</div>}
+      <p className="cp-ci-legend"><b>Scale:</b> 1 = {SCALE_LOW} · 5 = {SCALE_HIGH}</p>
       <div className="cp-ci">
         {CHECKIN_QUESTIONS.map((q, i) => (
           <div key={i} className="cp-ci-r">
@@ -71,9 +74,16 @@ export function CouplesCheckin({ month: serverMonth, initial, completed }: { mon
             <div className="cp-ci-q">{q}</div>
             <div className="cp-ci-s" role="radiogroup" aria-label={`${names[me]} (you): ${q}`}>
               {who(me)}<span className="cp-ci-who">{names[me]} (you)</span>
-              {[1, 2, 3, 4, 5].map((v) => (
-                <button key={v} type="button" role="radio" aria-checked={mine[i] === v} className={mine[i] === v ? "on" : ""} disabled={!canEdit || pending} onClick={() => rate(i, v)}>{v}</button>
-              ))}
+              <div className="cp-ci-scale">
+                <div className="cp-ci-btns">
+                  {[1, 2, 3, 4, 5].map((v) => (
+                    <button key={v} type="button" role="radio" aria-checked={mine[i] === v} className={mine[i] === v ? "on" : ""}
+                      aria-label={v === 1 ? `1, ${SCALE_LOW}` : v === 5 ? `5, ${SCALE_HIGH}` : String(v)}
+                      disabled={!canEdit || pending} onClick={() => rate(i, v)}>{v}</button>
+                  ))}
+                </div>
+                <div className="cp-ci-ends" aria-hidden="true"><span>{SCALE_LOW}</span><span>{SCALE_HIGH}</span></div>
+              </div>
             </div>
             <div className="cp-ci-s" aria-label={`${names[other(me)]}: ${theirs[i] || "not answered"}`}>
               {who(other(me))}<span className="cp-ci-who">{names[other(me)]}</span>
