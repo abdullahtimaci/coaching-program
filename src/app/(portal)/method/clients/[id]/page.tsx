@@ -1,13 +1,15 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Icon } from "@/components/Icon";
-import { ProgressRing } from "@/components/ProgressRing";
+import { Suspense } from "react";
+import { ProfileView, type ProfileData } from "@/components/ProfileView";
 import { RoleGate } from "@/components/role";
-import { Eyebrow, TopBar } from "@/components/ui";
-import { LESSONS, TOOLS, lessonByN, pad } from "@/lib/method";
+import { ClientSettingsForm, ReassignForm } from "@/components/RosterForms";
+import { TopBar } from "@/components/ui";
+import { getDb } from "@/db";
+import { clientAnswers, getClient, listCoaches } from "@/lib/clients-repo";
+import { getViewer, isLive } from "@/lib/live";
+import { LESSONS } from "@/lib/method";
+import { profileFromAnswers } from "@/lib/profile";
 import { SAMPLE_CLIENTS, SAMPLE_PROFILES } from "@/lib/sample";
-import { TOP5_FIXED, toolById } from "@/lib/tools";
-import { STATUS_LABEL } from "@/lib/worksheet";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -15,97 +17,65 @@ export function generateStaticParams() {
   return SAMPLE_CLIENTS.map((c) => ({ id: c.id }));
 }
 
-export default async function ClientPage({ params }: Props) {
+export default function ClientPage({ params }: Props) {
+  if (!isLive()) return <SampleProfile params={params} />;
+  return (
+    <Suspense fallback={<TopBar crumbs={[{ label: "Clients", href: "/method/clients" }]} />}>
+      <LiveProfile params={params} />
+    </Suspense>
+  );
+}
+
+/** Live: the coach's own client (or any client for admins), from the database. */
+async function LiveProfile({ params }: Props) {
+  const { id } = await params;
+  const v = await getViewer();
+  const db = getDb();
+  const row = v && (await getClient(db, v, id));
+  if (!v || !row) notFound();
+  const [saved, coaches] = await Promise.all([clientAnswers(db, v, id), v.role === "admin" ? listCoaches(db) : null]);
+  const crumbs = [{ label: "Clients", href: "/method/clients" }, { label: row.name }];
+  const joined = Boolean(row.clientUserId);
+  return (
+    <>
+      <TopBar crumbs={crumbs} />
+      <ProfileView
+        p={profileFromAnswers(row, saved)}
+        toolHref={(t) => `/method/clients/${row.id}/worksheet/${t}`}
+        banner={!joined && (
+          <div className="note"><b>Invitation sent.</b> {row.name} hasn&apos;t created their account yet. The profile fills in as they complete their worksheets.</div>
+        )}
+        side={
+          <>
+            <ClientSettingsForm id={row.id} stage={row.stage} currentLesson={row.currentLesson} identity={row.identity} note={row.note}
+              lessons={LESSONS.map((l) => ({ n: l.n, title: l.title }))} />
+            {coaches && <ReassignForm id={row.id} coachUserId={row.coachUserId} coaches={coaches} />}
+          </>
+        }
+      />
+    </>
+  );
+}
+
+/** Demo: sample profiles from the design prototype. */
+async function SampleProfile({ params }: Props) {
   const { id } = await params;
   const c = SAMPLE_CLIENTS.find((x) => x.id === id);
-  const p = SAMPLE_PROFILES[id];
-  if (!c || !p) notFound();
-  const l = lessonByN(c.lesson)!;
-  const timeframe = toolById("timeframe");
+  const s = SAMPLE_PROFILES[id];
+  if (!c || !s) notFound();
+  const p: ProfileData = {
+    name: c.name, initials: c.initials, stage: c.stage, identity: c.status, note: c.note, lesson: c.lesson,
+    top5: s.top5, drit: s.drit.map((text) => ({ text })), gifts: s.gifts, timeframe: s.timeframe, tools: s.tools,
+  };
   const crumbs = [{ label: "Clients", href: "/method/clients" }, { label: c.name }];
-
   return (
     <RoleGate crumbs={crumbs}>
       <TopBar crumbs={crumbs} />
-      <div className="pg-in">
-        <div className="note"><b>Sample data.</b> Profiles fill from the client&apos;s own worksheets once client accounts are linked to coaches.</div>
-        <section className="cl-hero">
-          <div className="av av-xl">{c.initials}</div>
-          <div className="cl-hero-m">
-            <Eyebrow orange>{c.stage} · Timaci {c.status}</Eyebrow>
-            <h1 className="h-l">{c.name}</h1>
-            <p className="muted">{c.note}</p>
-          </div>
-          <div className="cl-ring">
-            <ProgressRing value={c.lesson / LESSONS.length} size={96} stroke={7} />
-            <div className="cl-ring-v"><b>{c.lesson}</b><span>of {LESSONS.length}</span></div>
-          </div>
-        </section>
-
-        <div className="grid-2 g-wide">
-          <div className="col">
-            <section className="card">
-              <div className="card-h"><h2 className="h-s">The Timaci Profile</h2><span className="muted sm">Built across Lessons 1–8</span></div>
-              <div className="prof">
-                <div className="prof-b">
-                  <div className="prof-k">Top 5 Needs</div>
-                  <ol className="t5">
-                    {TOP5_FIXED.map((t, i) => <li key={t}><span>{i + 1}</span>{t}<em>fixed</em></li>)}
-                    {[0, 1, 2].map((i) => (
-                      <li key={i} className={p.top5[i] ? "" : "empty"}><span>{i + 3}</span>{p.top5[i] ?? "Choose below"}</li>
-                    ))}
-                  </ol>
-                </div>
-                <div className="prof-b">
-                  <div className="prof-k">DRiT · {p.drit.length} chosen</div>
-                  <div className="chips">
-                    {p.drit.length ? p.drit.map((d) => <span key={d} className="chip">{d}</span>) : <span className="muted sm">Not started</span>}
-                  </div>
-                </div>
-                <div className="prof-b">
-                  <div className="prof-k">Natural Gifts</div>
-                  <div className="chips">
-                    {p.gifts.length ? p.gifts.map((g) => <span key={g} className="chip chip-o">{g}</span>) : <span className="muted sm">Not started</span>}
-                  </div>
-                </div>
-                {p.timeframe.length > 0 && timeframe?.kind === "timeframe" && (
-                  <div className="prof-b">
-                    <div className="prof-k">Time Frame</div>
-                    <div className="tfgrid">
-                      {timeframe.items.map((t, i) => <div key={t}><span>{t}</span><b>{p.timeframe[i] ?? "–"}</b></div>)}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </section>
-          </div>
-
-          <div className="col">
-            <section className="card card-feat">
-              <Eyebrow orange>Current lesson</Eyebrow>
-              <div className="up-n">Lesson {pad(c.lesson)}</div>
-              <h2 className="h-m">{l.title}</h2>
-              <p className="sub-m">{l.subtitle}</p>
-              <Link href={`/method/curriculum/${c.lesson}`} className="btn btn-k"><Icon name="play" size={14} /> Open lesson plan</Link>
-            </section>
-            <section className="card">
-              <div className="card-h"><h2 className="h-s">Worksheets</h2></div>
-              <div className="wl">
-                {TOOLS.map((t) => {
-                  const st = p.tools[t.id] ?? "todo";
-                  return (
-                    <Link key={t.id} href={`/method/toolkit/${t.id}`} className="wl-r">
-                      <span className={`dot dot-${st}`}>{st === "done" && <Icon name="check" size={12} />}</span>
-                      <span className="wl-n">{t.name}</span>
-                      <span className="wl-s">{STATUS_LABEL[st]}</span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
-          </div>
-        </div>
-      </div>
+      <ProfileView
+        p={p}
+        toolHref={(t) => `/method/toolkit/${t}`}
+        banner={<div className="note"><b>Sample data.</b> With sign-in and the database set up, profiles fill from each client&apos;s own worksheets.</div>}
+      />
     </RoleGate>
   );
 }
