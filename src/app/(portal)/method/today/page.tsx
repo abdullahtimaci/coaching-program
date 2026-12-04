@@ -7,7 +7,7 @@ import { Eyebrow, Pill, STAGE_TONE, TopBar } from "@/components/ui";
 import { currentUser } from "@clerk/nextjs/server";
 import { Suspense } from "react";
 import { getDb } from "@/db";
-import { linkClientAccount, ownClientRecord } from "@/lib/clients-repo";
+import { linkClientAccount, listClients, ownClientRecord } from "@/lib/clients-repo";
 import { getViewer, isLive } from "@/lib/live";
 import { LESSONS, lessonByN, pad } from "@/lib/method";
 import { SAMPLE_CLIENTS, SAMPLE_CLIENT_USER, SAMPLE_COACH } from "@/lib/sample";
@@ -27,14 +27,14 @@ export default function TodayPage() {
     const me = SAMPLE_CLIENT_USER;
     return (
       <ByRole
-        coach={<CoachToday />}
+        coach={<CoachToday {...sampleCoachData()} />}
         client={<ClientToday firstName={me.name.split(" ")[0]} lesson={me.lesson} identity={me.status} lede={`Your next session is ${sessionLong(me.next)}. Read the handout before you meet.`} />}
       />
     );
   }
   return (
     <ByRole
-      coach={<CoachToday live />}
+      coach={<Suspense fallback={null}><LiveCoachToday /></Suspense>}
       client={<Suspense fallback={null}><LiveClientToday /></Suspense>}
     />
   );
@@ -61,12 +61,63 @@ async function LiveClientToday() {
   );
 }
 
-function CoachToday({ live }: { live?: boolean }) {
-  const sessions = SAMPLE_CLIENTS.slice(0, 4);
-  const upNextClient = SAMPLE_CLIENTS[0];
-  const L = lessonByN(upNextClient.lesson)!;
-  const believers = SAMPLE_CLIENTS.filter((c) => c.status === "Believer").length;
+type TodaySession = { id: string; href: string; time: string; initials: string; name: string; lesson: number; stage: string; when: string };
+type CoachTodayData = {
+  firstName: React.ReactNode;
+  sessions: TodaySession[];
+  stats: { active: number; believers: number; total: number; exclusive: number };
+  lede: string;
+  stepCounts: Record<number, number>;
+  hasClients: boolean;
+};
 
+/** Demo: the labelled sample practice from the design prototype. */
+function sampleCoachData(): CoachTodayData {
+  const sessions = SAMPLE_CLIENTS.slice(0, 4).map((c) => ({
+    id: c.id, href: `/method/clients/${c.id}`, time: sessionTime(c.next), initials: c.initials, name: c.name,
+    lesson: c.lesson, stage: c.stage, when: sessionLong(c.next),
+  }));
+  return {
+    firstName: SAMPLE_COACH.firstName,
+    sessions,
+    stats: { active: SAMPLE_CLIENTS.length, believers: SAMPLE_CLIENTS.filter((c) => c.status === "Believer").length, total: SAMPLE_CLIENTS.length, exclusive: 3 },
+    lede: "Two clients are at the Kiskii stage. One couple needs to revisit Rencya: Money.",
+    stepCounts: countBy(SAMPLE_CLIENTS.map((c) => c.lesson)),
+    hasClients: true,
+  };
+}
+
+/** Live: this coach's own roster (admins: everyone's). No sample data. */
+async function LiveCoachToday() {
+  const v = await getViewer();
+  if (!v || (v.role !== "coach" && v.role !== "admin")) return null;
+  const roster = await listClients(getDb(), v);
+  const joined = roster.filter((c) => c.clientUserId).length;
+  return (
+    <CoachToday
+      firstName={<ViewerFirstName fallback="Coach" />}
+      // Sessions come from GoHighLevel bookings, which aren't connected yet.
+      sessions={[]}
+      stats={{
+        active: joined,
+        believers: roster.filter((c) => c.identity === "Believer").length,
+        total: roster.length,
+        exclusive: 0, // not tracked yet
+      }}
+      lede={roster.length === 0
+        ? "Your roster is empty. Invite your first client to get started."
+        : `${roster.length} client${roster.length === 1 ? "" : "s"} on your roster${roster.length > joined ? `, ${roster.length - joined} still to accept their invite` : ""}.`}
+      stepCounts={countBy(roster.map((c) => c.currentLesson))}
+      hasClients={roster.length > 0}
+    />
+  );
+}
+
+const countBy = (xs: number[]) => xs.reduce<Record<number, number>>((m, x) => ({ ...m, [x]: (m[x] ?? 0) + 1 }), {});
+
+function CoachToday({ firstName, sessions, stats, lede, stepCounts, hasClients }: CoachTodayData) {
+  const next = sessions[0];
+  const L = next ? lessonByN(next.lesson)! : null;
   return (
     <>
       <TopBar
@@ -74,20 +125,19 @@ function CoachToday({ live }: { live?: boolean }) {
         right={<Link href="/method/clients" className="btn btn-p"><Icon name="plus" size={16} /> New client</Link>}
       />
       <div className="pg-in">
-        {live && <div className="note"><b>Sample sessions.</b> Sessions and stats below are sample data until bookings are connected from GoHighLevel. Your real roster is under <Link href="/method/clients" className="lnk">Clients</Link>.</div>}
         <section className="hero">
           <div>
             <Eyebrow orange><TodayDate /></Eyebrow>
             <h1 className="h-xl">
-              <Greeting />, {live ? <ViewerFirstName fallback="Coach" /> : SAMPLE_COACH.firstName}.<br />
+              <Greeting />, {firstName}.<br />
               <span className="grad-t">{countWord(sessions.length)} session{sessions.length === 1 ? "" : "s"} today.</span>
             </h1>
-            <p className="lede">Two clients are at the Kiskii stage. One couple needs to revisit Rencya: Money.</p>
+            <p className="lede">{lede}</p>
           </div>
           <div className="hero-stats">
-            <div className="st"><div className="st-v">{SAMPLE_CLIENTS.length}</div><div className="st-k">Active clients</div></div>
-            <div className="st"><div className="st-v">{believers}<small>/{SAMPLE_CLIENTS.length}</small></div><div className="st-k">Timaci Believers</div></div>
-            <div className="st"><div className="st-v">3</div><div className="st-k">Exclusive this quarter</div></div>
+            <div className="st"><div className="st-v">{stats.active}</div><div className="st-k">Active clients</div></div>
+            <div className="st"><div className="st-v">{stats.believers}<small>/{stats.total}</small></div><div className="st-k">Timaci Believers</div></div>
+            <div className="st"><div className="st-v">{stats.exclusive}</div><div className="st-k">Exclusive this quarter</div></div>
           </div>
         </section>
 
@@ -97,33 +147,46 @@ function CoachToday({ live }: { live?: boolean }) {
               <h2 className="h-s">Sessions</h2>
               <Link href="/method/clients" className="lnk">All clients <Icon name="arrow" size={14} /></Link>
             </div>
-            <div className="sess">
-              {sessions.map((c) => (
-                <Link key={c.id} href={`/method/clients/${c.id}`} className="sess-row">
-                  <div className="sess-t">{sessionTime(c.next)}</div>
-                  <div className="av">{c.initials}</div>
-                  <div>
-                    <div className="sess-n">{c.name}</div>
-                    <div className="sess-l">Lesson {pad(c.lesson)} · {lessonByN(c.lesson)?.title}</div>
-                  </div>
-                  <Pill tone={STAGE_TONE[c.stage]}>{c.stage}</Pill>
-                  <Icon name="arrow" size={16} />
-                </Link>
-              ))}
-            </div>
+            {sessions.length ? (
+              <div className="sess">
+                {sessions.map((c) => (
+                  <Link key={c.id} href={c.href} className="sess-row">
+                    <div className="sess-t">{c.time}</div>
+                    <div className="av">{c.initials}</div>
+                    <div>
+                      <div className="sess-n">{c.name}</div>
+                      <div className="sess-l">Lesson {pad(c.lesson)} · {lessonByN(c.lesson)?.title}</div>
+                    </div>
+                    <Pill tone={STAGE_TONE[c.stage]}>{c.stage}</Pill>
+                    <Icon name="arrow" size={16} />
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <p className="muted">No sessions scheduled. Sessions will appear here once bookings are connected.</p>
+            )}
           </section>
 
-          <section className="card card-feat">
-            <Eyebrow orange>Up next · Prepare</Eyebrow>
-            <div className="up-n">Lesson {pad(L.n)}</div>
-            <h2 className="h-l">{L.title}</h2>
-            <p className="sub-m">{L.subtitle}. With {upNextClient.name}, {sessionLong(upNextClient.next)}.</p>
-            <div className="up-p">“{firstSentence(L.principle)}”</div>
-            <Link href={`/method/curriculum/${L.n}`} className="btn btn-k"><Icon name="play" size={14} /> Open lesson plan</Link>
-          </section>
+          {next && L ? (
+            <section className="card card-feat">
+              <Eyebrow orange>Up next · Prepare</Eyebrow>
+              <div className="up-n">Lesson {pad(L.n)}</div>
+              <h2 className="h-l">{L.title}</h2>
+              <p className="sub-m">{L.subtitle}. With {next.name}, {next.when}.</p>
+              <div className="up-p">“{firstSentence(L.principle)}”</div>
+              <Link href={`/method/curriculum/${L.n}`} className="btn btn-k"><Icon name="play" size={14} /> Open lesson plan</Link>
+            </section>
+          ) : (
+            <section className="card card-feat">
+              <Eyebrow orange>Up next</Eyebrow>
+              <h2 className="h-l">Nothing scheduled.</h2>
+              <p className="sub-m">{hasClients ? "Prepare from your clients' current lessons." : "Invite a client to start their program."}</p>
+              <Link href="/method/clients" className="btn btn-k"><Icon name={hasClients ? "users" : "plus"} size={14} /> {hasClients ? "Open Clients" : "Invite a client"}</Link>
+            </section>
+          )}
         </div>
 
-        <TheEight showCounts />
+        <TheEight stepCounts={stepCounts} />
       </div>
     </>
   );
@@ -166,7 +229,8 @@ function ClientToday({ firstName, lesson, identity, lede }: { firstName: string;
 }
 
 /** The mark · The Method, plus the 8 Foundation step tiles. Coach version adds client counts and the curriculum link. */
-function TheEight({ showCounts }: { showCounts?: boolean }) {
+function TheEight({ stepCounts }: { stepCounts?: Record<number, number> }) {
+  const showCounts = Boolean(stepCounts);
   return (
     <section className="card">
       <div className="eight">
@@ -189,7 +253,7 @@ function TheEight({ showCounts }: { showCounts?: boolean }) {
       </div>
       <div className="steps8">
         {LESSONS.slice(0, 8).map((l) => {
-          const count = SAMPLE_CLIENTS.filter((c) => c.lesson === l.n).length;
+          const count = stepCounts?.[l.n] ?? 0;
           return (
             <Link key={l.n} href={`/method/curriculum/${l.n}`} className="s8">
               <div className="s8-n">{l.n}</div>
