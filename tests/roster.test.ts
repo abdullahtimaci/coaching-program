@@ -98,4 +98,22 @@ describe("roster", () => {
     assert.deepEqual(await clientAnswers(db, ben, daniId), {});
     assert.deepEqual(Object.keys(await clientAnswers(db, admin, daniId)), ["drit"]);
   });
+
+  test("admin overview: totals, rosters, unassigned clients and stages; admins only", async () => {
+    const { adminOverview } = await import("../src/lib/admin-repo");
+    // A client whose coach account no longer exists in users
+    await createInvite(db, { userId: "user_gone", role: "coach" }, { name: "Orphan Client", email: "orphan@example.com", stage: "Single" });
+    const o = await adminOverview(db, admin);
+    assert.equal(o.totals.coaches, 2, "Anna and Ben (admins not counted as coaches)");
+    assert.equal(o.totals.clients, 3);
+    assert.equal(o.totals.active, 2);
+    assert.equal(o.totals.invited, 1);
+    assert.deepEqual(o.coaches.map((c) => [c.name, c.clients.length]), [["Anna Goodwin", 1], ["Ben Coach", 1]]);
+    assert.deepEqual(o.unassigned.map((c) => c.name), ["Orphan Client"]);
+    assert.deepEqual(o.byStage.Dating.map((c) => c.name).sort(), ["Danielle Moreau", "Theo Barros"]);
+    assert.deepEqual(o.byStage.Single.map((c) => c.name), ["Orphan Client"]);
+    assert.deepEqual(o.byStage.Couple, []);
+    await assert.rejects(adminOverview(db, anna), /Only admins/);
+    await assert.rejects(adminOverview(db, dani), /Only admins/);
+  });
 });

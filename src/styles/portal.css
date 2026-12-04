@@ -440,6 +440,23 @@ a.ls-tool:hover { border-color: var(--orange); background: var(--soft); }
 .ws-add input:focus { border-color: var(--orange); }
 @media print { .ws-add { display: none; } }
 
+/* Admin overview */
+.ad-coaches { display: flex; flex-direction: column; gap: 14px; }
+.ad-coach { border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.ad-coach-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.ad-coach-h b { font-family: var(--font-display); font-weight: 800; font-size: 16px; }
+.ad-count { font-family: var(--font-display); font-weight: 900; font-size: 22px; color: var(--ink); line-height: 1; }
+.ad-stage-counts { color: var(--muted); font-size: 12px; margin: 6px 0 10px; }
+.ad-list { display: flex; flex-direction: column; }
+.ad-c { display: grid; grid-template-columns: 1fr auto 44px 64px; gap: 10px; align-items: center; padding: 9px 6px; border-top: 1px solid var(--line); color: var(--ink); border-radius: 8px; }
+.ad-c:first-child { border-top: none; }
+.ad-c:hover { background: var(--soft); }
+.ad-c-n { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad-c-l { color: var(--muted); }
+.ad-stage { padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--line); }
+.ad-stage:first-of-type { border-top: none; margin-top: 0; padding-top: 0; }
+.ad-stage-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+
 /* Roster forms */
 .invite-f { display: grid; grid-template-columns: 1.2fr 1.5fr 1fr auto; gap: 12px; align-items: end; }
 .invite label, .settings label { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
