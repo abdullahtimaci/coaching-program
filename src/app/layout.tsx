@@ -20,6 +20,14 @@ const clerkAppearance = {
     fontFamily: '"DM Sans", system-ui, sans-serif',
     borderRadius: "12px",
   },
+  // Small text links use the darker orange (5.47:1 on white); buttons keep the brand orange.
+  elements: {
+    footerActionLink: { color: "#B84300" },
+    formFieldAction: { color: "#B84300" },
+    formResendCodeLink: { color: "#B84300" },
+    identityPreviewEditButton: { color: "#B84300" },
+    alternativeMethodsBlockButton: { color: "#24101F" },
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

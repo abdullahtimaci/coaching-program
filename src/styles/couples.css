@@ -56,7 +56,7 @@
 .cp-l.done .cp-l-n { background: var(--black); border-color: var(--black); color: #fff; }
 .cp-l-t b { display: block; font-weight: 600; font-size: 14.5px; }
 .cp-l-t em { font-style: normal; font-size: 12.5px; color: var(--muted); }
-.cp-l-tool { display: block; grid-column: 2; margin-top: -8px; font-family: var(--font-mono); font-size: 10.5px; color: var(--orange); }
+.cp-l-tool { display: block; grid-column: 2; margin-top: -8px; font-family: var(--font-mono); font-size: 10.5px; color: var(--orange-text); }
 
 /* Lesson */
 .cp-back { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13.5px; font-weight: 600; margin-bottom: 16px; }
