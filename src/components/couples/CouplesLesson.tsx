@@ -58,7 +58,8 @@ export function CouplesLesson({ n, ownInitial, partnerWrote }: { n: number; ownI
       {/* Phones: actions right after the title, kept visible under the header while reading. */}
       <div className="cp-actions-m" role="group" aria-label="Lesson actions">{actions("m")}</div>
 
-      <div className="cp-video" role="img" aria-label="Lesson video placeholder"><div><Icon name="play" size={28} /></div><span>Lesson video · Anna Goodwin · ~8 min</span></div>
+      {/* No video exists yet: a labelled placeholder, nothing that looks playable. */}
+      <div className="cp-video" role="note" aria-label="Lesson video not available yet"><b>Video coming soon</b><span>Placeholder · no lesson video yet</span></div>
 
       <div className="cp-lgrid">
         <div className="cp-lmain">
