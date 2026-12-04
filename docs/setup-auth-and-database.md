@@ -11,6 +11,7 @@ Copy `.env.example` to `.env.local` and fill in:
 |---|---|
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk dashboard > Configure > API keys |
 | `CLERK_SECRET_KEY` | Same page. Secret: never commit it |
+| `CLERK_WEBHOOK_SIGNING_SECRET` | Clerk dashboard > Webhooks > your endpoint (see step 2.4) |
 | `DATABASE_URL` | Neon console > your project > Connect > **pooled** connection string |
 | `DATABASE_URL_UNPOOLED` | Same dialog, **direct** (unpooled) connection string, for migrations |
 
@@ -30,6 +31,9 @@ Use Clerk **development** keys (`pk_test_`, `sk_test_`) for staging.
    { "role": "coach" }
    ```
    Values: `coach`, `client`, `admin`. A user with no role is treated as a **client**.
+4. **User sync webhook**: Webhooks > Add endpoint `https://<staging-domain>/api/webhooks/clerk`,
+   events `user.created`, `user.updated`, `user.deleted`. Copy its signing secret into
+   `CLERK_WEBHOOK_SIGNING_SECRET`. This keeps the `users` table in step with Clerk.
 
 ## 3. Database
 
@@ -49,8 +53,7 @@ npm run db:studio     # browse the database
 
 ## Known gaps (next steps)
 
-- Lesson pages are prerendered once for everyone, so the coach sections are in the page
-  data a client downloads (hidden in the UI, not secured). Once real keys are in, the lesson
-  page should render the coach sections on the server only for coach/admin.
-- Clerk users are not yet synced to the `users` table (needs a Clerk webhook).
+- Lesson pages: with Clerk on, coach sections are rendered on the server only for
+  coach/admin; clients receive the handout sections only. In demo mode everything is
+  sent and the role switch only hides it.
 - Today, Clients and License still show sample data, including the greeting name.

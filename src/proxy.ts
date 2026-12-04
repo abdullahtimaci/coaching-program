@@ -3,7 +3,8 @@ import { NextResponse } from "next/server";
 import { canAccess, parseRole } from "@/lib/access";
 import { CLERK_ENABLED } from "@/lib/auth-config";
 
-const isPublic = createRouteMatcher(["/sign-in(.*)"]);
+// Webhooks authenticate with their own signature, not a user session.
+const isPublic = createRouteMatcher(["/sign-in(.*)", "/api/webhooks(.*)"]);
 
 // With Clerk on: every portal route needs a signed-in user, and the user's role
 // (Clerk public metadata) decides which routes they can open. Users without a
