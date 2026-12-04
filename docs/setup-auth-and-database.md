@@ -38,7 +38,7 @@ Use Clerk **development** keys (`pk_test_`, `sk_test_`) for staging.
 ## 3. Database
 
 ```sh
-npm run db:migrate    # applies drizzle/0000_init.sql (users table) to Neon
+npm run db:migrate    # applies drizzle/ migrations to Neon: users, worksheet_answers
 npm run db:generate   # after editing src/db/schema.ts, creates the next migration
 npm run db:studio     # browse the database
 ```
@@ -56,4 +56,8 @@ npm run db:studio     # browse the database
 - Lesson pages: with Clerk on, coach sections are rendered on the server only for
   coach/admin; clients receive the handout sections only. In demo mode everything is
   sent and the role switch only hides it.
-- Today, Clients and License still show sample data, including the greeting name.
+- Worksheets: signed-in clients save their own answers to `worksheet_answers` (validated
+  on the server). Coaches/admins use worksheets as a live handout that is not saved. Demo
+  mode saves in the browser only.
+- Today, Clients, client profiles and License still show sample data. Linking clients to
+  coaches (invites) is needed before profiles can show a client's real worksheet answers.
