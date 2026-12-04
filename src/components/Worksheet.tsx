@@ -9,6 +9,7 @@ import { TOP5_FIXED } from "@/lib/tools";
 import { BELIEVER_CHOICES, EMPTY_ANSWERS, MAX_CUSTOM_LENGTH, TIMEFRAME_CHOICES, isCustom, normalizeCustom, sanitize, type Answers } from "@/lib/worksheet";
 import type { SaveMode } from "@/lib/worksheet-store";
 import { Icon } from "./Icon";
+import { ProLogo } from "./ProLogo";
 import { ProgressRing } from "./ProgressRing";
 import { Eyebrow, Motif } from "./ui";
 
@@ -117,7 +118,7 @@ function WorksheetEditor({ tool, index, mode, initial, viewingName }: Props) {
     <div className="ws">
       <header className="ws-h">
         <div>
-          <Image src="/brand/academy-full.png" alt="timaci.academy" width={128} height={58} className="ws-logo" priority />
+          <ProLogo className="ws-logo" />
           <Eyebrow orange>Exercise {pad(index + 1)} · Lesson {pad(tool.lesson)}</Eyebrow>
           <h1 className="h-xl">{tool.name}</h1>
           <div className="ws-full">{tool.full}</div>

@@ -459,3 +459,11 @@ a.ls-tool:hover { border-color: var(--orange); background: var(--soft); }
 .ws-body:disabled .pk, .ws-body:disabled .kk-r, .ws-body:disabled .rb-c, .ws-body:disabled button { cursor: default; }
 .ws-body:disabled input, .ws-body:disabled textarea { background: var(--soft); color: var(--ink); -webkit-text-fill-color: var(--ink); opacity: 1; }
 .ws-body:disabled .ws-add { display: none; }
+
+/* timaci.pro lockup (light backgrounds) */
+.pro-logo { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); }
+.pro-logo img { width: 46px; height: auto; }
+.pro-logo-w { font-family: var(--font-display); font-weight: 800; font-size: 25px; letter-spacing: -.01em; line-height: 1; color: var(--ink); }
+.pro-logo-w span { color: var(--orange); }
+.pro-logo-t { font-family: var(--font-display); font-weight: 700; font-size: 9px; letter-spacing: .3em; color: var(--muted); margin-top: 6px; }
+.ws-logo.pro-logo { height: auto; display: flex; width: max-content; }
