@@ -35,3 +35,137 @@ export const SAMPLE_COACH = {
 export const SAMPLE_CLIENT_USER = SAMPLE_CLIENTS[0];
 
 export const SAMPLE_ADMIN = { name: "Timaci Admin", initials: "TA", title: "Platform admin" };
+
+/** Timaci Profile per sample client (worksheet results). SAMPLE DATA. */
+export type SampleProfile = {
+  drit: string[];
+  top5: string[];
+  gifts: string[];
+  /** One answer per Time Frame row, in order */
+  timeframe: string[];
+  tools: Record<string, "done" | "active" | "todo">;
+};
+
+export const SAMPLE_PROFILES: Record<string, SampleProfile> = {
+  "c1": {
+    "drit": [
+      "Sends a check-in message during the day",
+      "Communicates if busy or unavailable",
+      "Speaks with a calm and respectful tone",
+      "Gives full attention when speaking",
+      "Puts phone away during conversations",
+      "Follows through on what they say",
+      "Shows consistency day-to-day"
+    ],
+    "top5": [
+      "Trust",
+      "Shared vision",
+      "Playfulness"
+    ],
+    "gifts": [
+      "Warmth",
+      "Honesty",
+      "Sense of humor",
+      "Loyalty",
+      "Emotional intelligence",
+      "Dependability",
+      "Curiosity",
+      "Family-oriented",
+      "Positive mindset",
+      "Generosity"
+    ],
+    "timeframe": [
+      "3 months",
+      "4–6 months",
+      "18 months",
+      "2 years",
+      "Open",
+      "Open"
+    ],
+    "tools": {
+      "drit": "done",
+      "gifts": "done",
+      "top5": "done",
+      "qualities": "done",
+      "timeframe": "done",
+      "kiskii": "active",
+      "rencya": "todo",
+      "believer": "todo"
+    }
+  },
+  "c2": {
+    "drit": [
+      "Helps with daily responsibilities",
+      "Takes initiative without being asked",
+      "Speaks with a calm and respectful tone",
+      "Listens without interrupting",
+      "Avoids yelling, insults, or dismissiveness",
+      "Shows consistency day-to-day"
+    ],
+    "top5": [
+      "Loyalty",
+      "Stability",
+      "Adventure"
+    ],
+    "gifts": [],
+    "timeframe": [],
+    "tools": {
+      "drit": "done",
+      "gifts": "done",
+      "top5": "done",
+      "qualities": "done",
+      "timeframe": "done",
+      "kiskii": "done",
+      "rencya": "done",
+      "believer": "done"
+    }
+  },
+  "c3": {
+    "drit": [],
+    "top5": [],
+    "gifts": [],
+    "timeframe": [],
+    "tools": {
+      "drit": "done",
+      "gifts": "done",
+      "top5": "done",
+      "qualities": "done",
+      "timeframe": "done",
+      "kiskii": "done",
+      "rencya": "active",
+      "believer": "done"
+    }
+  },
+  "c4": {
+    "drit": [],
+    "top5": [],
+    "gifts": [],
+    "timeframe": [],
+    "tools": {
+      "drit": "done",
+      "gifts": "active",
+      "top5": "todo",
+      "qualities": "todo",
+      "timeframe": "todo",
+      "kiskii": "todo",
+      "rencya": "todo",
+      "believer": "todo"
+    }
+  },
+  "c5": {
+    "drit": [],
+    "top5": [],
+    "gifts": [],
+    "timeframe": [],
+    "tools": {
+      "drit": "done",
+      "gifts": "done",
+      "top5": "done",
+      "qualities": "done",
+      "timeframe": "done",
+      "kiskii": "done",
+      "rencya": "done",
+      "believer": "done"
+    }
+  }
+};

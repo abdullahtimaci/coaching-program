@@ -6,6 +6,8 @@ export function Eyebrow({ children, orange }: { children: React.ReactNode; orang
 }
 
 export type PillTone = "o" | "m" | "v" | "plum";
+/** Client stage -> pill tone */
+export const STAGE_TONE: Record<string, PillTone> = { Single: "o", Dating: "m", Couple: "v" };
 export function Pill({ children, tone = "plum" }: { children: React.ReactNode; tone?: PillTone }) {
   return <span className={"pill pill-" + tone}>{children}</span>;
 }
