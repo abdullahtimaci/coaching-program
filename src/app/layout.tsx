@@ -42,7 +42,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        {CLERK_ENABLED ? <ClerkProvider appearance={clerkAppearance}>{children}</ClerkProvider> : children}
+        {/* Sign-out goes straight to /sign-in (not "/", which bounces through the proxy and the
+            role redirect), and the URLs are explicit so they don't depend on deploy env vars. */}
+        {CLERK_ENABLED ? (
+          <ClerkProvider appearance={clerkAppearance} signInUrl="/sign-in" signUpUrl="/sign-up" afterSignOutUrl="/sign-in">
+            {children}
+          </ClerkProvider>
+        ) : children}
       </body>
     </html>
   );
