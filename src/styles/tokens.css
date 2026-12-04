@@ -1,0 +1,34 @@
+/* Timaci design tokens, from design_handoff_timaci_platform README.md */
+:root {
+  --orange: #FF6B12;
+  --tangerine: #FF8A2B;
+  --magenta: #D6246E;
+  --violet: #8E1F8C;
+  --plum: #5A0E55;
+  --black: #0E0B0D;
+  --ink: #24101F;
+  --white: #FFFFFF;
+  --soft: #FAF7F9;
+  --line: #EEE6EC;
+  --muted: #7A6875;
+  --warm-tint: #FFEBDD;
+  --warm-text: #C2480A;
+  --warm-note-bg: #FFF4EC;
+  --warm-note-border: #E8C9B4;
+  --warm-note-text: #7A3A0F;
+  --grad: linear-gradient(120deg, #FF6B12 0%, #D6246E 55%, #8E1F8C 100%);
+  --radius-pill: 99px;
+  --radius-card: 20px;
+  --radius-small: 14px;
+  --radius-input: 12px;
+  --shadow-hover: 0 18px 40px -22px rgba(90, 14, 85, 0.45);
+  --shadow-primary: 0 8px 20px -10px rgba(255, 107, 18, 0.8);
+  --font-display: "Nunito", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+h1, h2, h3, h4 { font-family: var(--font-display); color: var(--black); margin: 0; }
+a { color: inherit; }
