@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Icon } from "@/components/Icon";
 import { LessonBlocks } from "@/components/LessonBlocks";
 import { LessonView, type LessonSection } from "@/components/LessonView";
-import { Eyebrow, Motif } from "@/components/ui";
+import { Eyebrow, Motif, TopBar, type Crumb } from "@/components/ui";
+import { CLERK_ENABLED } from "@/lib/auth-config";
 import { toHandout } from "@/lib/handout";
 import { CLIENT_SECTIONS, LESSONS, SECTION_META, lessonByN, pad, phaseOf, toolFor } from "@/lib/method";
+import { viewerRole } from "@/lib/viewer";
 
 type Props = { params: Promise<{ n: string }> };
 
@@ -34,17 +37,19 @@ export default async function LessonPage({ params }: Props) {
   const n = l.n;
   const tool = toolFor(n);
 
-  const sections: LessonSection[] = SECTION_META.filter(([k]) => l.sections[k]?.length).map(([k, label]) => {
-    const lines = l.sections[k]!;
-    const client = CLIENT_SECTIONS.includes(k);
-    return {
-      key: k,
-      label,
-      client,
-      body: <LessonBlocks lines={lines} />,
-      handoutBody: client ? <LessonBlocks lines={toHandout(n, k, lines)} /> : undefined,
-    };
-  });
+  /**
+   * handoutOnly: the viewer is a client (Clerk mode). Only the four handout sections,
+   * in client wording, are rendered, so coach content never reaches their browser.
+   */
+  const buildSections = (handoutOnly: boolean): LessonSection[] =>
+    SECTION_META.filter(([k]) => l.sections[k]?.length && (!handoutOnly || CLIENT_SECTIONS.includes(k))).map(([k, label]) => {
+      const lines = l.sections[k]!;
+      const client = CLIENT_SECTIONS.includes(k);
+      const handout = client ? <LessonBlocks lines={toHandout(n, k, lines)} /> : undefined;
+      return handoutOnly
+        ? { key: k, label, client, body: handout }
+        : { key: k, label, client, body: <LessonBlocks lines={lines} />, handoutBody: handout };
+    });
 
   const hero = (
     <div className="ls-hero">
@@ -111,18 +116,35 @@ export default async function LessonPage({ params }: Props) {
     </>
   );
 
-  return (
+  const crumbs: Crumb[] = [
+    { label: "Curriculum", href: "/method/curriculum" },
+    { label: `Phase ${ph.id} · ${ph.name}` },
+    { label: `Lesson ${pad(n)}` },
+  ];
+
+  const render = (handoutOnly: boolean) => (
     <LessonView
-      crumbs={[
-        { label: "Curriculum", href: "/method/curriculum" },
-        { label: `Phase ${ph.id} · ${ph.name}` },
-        { label: `Lesson ${pad(n)}` },
-      ]}
+      crumbs={crumbs}
       hero={hero}
-      sections={sections}
-      transformation={transformation}
+      sections={buildSections(handoutOnly)}
+      transformation={handoutOnly ? null : transformation}
       principle={principle}
       tocExtras={tocExtras}
     />
   );
+
+  // Demo mode: fully static; the role switch is client-side only.
+  if (!CLERK_ENABLED) return render(false);
+
+  // Clerk mode: the static shell is the hero; sections stream in per viewer role.
+  return (
+    <Suspense fallback={<><TopBar crumbs={crumbs} />{hero}</>}>
+      <ForViewer render={render} />
+    </Suspense>
+  );
+}
+
+async function ForViewer({ render }: { render: (handoutOnly: boolean) => React.ReactNode }) {
+  const role = await viewerRole();
+  return render(role !== "coach" && role !== "admin");
 }
