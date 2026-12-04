@@ -39,6 +39,17 @@ export const nextLong = (n: SampleClient["next"]) => `${DAY_WORD[n.day].toLowerC
 /** Minutes after midnight, for ordering and picking the next session */
 export const nextMinutes = (n: SampleClient["next"]) => { const [h, m] = n.time.split(":").map(Number); return h * 60 + m; };
 
+/**
+ * SAMPLE directory-profile copy (from the design prototype). New coaches start with it;
+ * the builder labels it "Sample text" until the coach replaces it.
+ */
+export const SAMPLE_PROFILE_COPY = {
+  headline: "Transform your inner beauty into lasting love.",
+  niche: "Women dating in midlife who want alignment, not just chemistry.",
+  story:
+    "As a woman dating in midlife, I know how hard it can be to find genuine love. Through the Timaci Method™, I help clients get clear on what they truly want and recognize alignment beyond chemistry.",
+} as const;
+
 /** The client the "client" demo role signs in as. */
 export const SAMPLE_CLIENT_USER = SAMPLE_CLIENTS[0];
 

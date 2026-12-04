@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { GROWTH_ACTIONS, LEAD_STAGES, growLesson, growModule, usd } from "@/lib/grow-data";
 import { Icon } from "../Icon";
+import { SampleLabel } from "../SampleLabel";
 import { Eyebrow } from "../ui";
 import { useLocalJSON } from "../useLocalJSON";
 import { useLeads } from "./LeadsBoard";
@@ -28,7 +29,7 @@ export function GrowthActions() {
   const [done, setDone] = useLocalJSON<number[]>("gyp-actions", []);
   return (
     <section className="card">
-      <div className="card-h"><h2 className="h-s">This week&apos;s growth actions</h2><span className="muted sm">{done.length}/{GROWTH_ACTIONS.length} done</span></div>
+      <div className="card-h"><h2 className="h-s">This week&apos;s growth actions <SampleLabel text="Sample actions" /></h2><span className="muted sm">{done.length}/{GROWTH_ACTIONS.length} done</span></div>
       <div className="g-acts">
         {GROWTH_ACTIONS.map((a, i) => {
           const on = done.includes(i);

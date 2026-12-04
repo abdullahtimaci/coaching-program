@@ -444,6 +444,10 @@ a.ls-tool:hover { border-color: var(--orange); background: var(--soft); }
 .ws-add input:focus { border-color: var(--orange); }
 @media print { .ws-add { display: none; } }
 
+/* Sample data label (SampleLabel) */
+.sample-l { display: inline-block; vertical-align: middle; font-family: var(--font-display); font-weight: 800; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; line-height: 1.4; padding: 2px 8px; border: 1px dashed var(--warm-note-border); border-radius: 99px; background: var(--warm-note-bg); color: var(--warm-note-text); white-space: nowrap; }
+.sample-l-dark { background: transparent; border-color: rgba(255,255,255,.35); color: rgba(255,255,255,.8); }
+
 /* Admin overview */
 .ad-coaches { display: flex; flex-direction: column; gap: 14px; }
 .ad-coach { border: 1px solid var(--line); border-radius: 16px; padding: 16px; }

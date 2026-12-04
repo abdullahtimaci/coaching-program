@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Icon } from "@/components/Icon";
 import { RoleGate } from "@/components/role";
+import { SampleLabel } from "@/components/SampleLabel";
 import { Eyebrow, TopBar } from "@/components/ui";
 import { SAMPLE_COACH } from "@/lib/sample";
 
@@ -21,7 +22,7 @@ export default function LicensePage() {
       <div className="pg-in">
         <section className="lic">
           <div className="lic-l">
-            <Eyebrow orange>Credential</Eyebrow>
+            <Eyebrow orange>Credential</Eyebrow> <SampleLabel text="Sample license" title="Sample license details, not your real license" />
             <h1 className="h-xl">Timaci<br />Licensed.</h1>
             <p className="sub-m">
               You&apos;re licensed to teach a structured, proven eight-stage relationship framework. Your credential tells
@@ -39,7 +40,7 @@ export default function LicensePage() {
         </section>
 
         <section className="card">
-          <div className="card-h"><h2 className="h-s">Certification path</h2></div>
+          <div className="card-h"><h2 className="h-s">Certification path</h2><SampleLabel text="Sample progress" title="Sample progress, not your real certification status" /></div>
           <div className="path">
             {LEVELS.map((l) => (
               <div key={l.n} className={`path-c path-${l.state}`}>

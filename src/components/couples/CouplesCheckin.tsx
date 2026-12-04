@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore, useTransition } from "react";
 import { saveCheckinAction } from "@/app/couples/actions";
 import { CHECKIN_QUESTIONS } from "@/lib/couples-data";
 import type { Slot } from "@/lib/couples-repo";
+import { SampleLabel } from "../SampleLabel";
 import { Eyebrow } from "../ui";
 import { useLocalJSON } from "../useLocalJSON";
 import { other, useCouples } from "./CouplesProvider";
@@ -49,7 +50,14 @@ export function CouplesCheckin({ month: serverMonth, initial, completed }: { mon
     });
   };
 
-  const who = (s: Slot) => <i className={"av " + (s === "a" ? "av-o" : "cp-av2")} title={names[s]}>{names[s][0]}</i>;
+  const preview = mode === "preview";
+  // Coach preview: the viewer is the coach ("You"), and the partner is a sample person.
+  const meLabel = preview ? "You" : `${names[me]} (you)`;
+  const who = (s: Slot) => {
+    const isMe = s === me;
+    const label = isMe && preview ? "You" : names[s];
+    return <i className={"av " + (s === "a" ? "av-o" : "cp-av2")} title={label}>{label[0]}</i>;
+  };
   const monthLabel = new Date(month + "-01T00:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 
   return (
@@ -72,8 +80,8 @@ export function CouplesCheckin({ month: serverMonth, initial, completed }: { mon
           <div key={i} className="cp-ci-r">
             <div className="kk-n">{pad(i + 1)}</div>
             <div className="cp-ci-q">{q}</div>
-            <div className="cp-ci-s" role="radiogroup" aria-label={`${names[me]} (you): ${q}`}>
-              {who(me)}<span className="cp-ci-who">{names[me]} (you)</span>
+            <div className="cp-ci-s" role="radiogroup" aria-label={`${meLabel}: ${q}`}>
+              {who(me)}<span className="cp-ci-who">{meLabel}</span>
               <div className="cp-ci-scale">
                 <div className="cp-ci-btns">
                   {[1, 2, 3, 4, 5].map((v) => (
@@ -85,8 +93,9 @@ export function CouplesCheckin({ month: serverMonth, initial, completed }: { mon
                 <div className="cp-ci-ends" aria-hidden="true"><span>{SCALE_LOW}</span><span>{SCALE_HIGH}</span></div>
               </div>
             </div>
-            <div className="cp-ci-s" aria-label={`${names[other(me)]}: ${theirs[i] || "not answered"}`}>
+            <div className="cp-ci-s" aria-label={`${names[other(me)]}${preview ? " (sample partner)" : ""}: ${theirs[i] || "not answered"}`}>
               {who(other(me))}<span className="cp-ci-who">{names[other(me)]}</span>
+              {preview && <SampleLabel title="Sample partner and ratings, not a real couple" />}
               {[1, 2, 3, 4, 5].map((v) => <span key={v} className={"cp-ci-v" + (theirs[i] === v ? " on" : "")} aria-hidden="true">{v}</span>)}
             </div>
           </div>

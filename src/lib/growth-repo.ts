@@ -7,6 +7,7 @@ import { RosterError } from "./clients-repo";
 import type { PublishedProfile } from "../db/schema";
 import { DEFAULT_PACKAGES, sanitizePackages, type PackageSettings } from "./pricing";
 import { profileChecklist } from "./profile-rules";
+import { SAMPLE_PROFILE_COPY } from "./sample";
 
 export type GrowthProfile = { headline: string; niche: string; story: string; packages: PackageSettings };
 export type Growth = GrowthProfile & {
@@ -19,14 +20,11 @@ export type Growth = GrowthProfile & {
 export const PROFILE_LIMITS = { headline: 120, niche: 200, story: 2000 } as const;
 export const PLAYBOOK_LESSONS = 12;
 
-/** Starting point for a new coach (sample copy from the design prototype). */
-export const DEFAULT_PROFILE: GrowthProfile = {
-  headline: "Transform your inner beauty into lasting love.",
-  niche: "Women dating in midlife who want alignment, not just chemistry.",
-  story:
-    "As a woman dating in midlife, I know how hard it can be to find genuine love. Through the Timaci Method™, I help clients get clear on what they truly want and recognize alignment beyond chemistry.",
-  packages: DEFAULT_PACKAGES,
-};
+/**
+ * Starting point for a new coach. The text is SAMPLE copy (SAMPLE_PROFILE_COPY); the
+ * Profile & Packages builder labels it "Sample text" until the coach replaces it.
+ */
+export const DEFAULT_PROFILE: GrowthProfile = { ...SAMPLE_PROFILE_COPY, packages: DEFAULT_PACKAGES };
 
 const { coachGrowth } = schema;
 

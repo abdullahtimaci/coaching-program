@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Icon, type IconName } from "./Icon";
 import { UserButton } from "@clerk/nextjs";
 import { ROLES, useRole, type Role } from "./role";
+import { SampleLabel } from "./SampleLabel";
 import { SAMPLE_ADMIN, SAMPLE_CLIENT_USER, SAMPLE_COACH } from "@/lib/sample";
 
 type Item = { href: string; label: string; icon: IconName; exact?: boolean };
@@ -90,7 +91,7 @@ export function Sidebar() {
       <div className="sb-foot">
         {(role === "coach" || role === "admin") && (
           <Link href="/account/license" className="sb-lic">
-            <div className="sb-lic-k">Timaci Licensed Coach</div>
+            <div className="sb-lic-k">Timaci Licensed Coach <SampleLabel tone="dark" title="Sample license details, not your real license" /></div>
             <div className="sb-lic-v">Level {lic.level}</div>
             <div className="sb-lic-bar"><i style={{ width: `${lic.progress * 100}%` }} /></div>
             <div className="sb-lic-s">Renewal in {lic.renewalDays} days</div>

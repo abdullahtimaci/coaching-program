@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ContinuePlaybook, EnrollmentPath, GrowStats, GrowthActions } from "@/components/grow/GrowHome";
 import { Icon } from "@/components/Icon";
 import { RoleGate } from "@/components/role";
+import { SampleLabel } from "@/components/SampleLabel";
 import { DraftNote, Eyebrow, TopBar } from "@/components/ui";
 
 const crumbs = [{ label: "Grow Your Practice" }];
@@ -21,7 +22,10 @@ export default function GrowthHomePage() {
             <h1 className="h-xl">Fill your practice<br /><span className="grad-t">with structure.</span></h1>
             <p className="lede">Use the same clarity you teach clients to grow your business: a clear niche, a clear offer and a clear next step for every lead.</p>
           </div>
-          <GrowStats />
+          <div className="g-stats">
+            <SampleLabel text="Sample numbers" title="Sample leads and amounts, not your real pipeline" />
+            <GrowStats />
+          </div>
         </section>
 
         <div className="grid-2">
@@ -31,12 +35,12 @@ export default function GrowthHomePage() {
 
         <section className="card">
           <div className="card-h">
-            <h2 className="h-s">Your enrollment path <span className="g-sample">Sample pipeline</span></h2>
+            <h2 className="h-s">Your enrollment path <SampleLabel text="Sample pipeline" /></h2>
             <Link href="/grow/leads" className="lnk">Open Leads <Icon name="arrow" size={14} /></Link>
           </div>
           <EnrollmentPath />
           <div className="g-src">
-            <span className="muted sm">Where clients come from (sample)</span>
+            <span className="muted sm">Where clients come from <SampleLabel /></span>
             {SOURCES.map(([k, v]) => (
               <div key={k} className="g-src-r"><span>{k}</span><div className="bar"><i style={{ width: `${v}%` }} /></div><b className="mono">{v}%</b></div>
             ))}

@@ -7,6 +7,8 @@ import { publishGrowthProfile, saveGrowthProfile } from "@/app/(portal)/grow/act
 import type { Growth, GrowthProfile } from "@/lib/growth-repo";
 import { PACKAGES, clampPrice, formatPrice, priceStep, sanitizePackages, type PackageSettings } from "@/lib/pricing";
 import { hasUnpublishedChanges, profileChecklist } from "@/lib/profile-rules";
+import { SAMPLE_PROFILE_COPY } from "@/lib/sample";
+import { SampleLabel } from "../SampleLabel";
 import { Icon } from "../Icon";
 import { ProgressRing } from "../ProgressRing";
 import { Eyebrow } from "../ui";
@@ -22,10 +24,7 @@ export function GrowthProfileProvider({ mode, initial, children }: Ctx & { child
 
 /** Sample copy from the design prototype (demo mode and new coaches). */
 export const SAMPLE_PROFILE: GrowthProfile = {
-  headline: "Transform your inner beauty into lasting love.",
-  niche: "Women dating in midlife who want alignment, not just chemistry.",
-  story:
-    "As a woman dating in midlife, I know how hard it can be to find genuine love. Through the Timaci Method™, I help clients get clear on what they truly want and recognize alignment beyond chemistry.",
+  ...SAMPLE_PROFILE_COPY,
   packages: sanitizePackages(
     Object.fromEntries(PACKAGES.map((p) => [p.id, { on: ["strategy", "clarity", "foundation"].includes(p.id), price: ({ strategy: 200, clarity: 1295, foundation: 3200, launch: 4800 } as Record<string, number>)[p.id] ?? p.min }])),
   ),
@@ -89,6 +88,10 @@ function Builder({ photo }: { photo: Photo }) {
   };
 
   const check = profileChecklist(v, photo.hasPhoto);
+  // Fields still holding the sample copy every new coach starts with.
+  const isSample = (k: keyof typeof SAMPLE_PROFILE_COPY) => v[k].trim() === SAMPLE_PROFILE_COPY[k];
+  const anySample = isSample("headline") || isSample("niche") || isSample("story");
+  const sampleText = <SampleLabel text="Sample text: replace with your own" title="Sample copy every new profile starts with" />;
   const changed = hasUnpublishedChanges(saved, published?.profile ?? null, photo.url);
   const canPublish = check.complete && !dirty && changed && !pending;
 
@@ -147,9 +150,9 @@ function Builder({ photo }: { photo: Photo }) {
           </section>
           <section className="card">
             <div className="card-h"><h2 className="h-s">Positioning</h2><span className="muted sm">Lessons 01–02</span></div>
-            <label className="fl"><span>Headline: the outcome, not your title</span><input value={v.headline} maxLength={LIMITS.headline} onChange={(e) => setField("headline", e.target.value)} /></label>
-            <label className="fl"><span>Who you serve</span><input value={v.niche} maxLength={LIMITS.niche} onChange={(e) => setField("niche", e.target.value)} /></label>
-            <label className="fl"><span>Your story</span><textarea rows={5} value={v.story} maxLength={LIMITS.story} onChange={(e) => setField("story", e.target.value)} /></label>
+            <label className="fl"><span>Headline: the outcome, not your title {isSample("headline") && sampleText}</span><input value={v.headline} maxLength={LIMITS.headline} onChange={(e) => setField("headline", e.target.value)} /></label>
+            <label className="fl"><span>Who you serve {isSample("niche") && sampleText}</span><input value={v.niche} maxLength={LIMITS.niche} onChange={(e) => setField("niche", e.target.value)} /></label>
+            <label className="fl"><span>Your story {isSample("story") && sampleText}</span><textarea rows={5} value={v.story} maxLength={LIMITS.story} onChange={(e) => setField("story", e.target.value)} /></label>
           </section>
           <section className="card">
             <div className="card-h"><h2 className="h-s">My Packages</h2><span className="muted sm">Licensed price ranges · Lesson 03</span></div>
@@ -190,7 +193,7 @@ function Builder({ photo }: { photo: Photo }) {
         </div>
 
         <div className="pb-prev">
-          <div className="pb-prev-k mono">Preview · draft</div>
+          <div className="pb-prev-k mono">Preview · draft {anySample && <SampleLabel text="Contains sample text" />}</div>
           <div className="pv">
             <div className="pv-top"><Image src="/brand/mark.png" alt="" width={26} height={22} /><span>Timaci Licensed Professional</span></div>
             <div className="pv-photo">
