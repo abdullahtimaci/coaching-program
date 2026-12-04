@@ -1,6 +1,6 @@
 import { ScriptLibrary } from "@/components/grow/ScriptLibrary";
 import { RoleGate } from "@/components/role";
-import { DraftNote, TopBar } from "@/components/ui";
+import { TopBar } from "@/components/ui";
 
 const crumbs = [{ label: "Grow Your Practice", href: "/grow" }, { label: "Script Library" }];
 
@@ -9,7 +9,7 @@ export default function ScriptsPage() {
     <RoleGate crumbs={crumbs}>
       <TopBar crumbs={crumbs} />
       <div className="pg-in">
-        <ScriptLibrary note={<DraftNote />} />
+        <ScriptLibrary />
       </div>
     </RoleGate>
   );

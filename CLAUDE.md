@@ -11,7 +11,7 @@ Couples Program. Next.js (App Router) + TypeScript.
 ## Rules
 - Use the tokens in src/styles/tokens.css. White page backgrounds, black text,
   no purple backgrounds. The gradient is for accents only.
-- Grow Your Practice content is draft. Show the "Draft content" note.
+- Grow Your Practice content is draft. Show the "Draft content" note once for the section (Growth Home).
 - Worksheet answers are stored only in the portal database, never in GoHighLevel.
 - Couples: each partner's private reflections are never visible to the other.
 - Pricing: no product priced between $200 and $1,000. Subscriptions $199/month or less.

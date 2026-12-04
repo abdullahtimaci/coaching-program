@@ -8,7 +8,7 @@ import { CopyButton } from "./CopyButton";
 const CATS = ["All", ...new Set(SCRIPTS.map((s) => s.cat))];
 
 /** Script cards by category; [Placeholders] highlighted; copy to clipboard. */
-export function ScriptLibrary({ note }: { note: React.ReactNode }) {
+export function ScriptLibrary() {
   const [cat, setCat] = useState("All");
   const list = SCRIPTS.filter((s) => cat === "All" || s.cat === cat);
   return (
@@ -21,7 +21,6 @@ export function ScriptLibrary({ note }: { note: React.ReactNode }) {
           ))}
         </div>
       </div>
-      {note}
       <div className="sc-grid">
         {list.map((s) => (
           <div key={s.t} className="sc">

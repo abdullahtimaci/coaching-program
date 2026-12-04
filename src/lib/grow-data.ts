@@ -1,5 +1,5 @@
 // Grow Your Practice: DRAFT content from design-reference/portal/marketing-data.js.
-// Placeholder marketing curriculum until Timaci supplies final teachings. Always show <DraftNote />.
+// Placeholder marketing curriculum until Timaci supplies final teachings. <DraftNote /> is shown once for the section, on Growth Home.
 
 export type GrowModule = { id: string; name: string; sub: string; lessons: number[] };
 export type GrowLesson = {

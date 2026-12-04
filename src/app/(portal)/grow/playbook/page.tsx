@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PlaybookPill, PlaybookProgress } from "@/components/grow/Playbook";
 import { RoleGate } from "@/components/role";
-import { DraftNote, Eyebrow, TopBar } from "@/components/ui";
+import { Eyebrow, TopBar } from "@/components/ui";
 import { GROW_MODULES, growLesson } from "@/lib/grow-data";
 import { pad } from "@/lib/method";
 
@@ -25,7 +25,6 @@ export default function PlaybookPage() {
             <PlaybookProgress />
           </div>
         </section>
-        <DraftNote />
         {GROW_MODULES.map((m) => (
           <section key={m.id} className="phase" aria-labelledby={`mod-${m.id}`}>
             <div className="phase-h">

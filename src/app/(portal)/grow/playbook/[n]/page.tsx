@@ -6,7 +6,7 @@ import { CopyButton } from "@/components/grow/CopyButton";
 import { PlaybookDoneButton } from "@/components/grow/Playbook";
 import { Icon } from "@/components/Icon";
 import { RoleGate } from "@/components/role";
-import { DraftNote, Eyebrow, Motif, TopBar } from "@/components/ui";
+import { Eyebrow, Motif, TopBar } from "@/components/ui";
 import { GROW_LESSONS, growLesson, growModule } from "@/lib/grow-data";
 import { pad } from "@/lib/method";
 
@@ -101,7 +101,6 @@ export default async function GrowLessonPage({ params }: Props) {
           </div>
         </nav>
         <article className="ls-art">
-          <DraftNote />
           {sections.map(([id, label, body], i) => (
             <section key={id} id={`g-${id}`} className="ls-sec">
               <div className="ls-sec-h"><span className="ls-sec-n">{pad(i + 1)}</span><h2 className="h-m">{label}</h2></div>

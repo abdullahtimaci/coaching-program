@@ -44,7 +44,7 @@ export function TopBar({ crumbs, right }: { crumbs: Crumb[]; right?: React.React
   );
 }
 
-/** Dashed note required on all Grow Your Practice content until Timaci supplies final teachings. */
+/** Draft-content note for Grow Your Practice: shown once for the section, on Growth Home (/grow). */
 export function DraftNote() {
   return (
     <div className="note">
