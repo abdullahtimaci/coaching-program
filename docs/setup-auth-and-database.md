@@ -25,7 +25,9 @@ Use Clerk **development** keys (`pk_test_`, `sk_test_`) for staging.
    { "metadata": "{{user.public_metadata}}" }
    ```
    The proxy (`src/proxy.ts`) reads the role from this claim. Without it every user is treated as a client.
-2. **Invite-only**: Configure > Restrictions > Sign-up mode: **Restricted** (coaches and clients are invited, not self-registered).
+2. **Invite-only**: Configure > Restrictions > Sign-up mode: **Restricted**. Coaches invite their
+   clients from the Clients page (Clerk sends the email; the invite carries `role: client`).
+   Coaches and admins are invited from the Clerk dashboard (Users > Invite) with the role set.
 3. **Roles**: for each user, Users > (user) > Metadata > **Public**:
    ```json
    { "role": "coach" }
@@ -38,7 +40,7 @@ Use Clerk **development** keys (`pk_test_`, `sk_test_`) for staging.
 ## 3. Database
 
 ```sh
-npm run db:migrate    # applies drizzle/ migrations to Neon: users, worksheet_answers
+npm run db:migrate    # applies drizzle/ migrations to Neon: users, worksheet_answers, clients
 npm run db:generate   # after editing src/db/schema.ts, creates the next migration
 npm run db:studio     # browse the database
 ```
@@ -51,6 +53,16 @@ npm run db:studio     # browse the database
   - Admin: everything.
 - Signed-out visitors are redirected to `/sign-in`. A signed-in user opening a route their role can't access is redirected to `/method/today`.
 
+## Roster (clients)
+
+- A coach invites a client from **Clients**: this creates a `clients` row owned by that coach and
+  sends a Clerk invitation. When the client signs up, the webhook (or their first visit to Today)
+  links their account to the row.
+- Coaches see and edit only their own clients. Admins see all, with the coach's name, and can
+  reassign a client from the client's profile. Rules: `src/lib/clients-repo.ts`, tested in
+  `tests/roster.test.ts` (`npm test`, runs on an in-memory Postgres).
+- A coach opens a client's worksheet from the profile to read their answers (read-only).
+
 ## Known gaps (next steps)
 
 - Lesson pages: with Clerk on, coach sections are rendered on the server only for
@@ -59,5 +71,5 @@ npm run db:studio     # browse the database
 - Worksheets: signed-in clients save their own answers to `worksheet_answers` (validated
   on the server). Coaches/admins use worksheets as a live handout that is not saved. Demo
   mode saves in the browser only.
-- Today, Clients, client profiles and License still show sample data. Linking clients to
-  coaches (invites) is needed before profiles can show a client's real worksheet answers.
+- In demo mode, Clients and profiles show labelled sample data. In live mode the coach's Today
+  sessions and stats are still sample data (bookings live in GoHighLevel); License is sample data.

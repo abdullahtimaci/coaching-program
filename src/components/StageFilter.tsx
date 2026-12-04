@@ -5,7 +5,7 @@ import { useState } from "react";
 const STAGES = ["All", "Single", "Dating", "Couple"] as const;
 
 /** Segmented stage filter over server-rendered table rows. */
-export function StageFilter({ title, header, rows }: { title: React.ReactNode; header: React.ReactNode; rows: { id: string; stage: string; node: React.ReactNode }[] }) {
+export function StageFilter({ title, header, rows, empty = "No clients yet." }: { title: React.ReactNode; header: React.ReactNode; rows: { id: string; stage: string; node: React.ReactNode }[]; empty?: string }) {
   const [stage, setStage] = useState<(typeof STAGES)[number]>("All");
   const shown = rows.filter((r) => stage === "All" || r.stage === stage);
   return (
@@ -21,7 +21,7 @@ export function StageFilter({ title, header, rows }: { title: React.ReactNode; h
       <div className="tbl">
         {header}
         {shown.map((r) => <div key={r.id} style={{ display: "contents" }}>{r.node}</div>)}
-        {shown.length === 0 && <div className="tbl-empty">No {stage.toLowerCase()} clients.</div>}
+        {shown.length === 0 && <div className="tbl-empty">{rows.length === 0 ? empty : `No ${stage.toLowerCase()} clients.`}</div>}
       </div>
     </>
   );

@@ -430,3 +430,32 @@ a.ls-tool:hover { border-color: var(--orange); background: var(--soft); }
   .ws { padding: 0; }
   .pk, .kk-r, .rc-c, .rb-c, .t5-r, .tf-ws-r { break-inside: avoid; }
 }
+
+/* Custom (client-typed) worksheet entries */
+.pk-own-k { display: block; font-family: var(--font-display); font-weight: 800; font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--orange); margin-top: 2px; }
+.ws-add { display: flex; gap: 10px; max-width: 640px; }
+.ws-add input { flex: 1; min-width: 0; border: 1.5px solid var(--line); border-radius: 99px; padding: 10px 16px; outline: none; background: #fff; }
+.ws-add input:focus { border-color: var(--orange); }
+@media print { .ws-add { display: none; } }
+
+/* Roster forms */
+.invite-f { display: grid; grid-template-columns: 1.2fr 1.5fr 1fr auto; gap: 12px; align-items: end; }
+.invite label, .settings label { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.invite input, .invite select, .settings select, .settings textarea { border: 1.5px solid var(--line); border-radius: var(--radius-input); padding: 10px 12px; outline: none; background: #fff; color: var(--ink); font-size: 14.5px; font-weight: 400; min-width: 0; }
+.invite input:focus, .invite select:focus, .settings select:focus, .settings textarea:focus { border-color: var(--orange); }
+.settings { display: flex; flex-direction: column; gap: 14px; }
+.settings .card-h { margin-bottom: 0; }
+.settings .btn { align-self: flex-start; }
+.btn:disabled { opacity: .6; cursor: default; transform: none; }
+.form-msg { margin-top: 10px; font-size: 13.5px; color: var(--plum); font-weight: 600; }
+.form-msg.err { color: #B01D5B; }
+.settings .form-msg { margin-top: 0; }
+.cancel-inv { display: inline-flex; gap: 8px; align-items: center; margin-left: 8px; }
+.tbl-sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.acct-on { color: var(--plum); font-weight: 600; font-size: 13px; }
+.acct-wait { color: var(--warm-text); font-weight: 600; font-size: 13px; }
+@media (max-width: 1180px) { .invite-f { grid-template-columns: 1fr 1fr; } }
+.ws-body { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 30px; }
+.ws-body:disabled .pk, .ws-body:disabled .kk-r, .ws-body:disabled .rb-c, .ws-body:disabled button { cursor: default; }
+.ws-body:disabled input, .ws-body:disabled textarea { background: var(--soft); color: var(--ink); -webkit-text-fill-color: var(--ink); opacity: 1; }
+.ws-body:disabled .ws-add { display: none; }
