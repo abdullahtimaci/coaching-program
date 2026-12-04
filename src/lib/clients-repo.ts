@@ -2,7 +2,7 @@
 // - coaches see and change only their own clients
 // - admins see all clients and can reassign them
 // - clients never read the roster
-import { and, asc, eq, inArray, isNull } from "drizzle-orm";
+import { and, asc, eq, inArray, isNull, or } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import * as schema from "../db/schema";
 import type { Role } from "./access";
@@ -76,12 +76,24 @@ export async function setInvitationId(db: Db, id: string, invitationId: string) 
   await db.update(clients).set({ invitationId }).where(eq(clients.id, id));
 }
 
-/** Removes an invite that hasn't been accepted. Returns the Clerk invitation ID to revoke. */
-export async function cancelInvite(db: Db, v: Viewer, id: string) {
+/**
+ * Removes an invite that hasn't been accepted. A couple's invite is cancelled for both
+ * partners together (only while neither has joined). Returns the Clerk invitation IDs to revoke.
+ */
+export async function cancelInvite(db: Db, v: Viewer, id: string): Promise<string[]> {
   const row = await requireOwned(db, v, id);
   if (row.clientUserId) throw new RosterError("This client has already joined.");
-  await db.delete(clients).where(eq(clients.id, id));
-  return row.invitationId;
+  const { couples } = schema;
+  const [couple] = await db
+    .select()
+    .from(couples)
+    .where(or(eq(couples.partnerAClientId, id), eq(couples.partnerBClientId, id)))
+    .limit(1);
+  const ids = couple ? [couple.partnerAClientId, couple.partnerBClientId] : [id];
+  const rows = await db.select().from(clients).where(inArray(clients.id, ids));
+  if (rows.some((r) => r.clientUserId)) throw new RosterError("Their partner has already joined. Ask an admin to change the couple.");
+  await db.delete(clients).where(inArray(clients.id, ids)); // the couple row cascades
+  return rows.map((r) => r.invitationId).filter((x): x is string => Boolean(x));
 }
 
 /** A coach updates their client's stage, current lesson, identity or note. */
@@ -119,7 +131,7 @@ export async function listCoaches(db: Db) {
     .orderBy(asc(users.name));
 }
 
-/** Admin only: move a client to another coach. */
+/** Admin only: move a client to another coach. Couples move together (both partners). */
 export async function reassignClient(db: Db, v: Viewer, id: string, coachUserId: string) {
   if (v.role !== "admin") throw new RosterError("Only admins can reassign clients.");
   await requireOwned(db, v, id);
@@ -129,7 +141,15 @@ export async function reassignClient(db: Db, v: Viewer, id: string, coachUserId:
     .where(and(eq(users.clerkUserId, coachUserId), inArray(users.role, ["coach", "admin"])))
     .limit(1);
   if (!coach) throw new RosterError("That person isn't a coach.");
-  await db.update(clients).set({ coachUserId }).where(eq(clients.id, id));
+  const { couples } = schema;
+  const [couple] = await db
+    .select()
+    .from(couples)
+    .where(or(eq(couples.partnerAClientId, id), eq(couples.partnerBClientId, id)))
+    .limit(1);
+  const ids = couple ? [couple.partnerAClientId, couple.partnerBClientId] : [id];
+  await db.update(clients).set({ coachUserId }).where(inArray(clients.id, ids));
+  if (couple) await db.update(couples).set({ coachUserId }).where(eq(couples.id, couple.id));
 }
 
 /**

@@ -25,10 +25,12 @@ const GROW: Item[] = [
   { href: "/grow/profile", label: "Profile & Packages", icon: "id" },
 ];
 const ACCOUNT: Item[] = [{ href: "/account/license", label: "License", icon: "award" }];
+/** Coaches/admins open the Couples Program as a read-only preview. */
+const METHOD_STAFF: Item[] = [...METHOD, { href: "/couples", label: "Couples Program", icon: "heart" }];
 
 const NAV: Record<Role, Group[]> = {
   coach: [
-    { label: "The Timaci Method", items: METHOD },
+    { label: "The Timaci Method", items: METHOD_STAFF },
     { label: "Grow Your Practice", items: GROW },
     { label: "Account", items: ACCOUNT },
   ],
@@ -37,7 +39,7 @@ const NAV: Record<Role, Group[]> = {
     { label: "My Program", items: [METHOD[0], { ...METHOD[3], label: "My Worksheets" }] },
   ],
   admin: [
-    { label: "The Timaci Method", items: METHOD },
+    { label: "The Timaci Method", items: METHOD_STAFF },
     { label: "Grow Your Practice", items: GROW },
     { label: "Account", items: ACCOUNT },
     { label: "Admin", items: [{ href: "/admin", label: "Admin overview", icon: "shield" }] },

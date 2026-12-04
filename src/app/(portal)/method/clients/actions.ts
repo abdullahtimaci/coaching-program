@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { getDb } from "@/db";
 import { RosterError, cancelInvite, createInvite, reassignClient, setInvitationId, updateClient } from "@/lib/clients-repo";
+import { createCoupleInvite } from "@/lib/couples-repo";
 import { getViewer, isLive } from "@/lib/live";
 
 export type ActionResult = { ok: true; message?: string } | { ok: false; error: string };
@@ -28,26 +29,53 @@ async function requireViewer() {
   return v;
 }
 
-/** Coach invites a client: roster row + Clerk invitation email (role: client). */
+/** Sends the Clerk invitation for one roster row (role: client) and records its ID. */
+async function sendInvitation(db: ReturnType<typeof getDb>, row: { id: string; email: string }) {
+  const h = await headers();
+  const origin = h.get("origin") ?? `https://${h.get("host")}`;
+  const inv = await (await clerkClient()).invitations.createInvitation({
+    emailAddress: row.email,
+    publicMetadata: { role: "client", clientRecordId: row.id },
+    redirectUrl: `${origin}/sign-up`,
+    notify: true,
+  });
+  await setInvitationId(db, row.id, inv.id);
+  return inv.id;
+}
+
+/**
+ * Coach invites a client: roster row + Clerk invitation email (role: client).
+ * Stage "Couple" invites both partners and links them as a couple (Couples Program).
+ */
 export async function inviteClient(_prev: ActionResult | null, form: FormData): Promise<ActionResult> {
   return run(async () => {
     const v = await requireViewer();
     const db = getDb();
-    const row = await createInvite(db, v, {
-      name: String(form.get("name") ?? ""),
-      email: String(form.get("email") ?? ""),
-      stage: String(form.get("stage") ?? "Single"),
-    });
-    const h = await headers();
-    const origin = h.get("origin") ?? `https://${h.get("host")}`;
+    const name = String(form.get("name") ?? "");
+    const email = String(form.get("email") ?? "");
+    const stage = String(form.get("stage") ?? "Single");
+
+    if (stage === "Couple") {
+      const partner = { name: String(form.get("partnerName") ?? ""), email: String(form.get("partnerEmail") ?? "") };
+      if (!partner.name.trim() || !partner.email.trim()) throw new RosterError("Add the partner's name and email for a couple.");
+      const { a, b } = await createCoupleInvite(db, v, { name, email }, partner);
+      const sent: string[] = [];
+      try {
+        for (const row of [a, b]) sent.push(await sendInvitation(db, row));
+      } catch (e) {
+        // Don't leave a half-invited couple behind.
+        const client = await clerkClient();
+        for (const id of sent) await client.invitations.revokeInvitation(id).catch(() => {});
+        for (const row of [a, b]) await cancelInvite(db, v, row.id).catch(() => {});
+        console.error(e);
+        throw new RosterError("Couldn't send the invitations. Check both emails and try again.");
+      }
+      return `Invitations sent to ${a.email} and ${b.email}.`;
+    }
+
+    const row = await createInvite(db, v, { name, email, stage });
     try {
-      const inv = await (await clerkClient()).invitations.createInvitation({
-        emailAddress: row.email,
-        publicMetadata: { role: "client", clientRecordId: row.id },
-        redirectUrl: `${origin}/sign-up`,
-        notify: true,
-      });
-      await setInvitationId(db, row.id, inv.id);
+      await sendInvitation(db, row);
     } catch (e) {
       // Don't leave a roster row behind if the invitation couldn't be sent.
       await cancelInvite(db, v, row.id).catch(() => {});
@@ -61,9 +89,10 @@ export async function inviteClient(_prev: ActionResult | null, form: FormData): 
 /** Coach cancels a pending invite (also revokes the Clerk invitation). */
 export async function cancelInviteAction(id: string): Promise<ActionResult> {
   return run(async () => {
-    const invitationId = await cancelInvite(getDb(), await requireViewer(), id);
-    if (invitationId) await (await clerkClient()).invitations.revokeInvitation(invitationId).catch(() => {});
-    return "Invitation cancelled.";
+    const invitationIds = await cancelInvite(getDb(), await requireViewer(), id);
+    const client = await clerkClient();
+    for (const inv of invitationIds) await client.invitations.revokeInvitation(inv).catch(() => {});
+    return invitationIds.length > 1 ? "Both partners' invitations cancelled." : "Invitation cancelled.";
   });
 }
 

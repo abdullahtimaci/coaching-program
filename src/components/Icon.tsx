@@ -1,7 +1,7 @@
 // 24-grid stroke icons from the design prototype (1.8 stroke).
 export type IconName =
   | "home" | "book" | "users" | "tool" | "award" | "search" | "arrow" | "back" | "check"
-  | "play" | "cal" | "plus" | "close" | "trend" | "funnel" | "chat" | "id" | "copy" | "lock" | "shield";
+  | "play" | "cal" | "plus" | "close" | "trend" | "funnel" | "chat" | "id" | "copy" | "lock" | "shield" | "heart";
 
 const PATHS: Record<IconName, React.ReactNode> = {
   home: <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />,
@@ -24,6 +24,7 @@ const PATHS: Record<IconName, React.ReactNode> = {
   copy: (<><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" /></>),
   lock: (<><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>),
   shield: <path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z" />,
+  heart: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />,
 };
 
 export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {

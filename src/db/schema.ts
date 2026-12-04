@@ -79,3 +79,68 @@ export const coachGrowth = pgTable("coach_growth", {
   playbookDone: integer("playbook_done").array().notNull().default([]),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/**
+ * Couples Program: two linked partner accounts. Each partner is a row on the coach's
+ * roster (clients); a couple links the two rows as partner A and partner B.
+ */
+export const couples = pgTable("couples", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  coachUserId: text("coach_user_id").notNull(),
+  partnerAClientId: uuid("partner_a_client_id").notNull().unique().references(() => clients.id, { onDelete: "cascade" }),
+  partnerBClientId: uuid("partner_b_client_id").notNull().unique().references(() => clients.id, { onDelete: "cascade" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Lessons the couple marked complete together (shared). */
+export const coupleLessonsDone = pgTable(
+  "couple_lessons_done",
+  {
+    coupleId: uuid("couple_id").notNull().references(() => couples.id, { onDelete: "cascade" }),
+    lesson: integer("lesson").notNull(),
+    doneAt: timestamp("done_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("couple_lessons_done_uq").on(t.coupleId, t.lesson)],
+);
+
+/**
+ * PRIVATE per-partner reflections. Only ever read by author_user_id: a partner never
+ * sees the other's text (enforced in src/lib/couples-repo.ts).
+ */
+export const coupleReflections = pgTable(
+  "couple_reflections",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    coupleId: uuid("couple_id").notNull().references(() => couples.id, { onDelete: "cascade" }),
+    lesson: integer("lesson").notNull(),
+    authorUserId: text("author_user_id").notNull(),
+    text: text("text").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("couple_reflections_uq").on(t.coupleId, t.lesson, t.authorUserId)],
+);
+
+/** Our Timaci Agreement (shared): each partner's Top 5 and DRiT picks, and Rencya status per key. */
+export const coupleAgreements = pgTable("couple_agreements", {
+  coupleId: uuid("couple_id").primaryKey().references(() => couples.id, { onDelete: "cascade" }),
+  top5A: text("top5_a").array().notNull().default([]),
+  top5B: text("top5_b").array().notNull().default([]),
+  dritA: text("drit_a").array().notNull().default([]),
+  dritB: text("drit_b").array().notNull().default([]),
+  rencya: jsonb("rencya").$type<Record<string, string>>().notNull().default({}),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Monthly Check-In ratings (1–5 per question), one row per partner per month (shared). */
+export const coupleCheckins = pgTable(
+  "couple_checkins",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    coupleId: uuid("couple_id").notNull().references(() => couples.id, { onDelete: "cascade" }),
+    month: text("month").notNull(),
+    authorUserId: text("author_user_id").notNull(),
+    ratings: integer("ratings").array().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("couple_checkins_uq").on(t.coupleId, t.month, t.authorUserId)],
+);

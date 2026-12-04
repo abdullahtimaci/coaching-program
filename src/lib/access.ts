@@ -8,7 +8,7 @@ export const ROLES: Role[] = ["coach", "client", "admin"];
  * Clients only see their own program: Today, individual lesson handouts
  * (/method/curriculum/<n>) and worksheets. The curriculum overview is coach/admin only.
  */
-const CLIENT_ROUTES = [/^\/$/, /^\/method\/today\/?$/, /^\/method\/curriculum\/\d+\/?$/, /^\/method\/toolkit(\/.*)?$/];
+const CLIENT_ROUTES = [/^\/$/, /^\/method\/today\/?$/, /^\/method\/curriculum\/\d+\/?$/, /^\/method\/toolkit(\/.*)?$/, /^\/couples(\/.*)?$/];
 const ADMIN_ROUTES = [/^\/admin(\/.*)?$/];
 
 export function canAccess(role: Role, pathname: string): boolean {

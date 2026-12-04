@@ -26,6 +26,10 @@ Couples Program. Next.js (App Router) + TypeScript.
   Enforced in src/lib/clients-repo.ts; `npm test` covers it (PGlite, in memory).
 - Client handout hides coach-facing lead-ins; wording goes in src/data/handout-wording.json.
   Regenerate docs/handout-wording-needed.md with `npm run handout:flags`.
+- Package prices: src/lib/pricing.ts (licensed ranges, dead zone, $199/mo cap; tested).
+  The builder only bounds prices; nothing is published or charged.
+- Couples Program (/couples, mobile-first): partners' reflections are read only by their
+  author (src/lib/couples-repo.ts, tests/couples.test.ts). Coaches get a read-only preview.
 
 ## Git
 - Work on the `staging` branch. Commit per screen with a clear message.

@@ -21,14 +21,25 @@ function Result({ state }: { state: ActionResult | null }) {
 /** Coach invites a client by email. */
 export function InviteForm() {
   const [state, action, pending] = useActionState(inviteClient, null);
+  const [stage, setStage] = useState("Single");
+  const couple = stage === "Couple";
   return (
     <form action={action} className="card invite">
-      <div className="card-h"><h2 className="h-s">Invite a client</h2><span className="muted sm">They get an email to create their account.</span></div>
+      <div className="card-h">
+        <h2 className="h-s">Invite a client</h2>
+        <span className="muted sm">{couple ? "Both partners get an email. They join the Couples Program as a linked couple." : "They get an email to create their account."}</span>
+      </div>
       <div className="invite-f">
-        <label>Name<input name="name" required maxLength={120} autoComplete="off" /></label>
-        <label>Email<input name="email" type="email" required maxLength={254} autoComplete="off" /></label>
-        <label>Stage<select name="stage" defaultValue="Single">{STAGES.map((s) => <option key={s}>{s}</option>)}</select></label>
-        <button type="submit" className="btn btn-p" disabled={pending}><Icon name="plus" size={16} /> {pending ? "Sending…" : "Send invite"}</button>
+        <label>{couple ? "Partner 1 name" : "Name"}<input name="name" required maxLength={120} autoComplete="off" /></label>
+        <label>{couple ? "Partner 1 email" : "Email"}<input name="email" type="email" required maxLength={254} autoComplete="off" /></label>
+        <label>Stage<select name="stage" value={stage} onChange={(e) => setStage(e.target.value)}>{STAGES.map((s) => <option key={s}>{s}</option>)}</select></label>
+        <button type="submit" className="btn btn-p" disabled={pending}><Icon name="plus" size={16} /> {pending ? "Sending…" : couple ? "Invite couple" : "Send invite"}</button>
+        {couple && (
+          <>
+            <label>Partner 2 name<input name="partnerName" required maxLength={120} autoComplete="off" /></label>
+            <label>Partner 2 email<input name="partnerEmail" type="email" required maxLength={254} autoComplete="off" /></label>
+          </>
+        )}
       </div>
       <Result state={state} />
     </form>

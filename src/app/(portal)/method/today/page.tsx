@@ -5,7 +5,9 @@ import { Greeting, TodayDate } from "@/components/clock";
 import { Icon } from "@/components/Icon";
 import { Eyebrow, Pill, STAGE_TONE, TopBar } from "@/components/ui";
 import { currentUser } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { getCoupleForUser } from "@/lib/couples-repo";
 import { getDb } from "@/db";
 import { linkClientAccount, listClients, ownClientRecord } from "@/lib/clients-repo";
 import { getViewer, isLive } from "@/lib/live";
@@ -46,6 +48,8 @@ async function LiveClientToday() {
     await linkClientAccount(db, { clerkUserId: u.id, email: u.primaryEmailAddress?.emailAddress ?? null, clientRecordId: u.publicMetadata?.clientRecordId });
     record = await ownClientRecord(db, v.userId);
   }
+  // Partners in a couple live in the Couples Program.
+  if (record && (await getCoupleForUser(db, v.userId))) redirect("/couples");
   return (
     <ClientToday
       firstName={u?.firstName || record?.name.split(" ")[0] || "there"}
