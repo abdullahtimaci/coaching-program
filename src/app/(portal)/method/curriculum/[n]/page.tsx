@@ -102,7 +102,7 @@ export default async function LessonPage({ params }: Props) {
   const tocExtras = (
     <>
       {tool && (
-        <Link href="/method/toolkit" className="ls-tool">
+        <Link href={`/method/toolkit/${tool.id}`} className="ls-tool">
           <div className="ls-tool-k">Worksheet</div>
           <div className="ls-tool-n">{tool.name}</div>
           <div className="ls-tool-s">{tool.full}</div>
