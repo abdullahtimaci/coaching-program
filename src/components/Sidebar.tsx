@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon, type IconName } from "./Icon";
+import { UserButton } from "@clerk/nextjs";
 import { ROLES, useRole, type Role } from "./role";
 import { SAMPLE_ADMIN, SAMPLE_CLIENT_USER, SAMPLE_COACH } from "@/lib/sample";
 
@@ -47,15 +48,18 @@ const ROLE_LABEL: Record<Role, string> = { coach: "Coach", client: "Client", adm
 
 export function Sidebar() {
   const pathname = usePathname();
-  const { role, setRole } = useRole();
+  const { role, mode, setRole, me: clerkMe } = useRole();
   const isOn = (it: Item) => (it.exact ? pathname === it.href : pathname === it.href || pathname.startsWith(it.href + "/"));
 
+  const title = role === "client" ? "Client" : role === "admin" ? "Admin" : "Coach";
   const me =
-    role === "client"
-      ? { initials: SAMPLE_CLIENT_USER.initials, name: SAMPLE_CLIENT_USER.name, title: "Client" }
-      : role === "admin"
-        ? SAMPLE_ADMIN
-        : SAMPLE_COACH;
+    mode === "clerk"
+      ? clerkMe && { ...clerkMe, title }
+      : role === "client"
+        ? { initials: SAMPLE_CLIENT_USER.initials, name: SAMPLE_CLIENT_USER.name, title: "Client" }
+        : role === "admin"
+          ? SAMPLE_ADMIN
+          : SAMPLE_COACH;
   const lic = SAMPLE_COACH.license;
 
   return (
@@ -69,7 +73,7 @@ export function Sidebar() {
       </Link>
 
       <nav className="sb-nav" aria-label="Main">
-        {NAV[role].map((g) => (
+        {(role ? NAV[role] : []).map((g) => (
           <div key={g.label} style={{ display: "contents" }}>
             <div className="sb-grp">{g.label}</div>
             {g.items.map((it) => (
@@ -82,7 +86,7 @@ export function Sidebar() {
       </nav>
 
       <div className="sb-foot">
-        {role !== "client" && (
+        {(role === "coach" || role === "admin") && (
           <Link href="/account/license" className="sb-lic">
             <div className="sb-lic-k">Timaci Licensed Coach</div>
             <div className="sb-lic-v">Level {lic.level}</div>
@@ -91,6 +95,7 @@ export function Sidebar() {
           </Link>
         )}
 
+        {mode === "demo" && setRole && (
         <div className="sb-role">
           <div className="sb-role-k">Demo role</div>
           <div className="sb-role-seg" role="radiogroup" aria-label="Demo role">
@@ -101,14 +106,17 @@ export function Sidebar() {
             ))}
           </div>
         </div>
+        )}
 
-        <div className="sb-me">
-          <div className="av av-o">{me.initials}</div>
-          <div>
-            <div className="sb-me-n">{me.name}</div>
-            <div className="sb-me-r">{me.title}</div>
+        {me && (
+          <div className="sb-me">
+            {mode === "clerk" ? <UserButton /> : <div className="av av-o">{me.initials}</div>}
+            <div>
+              <div className="sb-me-n">{me.name}</div>
+              <div className="sb-me-r">{me.title}</div>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </aside>
   );

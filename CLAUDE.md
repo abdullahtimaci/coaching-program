@@ -17,6 +17,14 @@ Couples Program. Next.js (App Router) + TypeScript.
 - Pricing: no product priced between $200 and $1,000. Subscriptions $199/month or less.
 - Do not build pricing or payments yet. Anna has open decisions on them.
 
+## Auth and data
+- Clerk for sign-in; role = Clerk public metadata `role` (coach | client | admin).
+  Route rules live in src/lib/access.ts (used by src/proxy.ts and RoleGate).
+- No Clerk key = demo mode with the sidebar role switch. Setup: docs/setup-auth-and-database.md.
+- Neon Postgres via Drizzle (src/db). Migrations in drizzle/.
+- Client handout hides coach-facing lead-ins; wording goes in src/data/handout-wording.json.
+  Regenerate docs/handout-wording-needed.md with `npm run handout:flags`.
+
 ## Git
 - Work on the `staging` branch. Commit per screen with a clear message.
 - Push to origin staging. Never push to main without asking.

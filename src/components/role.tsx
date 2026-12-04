@@ -1,26 +1,47 @@
 "use client";
 
-// Demo role switch (coach / client / admin). Stored in localStorage only.
-// This is NOT access control: real auth and server-side role checks come later.
+// Current user's role, from one of two sources:
+// - Clerk (when NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is set): role = user.publicMetadata.role.
+//   Route access is enforced server-side in src/proxy.ts; this only drives the UI.
+// - Demo mode (no Clerk keys): a sidebar switch stored in localStorage. Not access control.
+import { useUser } from "@clerk/nextjs";
+import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useSyncExternalStore } from "react";
+import { canAccess, parseRole, type Role } from "@/lib/access";
+import { CLERK_ENABLED } from "@/lib/auth-config";
 import { ComingSoon, type Crumb } from "./ui";
 
-export type Role = "coach" | "client" | "admin";
-export const ROLES: Role[] = ["coach", "client", "admin"];
+export { ROLES, type Role } from "@/lib/access";
+
+export type Me = { name: string; initials: string };
+
+type RoleState = {
+  /** null while Clerk is still loading the user */
+  role: Role | null;
+  mode: "demo" | "clerk";
+  /** Demo mode only */
+  setRole?: (r: Role) => void;
+  /** Signed-in user (Clerk mode only) */
+  me?: Me;
+};
+
+const RoleContext = createContext<RoleState>({ role: "coach", mode: "demo" });
+export const useRole = () => useContext(RoleContext);
+
+/* ---------- Demo mode ---------- */
 
 const KEY = "timaci-demo-role";
 const EVENT = "timaci-role-change";
 
-function read(): Role {
+function readDemoRole(): Role {
   try {
-    const v = window.localStorage.getItem(KEY);
-    return v === "client" || v === "admin" ? v : "coach";
+    return parseRole(window.localStorage.getItem(KEY), "coach");
   } catch {
     return "coach";
   }
 }
 
-function subscribe(cb: () => void) {
+function subscribeDemoRole(cb: () => void) {
   window.addEventListener(EVENT, cb);
   window.addEventListener("storage", cb);
   return () => {
@@ -29,10 +50,8 @@ function subscribe(cb: () => void) {
   };
 }
 
-const RoleContext = createContext<{ role: Role; setRole: (r: Role) => void }>({ role: "coach", setRole: () => {} });
-
-export function RoleProvider({ children }: { children: React.ReactNode }) {
-  const role = useSyncExternalStore(subscribe, read, () => "coach" as Role);
+function DemoRoleProvider({ children }: { children: React.ReactNode }) {
+  const role = useSyncExternalStore(subscribeDemoRole, readDemoRole, () => "coach" as Role);
   const setRole = useCallback((r: Role) => {
     try {
       window.localStorage.setItem(KEY, r);
@@ -41,18 +60,36 @@ export function RoleProvider({ children }: { children: React.ReactNode }) {
     }
     window.dispatchEvent(new Event(EVENT));
   }, []);
-  return <RoleContext.Provider value={{ role, setRole }}>{children}</RoleContext.Provider>;
+  return <RoleContext.Provider value={{ role, mode: "demo", setRole }}>{children}</RoleContext.Provider>;
 }
 
-export const useRole = () => useContext(RoleContext);
+/* ---------- Clerk mode ---------- */
 
-/** Hides coach/admin screens from the client role. */
-export function RoleGate({ allow, crumbs, children }: { allow: Role[]; crumbs: Crumb[]; children: React.ReactNode }) {
+const initialsOf = (name: string) =>
+  name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("") || "?";
+
+function ClerkRoleProvider({ children }: { children: React.ReactNode }) {
+  const { isLoaded, user } = useUser();
+  const role = isLoaded && user ? parseRole(user.publicMetadata?.role, "client") : null;
+  const name = user?.fullName || user?.primaryEmailAddress?.emailAddress || "";
+  const me = user ? { name, initials: initialsOf(user.fullName || name) } : undefined;
+  return <RoleContext.Provider value={{ role, mode: "clerk", me }}>{children}</RoleContext.Provider>;
+}
+
+export const RoleProvider = CLERK_ENABLED ? ClerkRoleProvider : DemoRoleProvider;
+
+/* ---------- Gate ---------- */
+
+/** Shows the page only if the current role may open this route (rules in src/lib/access.ts). */
+export function RoleGate({ crumbs, children }: { crumbs: Crumb[]; children: React.ReactNode }) {
   const { role } = useRole();
-  if (allow.includes(role)) return <>{children}</>;
+  const pathname = usePathname();
+  if (!role) return null;
+  if (canAccess(role, pathname)) return <>{children}</>;
+  const adminOnly = canAccess("coach", pathname) === false;
   return (
-    <ComingSoon crumbs={crumbs} eyebrow="Not available" title={allow.includes("coach") ? "This area is for coaches." : "This area is for admins."}>
-      You are viewing the portal as {role === "admin" ? "an admin" : `a ${role}`}. Switch the demo role in the sidebar to see this screen.
+    <ComingSoon crumbs={crumbs} eyebrow="Not available" title={adminOnly ? "This area is for admins." : "This area is for coaches."}>
+      You are signed in as {role === "admin" ? "an admin" : `a ${role}`}.
     </ComingSoon>
   );
 }

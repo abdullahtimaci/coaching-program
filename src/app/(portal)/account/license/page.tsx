@@ -16,7 +16,7 @@ export default function LicensePage() {
   const lic = SAMPLE_COACH.license;
   const crumbs = [{ label: "License" }];
   return (
-    <RoleGate allow={["coach", "admin"]} crumbs={crumbs}>
+    <RoleGate crumbs={crumbs}>
       <TopBar crumbs={crumbs} />
       <div className="pg-in">
         <section className="lic">

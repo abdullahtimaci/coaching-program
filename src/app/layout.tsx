@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ClerkProvider } from "@clerk/nextjs";
+import { CLERK_ENABLED } from "@/lib/auth-config";
 import "../styles/tokens.css";
 import "../styles/portal.css";
 
@@ -6,6 +8,16 @@ import "../styles/portal.css";
 export const metadata: Metadata = {
   title: "timaci.pro Portal",
   description: "Coach portal: The Timaci Method and Grow Your Practice",
+};
+
+const clerkAppearance = {
+  variables: {
+    colorPrimary: "#FF6B12",
+    colorForeground: "#24101F",
+    colorBackground: "#FFFFFF",
+    fontFamily: '"DM Sans", system-ui, sans-serif',
+    borderRadius: "12px",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -19,7 +31,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {CLERK_ENABLED ? <ClerkProvider appearance={clerkAppearance}>{children}</ClerkProvider> : children}
+      </body>
     </html>
   );
 }
