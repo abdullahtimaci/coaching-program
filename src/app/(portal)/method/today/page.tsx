@@ -1,9 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ByRole } from "@/components/ByRole";
+import { ByRole, ViewerFirstName } from "@/components/ByRole";
 import { Greeting, TodayDate } from "@/components/clock";
 import { Icon } from "@/components/Icon";
 import { Eyebrow, Pill, STAGE_TONE, TopBar } from "@/components/ui";
+import { currentUser } from "@clerk/nextjs/server";
+import { Suspense } from "react";
+import { getDb } from "@/db";
+import { linkClientAccount, ownClientRecord } from "@/lib/clients-repo";
+import { getViewer, isLive } from "@/lib/live";
 import { LESSONS, lessonByN, pad } from "@/lib/method";
 import { SAMPLE_CLIENTS, SAMPLE_CLIENT_USER, SAMPLE_COACH } from "@/lib/sample";
 
@@ -18,10 +23,45 @@ const countWord = (n: number) => NUMBER_WORDS[n] ?? String(n);
 const firstSentence = (s: string) => s.split(".")[0] + ".";
 
 export default function TodayPage() {
-  return <ByRole coach={<CoachToday />} client={<ClientToday />} />;
+  if (!isLive()) {
+    const me = SAMPLE_CLIENT_USER;
+    return (
+      <ByRole
+        coach={<CoachToday />}
+        client={<ClientToday firstName={me.name.split(" ")[0]} lesson={me.lesson} identity={me.status} lede={`Your next session is ${sessionLong(me.next)}. Read the handout before you meet.`} />}
+      />
+    );
+  }
+  return (
+    <ByRole
+      coach={<CoachToday live />}
+      client={<Suspense fallback={null}><LiveClientToday /></Suspense>}
+    />
+  );
 }
 
-function CoachToday() {
+/** Live client: their own lesson from the roster. Links the account on first visit if the webhook hasn't. */
+async function LiveClientToday() {
+  const v = await getViewer();
+  if (!v || v.role !== "client") return null;
+  const db = getDb();
+  let record = await ownClientRecord(db, v.userId);
+  const u = await currentUser();
+  if (!record && u) {
+    await linkClientAccount(db, { clerkUserId: u.id, email: u.primaryEmailAddress?.emailAddress ?? null, clientRecordId: u.publicMetadata?.clientRecordId });
+    record = await ownClientRecord(db, v.userId);
+  }
+  return (
+    <ClientToday
+      firstName={u?.firstName || record?.name.split(" ")[0] || "there"}
+      lesson={record?.currentLesson ?? 1}
+      identity={record?.identity ?? "Ready"}
+      lede={record ? "Read your lesson handout before your next session with your coach." : "Your coach hasn't added you to their roster yet. You can start with Lesson 01."}
+    />
+  );
+}
+
+function CoachToday({ live }: { live?: boolean }) {
   const sessions = SAMPLE_CLIENTS.slice(0, 4);
   const upNextClient = SAMPLE_CLIENTS[0];
   const L = lessonByN(upNextClient.lesson)!;
@@ -34,11 +74,12 @@ function CoachToday() {
         right={<Link href="/method/clients" className="btn btn-p"><Icon name="plus" size={16} /> New client</Link>}
       />
       <div className="pg-in">
+        {live && <div className="note"><b>Sample sessions.</b> Sessions and stats below are sample data until bookings are connected from GoHighLevel. Your real roster is under <Link href="/method/clients" className="lnk">Clients</Link>.</div>}
         <section className="hero">
           <div>
             <Eyebrow orange><TodayDate /></Eyebrow>
             <h1 className="h-xl">
-              <Greeting />, {SAMPLE_COACH.firstName}.<br />
+              <Greeting />, {live ? <ViewerFirstName fallback="Coach" /> : SAMPLE_COACH.firstName}.<br />
               <span className="grad-t">{countWord(sessions.length)} session{sessions.length === 1 ? "" : "s"} today.</span>
             </h1>
             <p className="lede">Two clients are at the Kiskii stage. One couple needs to revisit Rencya: Money.</p>
@@ -88,9 +129,8 @@ function CoachToday() {
   );
 }
 
-function ClientToday() {
-  const me = SAMPLE_CLIENT_USER;
-  const L = lessonByN(me.lesson)!;
+function ClientToday({ firstName, lesson, identity, lede }: { firstName: string; lesson: number; identity: string; lede: string }) {
+  const L = lessonByN(lesson)!;
   return (
     <>
       <TopBar crumbs={[{ label: "Today" }]} />
@@ -99,14 +139,14 @@ function ClientToday() {
           <div>
             <Eyebrow orange><TodayDate /></Eyebrow>
             <h1 className="h-xl">
-              <Greeting />, {me.name.split(" ")[0]}.<br />
+              <Greeting />, {firstName}.<br />
               <span className="grad-t">Lesson {pad(L.n)}: {L.title}.</span>
             </h1>
-            <p className="lede">Your next session is {sessionLong(me.next)}. Read the handout before you meet.</p>
+            <p className="lede">{lede}</p>
           </div>
           <div className="hero-stats">
-            <div className="st"><div className="st-v">{me.lesson}<small>/20</small></div><div className="st-k">Current lesson</div></div>
-            <div className="st"><div className="st-v">{me.status}</div><div className="st-k">Timaci identity</div></div>
+            <div className="st"><div className="st-v">{lesson}<small>/{LESSONS.length}</small></div><div className="st-k">Current lesson</div></div>
+            <div className="st"><div className="st-v">{identity}</div><div className="st-k">Timaci identity</div></div>
           </div>
         </section>
 
