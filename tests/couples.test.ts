@@ -41,6 +41,14 @@ before(async () => {
   sam = (await getCoupleForUser(db, "user_sam"))!;
 });
 
+describe("curriculum", () => {
+  test("lessons are drafts until listed as reviewed", async () => {
+    const { CP_LESSONS, REVIEWED_LESSONS, isDraftLesson } = await import("../src/lib/couples-data");
+    assert.equal(CP_LESSONS.length, 24);
+    for (const l of CP_LESSONS) assert.equal(isDraftLesson(l.n), !REVIEWED_LESSONS.includes(l.n));
+  });
+});
+
 describe("linking", () => {
   test("partners are linked with their own slot and see each other's name", () => {
     assert.equal(priya.slot, "a");

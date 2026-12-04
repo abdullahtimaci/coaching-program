@@ -9,7 +9,7 @@ import type { Slot } from "@/lib/couples-repo";
 import { Icon } from "../Icon";
 import { Eyebrow, Motif } from "../ui";
 import { useLocalJSON } from "../useLocalJSON";
-import { DraftNoteCouples } from "./CouplesHome";
+import { DraftLabel } from "./CouplesHome";
 import { other, useCouples } from "./CouplesProvider";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -35,10 +35,9 @@ export function CouplesLesson({ n, ownInitial, partnerWrote }: { n: number; ownI
           <Eyebrow orange>Module {m.id} · {m.name}</Eyebrow>
           <h1 className="cp-h1 sm"><span className="sr-only">Lesson {n}: </span>{l.title}</h1>
           <div className="ls-sub-t">{l.subtitle}</div>
+          <DraftLabel n={n} />
         </div>
       </section>
-
-      <div style={{ marginTop: 20 }}><DraftNoteCouples /></div>
 
       <div className="cp-video" role="img" aria-label="Lesson video placeholder"><div><Icon name="play" size={28} /></div><span>Lesson video · Anna Goodwin · ~8 min</span></div>
 

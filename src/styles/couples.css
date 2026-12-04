@@ -32,6 +32,7 @@
 .cp-draft { border: 1.5px dashed var(--warm-note-border); background: #FFF8F2; border-radius: 14px; padding: 12px 16px; font-size: 13.5px; color: var(--warm-note-text); margin-bottom: 24px; }
 .cp-draft b { font-family: var(--font-display); font-weight: 800; }
 .cp-err { margin: 0 0 16px; }
+.cp-draft-l { display: inline-block; margin-top: 10px; padding: 3px 10px; border: 1px dashed var(--line); border-radius: 99px; font-size: 12px; color: var(--muted); background: var(--soft); }
 
 /* Home */
 .cp-hero { display: grid; gap: 24px; padding-bottom: 24px; }

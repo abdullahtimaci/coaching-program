@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { CP_LESSONS, CP_MODULES } from "@/lib/couples-data";
+import { CP_LESSONS, CP_MODULES, isDraftLesson } from "@/lib/couples-data";
 import { Icon } from "../Icon";
 import { ProgressRing } from "../ProgressRing";
 import { Eyebrow } from "../ui";
@@ -10,13 +10,10 @@ import { useCouples } from "./CouplesProvider";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export function DraftNoteCouples() {
-  return (
-    <div className="cp-draft">
-      <b>Proposed draft.</b> This curriculum is proposed for Timaci to review: built from the Timaci Method, Rencya (ebook
-      Ch. 7), Top 5 Needs (Ch. 3) and coach Lessons 15–20.
-    </div>
-  );
+/** Neutral label on lessons Timaci hasn't reviewed yet (see REVIEWED_LESSONS). */
+export function DraftLabel({ n }: { n: number }) {
+  if (!isDraftLesson(n)) return null;
+  return <span className="cp-draft-l">Draft: content pending review</span>;
 }
 
 export function CouplesHome() {
@@ -43,8 +40,6 @@ export function CouplesHome() {
           </div>
         </div>
       </section>
-
-      <DraftNoteCouples />
 
       <section className="cp-mods">
         {CP_MODULES.map((m) => {

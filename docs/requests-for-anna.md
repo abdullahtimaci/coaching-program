@@ -22,8 +22,9 @@
    - Payment plans (from $2,500) and taking payments: not built.
 4. **Grow Your Practice content**: all 12 Playbook lessons, scripts, sample leads and growth
    actions are draft placeholders (marked "Draft content"). Final marketing teachings needed.
-5. **Couples Program** (marked "Proposed draft"):
-   - Approve or edit the 24 lessons in 6 modules (`src/lib/couples-data.ts`).
+5. **Couples Program** (each lesson is labelled "Draft: content pending review"):
+   - Approve or edit the 24 lessons in 6 modules (`src/lib/couples-data.ts`). Approved lesson
+     numbers go in `REVIEWED_LESSONS`, which removes their draft label.
    - Lesson videos (~8 min each) are placeholders.
    - Privacy: each partner's reflections are visible only to that partner, and also not to
      the coach. Is that right, or should coaches see reflections a partner chooses to share?

@@ -1,6 +1,10 @@
-// Timaci Couples Program: PROPOSED DRAFT curriculum from design-reference/couples/couples-data.js
-// (built from the Method, ebook Ch. 3 and 7, and coach Lessons 15–20) for Timaci to review.
-// Always show the "Proposed draft" note.
+// Timaci Couples Program curriculum, from design-reference/couples/couples-data.js.
+// Lessons stay drafts until Timaci approves them: add a lesson number to REVIEWED_LESSONS
+// to remove its "Draft: content pending review" label.
+
+/** Lesson numbers Timaci has reviewed and approved. Empty: every lesson is still a draft. */
+export const REVIEWED_LESSONS: number[] = [];
+export const isDraftLesson = (n: number) => !REVIEWED_LESSONS.includes(n);
 
 export type CouplesModule = { id: number; name: string; sub: string; color: string };
 export type CouplesLesson = {
