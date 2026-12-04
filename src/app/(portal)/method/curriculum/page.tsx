@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { PhaseFilter } from "@/components/PhaseFilter";
+import { RoleGate } from "@/components/role";
 import { Eyebrow, Pill, TopBar } from "@/components/ui";
 import { BONUS_LESSONS, PHASES, lessonByN, pad } from "@/lib/method";
 
@@ -44,9 +45,11 @@ export default function CurriculumPage() {
     ),
   }));
 
+  const crumbs = [{ label: "Curriculum" }];
+  // Coach/admin only (also enforced by the proxy when sign-in is on).
   return (
-    <>
-      <TopBar crumbs={[{ label: "Curriculum" }]} />
+    <RoleGate crumbs={crumbs}>
+      <TopBar crumbs={crumbs} />
       <div className="pg-in">
         <section className="cur-hero">
           <div>
@@ -60,6 +63,6 @@ export default function CurriculumPage() {
         </section>
         <PhaseFilter sections={sections} />
       </div>
-    </>
+    </RoleGate>
   );
 }

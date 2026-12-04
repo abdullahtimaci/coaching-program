@@ -165,7 +165,7 @@ function ClientToday({ firstName, lesson, identity, lede }: { firstName: string;
   );
 }
 
-/** The mark · The Method, plus the 8 Foundation step tiles. */
+/** The mark · The Method, plus the 8 Foundation step tiles. Coach version adds client counts and the curriculum link. */
 function TheEight({ showCounts }: { showCounts?: boolean }) {
   return (
     <section className="card">
@@ -184,7 +184,7 @@ function TheEight({ showCounts }: { showCounts?: boolean }) {
             The Timaci mark is the number 8, made from two hearts coming together. It stands for balance, prosperity and
             karma: two people meeting to build a beautiful union. That&apos;s why the Method has eight steps.
           </p>
-          <Link href="/method/curriculum" className="lnk" style={{ marginTop: 16 }}>Full curriculum <Icon name="arrow" size={14} /></Link>
+          {showCounts && <Link href="/method/curriculum" className="lnk" style={{ marginTop: 16 }}>Full curriculum <Icon name="arrow" size={14} /></Link>}
         </div>
       </div>
       <div className="steps8">

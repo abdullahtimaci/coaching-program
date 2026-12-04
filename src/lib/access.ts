@@ -4,8 +4,11 @@
 export type Role = "coach" | "client" | "admin";
 export const ROLES: Role[] = ["coach", "client", "admin"];
 
-/** Clients only see their own program: Today, lesson handouts, worksheets. */
-const CLIENT_ROUTES = [/^\/$/, /^\/method\/today\/?$/, /^\/method\/curriculum(\/.*)?$/, /^\/method\/toolkit(\/.*)?$/];
+/**
+ * Clients only see their own program: Today, individual lesson handouts
+ * (/method/curriculum/<n>) and worksheets. The curriculum overview is coach/admin only.
+ */
+const CLIENT_ROUTES = [/^\/$/, /^\/method\/today\/?$/, /^\/method\/curriculum\/\d+\/?$/, /^\/method\/toolkit(\/.*)?$/];
 const ADMIN_ROUTES = [/^\/admin(\/.*)?$/];
 
 export function canAccess(role: Role, pathname: string): boolean {

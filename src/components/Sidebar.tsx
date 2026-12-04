@@ -34,7 +34,7 @@ const NAV: Record<Role, Group[]> = {
   ],
   // Clients see their own program only (handout view of lessons).
   client: [
-    { label: "My Program", items: [METHOD[0], METHOD[1]] },
+    { label: "My Program", items: [METHOD[0], { ...METHOD[3], label: "My Worksheets" }] },
   ],
   admin: [
     { label: "The Timaci Method", items: METHOD },

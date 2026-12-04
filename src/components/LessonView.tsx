@@ -39,6 +39,8 @@ export function LessonView({
   const { role } = useRole();
   const [picked, setPicked] = useState<"coach" | "client">("coach");
   const isStaff = role === "coach" || role === "admin";
+  // Clients can't open the Curriculum overview, so their breadcrumb starts at Today.
+  const shownCrumbs = isStaff ? crumbs : [{ label: "Today", href: "/method/today" }, ...crumbs.slice(1)];
   const mode = isStaff ? picked : "client";
   const shown = mode === "coach" ? sections : sections.filter((s) => s.client);
 
@@ -58,7 +60,7 @@ export function LessonView({
 
   return (
     <>
-      <TopBar crumbs={crumbs} right={toggle} />
+      <TopBar crumbs={shownCrumbs} right={toggle} />
       {hero}
       <div className="ls-body">
         <nav className="ls-toc" aria-label="In this lesson">

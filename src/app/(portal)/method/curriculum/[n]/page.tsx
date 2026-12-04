@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Icon } from "@/components/Icon";
+import { LessonBackLink } from "@/components/LessonBackLink";
 import { LessonBlocks } from "@/components/LessonBlocks";
 import { LessonView, type LessonSection } from "@/components/LessonView";
 import { Eyebrow, Motif, TopBar, type Crumb } from "@/components/ui";
@@ -57,7 +58,7 @@ export default async function LessonPage({ params }: Props) {
   const hero = (
     <div className="ls-hero">
       <div className="ls-hero-in">
-        <Link href="/method/curriculum" className="ls-back"><Icon name="back" size={16} /> Curriculum</Link>
+        <LessonBackLink />
         <div className="ls-num-big" aria-hidden="true">{pad(n)}</div>
         <div>
           <Eyebrow orange>Phase {ph.id} · {ph.name}</Eyebrow>
