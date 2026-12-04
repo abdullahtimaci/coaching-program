@@ -6,7 +6,7 @@ import { useRef, useState, useSyncExternalStore } from "react";
 import { saveWorksheet } from "@/app/(portal)/method/toolkit/[tool]/actions";
 import type { Tool } from "@/lib/tools";
 import { TOP5_FIXED } from "@/lib/tools";
-import { BELIEVER_CHOICES, EMPTY_ANSWERS, TIMEFRAME_CHOICES, sanitize, type Answers } from "@/lib/worksheet";
+import { BELIEVER_CHOICES, EMPTY_ANSWERS, MAX_CUSTOM_LENGTH, TIMEFRAME_CHOICES, isCustom, normalizeCustom, sanitize, type Answers } from "@/lib/worksheet";
 import type { SaveMode } from "@/lib/worksheet-store";
 import { Icon } from "./Icon";
 import { ProgressRing } from "./ProgressRing";
@@ -16,7 +16,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const storageKey = (id: string) => `timaci-ws-${id}`;
 const noop = () => () => {};
 
-type Props = { tool: Tool; index: number; mode: SaveMode; initial: Answers };
+type Props = { tool: Tool; index: number; mode: SaveMode; initial: Answers; viewingName?: string };
 
 /**
  * Demo mode reads saved answers from this browser once, after hydration
@@ -51,10 +51,11 @@ function safeParse(s: string): unknown {
 
 type SaveState = "idle" | "saving" | "saved" | "error";
 
-function WorksheetEditor({ tool, index, mode, initial }: Props) {
+function WorksheetEditor({ tool, index, mode, initial, viewingName }: Props) {
   const [a, setA] = useState<Answers>(initial);
   const [save, setSave] = useState<{ state: SaveState; error?: string }>({ state: "idle" });
   const [limitMsg, setLimitMsg] = useState("");
+  const [draft, setDraft] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const seq = useRef(0);
 
@@ -78,6 +79,7 @@ function WorksheetEditor({ tool, index, mode, initial }: Props) {
   };
 
   const update = (next: Answers) => {
+    if (mode === "view") return;
     setA(next);
     persist(next);
   };
@@ -91,6 +93,18 @@ function WorksheetEditor({ tool, index, mode, initial }: Props) {
     }
     setLimitMsg("");
     update({ ...a, sel: on ? a.sel.filter((x) => x !== item) : [...a.sel, item] });
+  };
+  const addCustom = () => {
+    const item = normalizeCustom(tool, draft);
+    if (!item) return setLimitMsg(`Write between 2 and ${MAX_CUSTOM_LENGTH} characters.`);
+    if (a.sel.some((x) => typeof x === "string" && x.toLowerCase() === item.toLowerCase())) {
+      setDraft("");
+      return setLimitMsg("That one is already on your list.");
+    }
+    if (max && a.sel.length >= max) return setLimitMsg(`You can choose up to ${max}. Unselect one to add your own.`);
+    setLimitMsg("");
+    setDraft("");
+    update({ ...a, sel: [...a.sel, item] });
   };
   const setText = (k: string, v: string) => update({ ...a, txt: { ...a.txt, [k]: v } });
 
@@ -117,8 +131,9 @@ function WorksheetEditor({ tool, index, mode, initial }: Props) {
         )}
       </header>
 
-      <SaveNote mode={mode} save={save} />
+      <SaveNote mode={mode} save={save} viewingName={viewingName} />
       <Motif />
+      <fieldset className="ws-body" disabled={mode === "view"}>
 
       {tool.kind === "pick" && (
         <>
@@ -134,7 +149,19 @@ function WorksheetEditor({ tool, index, mode, initial }: Props) {
                 </button>
               );
             })}
+            {a.sel.filter((x) => isCustom(tool, x)).map((it) => (
+              <button key={`own-${it}`} type="button" className="pk on pk-own" aria-pressed onClick={() => toggle(it)}>
+                <span className="pk-b"><Icon name="check" size={12} /></span>
+                <span>{it}<span className="pk-own-k">Your own</span></span>
+              </button>
+            ))}
           </div>
+          {tool.allowCustom && (
+            <form className="ws-add" onSubmit={(e) => { e.preventDefault(); addCustom(); }}>
+              <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Missing one? Add your own behavior" aria-label={`Add your own ${tool.name} behavior`} maxLength={MAX_CUSTOM_LENGTH} />
+              <button type="submit" className="btn btn-k"><Icon name="plus" size={14} /> Add</button>
+            </form>
+          )}
           {a.sel.length > 0 && (
             <section className="ws-sum">
               <div className="ws-sum-k">{tool.summary}</div>
@@ -219,6 +246,8 @@ function WorksheetEditor({ tool, index, mode, initial }: Props) {
         </div>
       )}
 
+      </fieldset>
+
       <div className="ws-foot">
         <Link href={`/method/curriculum/${tool.lesson}`} className="lnk"><Icon name="book" size={14} /> Open Lesson {pad(tool.lesson)}</Link>
         <span className="mono muted">© Timaci Method · Anna Goodwin · Tanoia LLC</span>
@@ -238,13 +267,14 @@ const BELIEVER_COPY = {
   },
 } as const;
 
-function SaveNote({ mode, save }: { mode: SaveMode; save: { state: SaveState; error?: string } }) {
+function SaveNote({ mode, save, viewingName }: { mode: SaveMode; save: { state: SaveState; error?: string }; viewingName?: string }) {
+  if (mode === "view") return <div className="ws-save">Viewing {viewingName ?? "your client"}&apos;s answers (read-only).</div>;
   if (mode === "db") {
     const text =
       save.state === "saving" ? "Saving…" : save.state === "saved" ? "Saved to your account" : save.state === "error" ? save.error : "Your answers save automatically to your account.";
     return <div className={"ws-save" + (save.state === "error" ? " err" : "")} aria-live="polite">{save.state === "saved" && <Icon name="check" size={14} />}{text}</div>;
   }
-  const NOTES: Record<Exclude<SaveMode, "db">, string> = {
+  const NOTES: Record<Exclude<SaveMode, "db" | "view">, string> = {
     local: "Demo mode: answers are saved in this browser only.",
     staff: "Live handout: answers here are not saved. Clients save their own worksheets from their account.",
     off: "Saving isn't set up yet, so answers on this page won't be kept.",

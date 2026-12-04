@@ -1,7 +1,15 @@
 // The 8 Client Toolkit worksheets (content from design-reference/portal/tools-data.js).
 
 type Base = { id: string; name: string; full: string; lesson: number; rule: string; intro: string };
-export type PickTool = Base & { kind: "pick"; items: string[]; min?: number; max?: number; summary: string };
+export type PickTool = Base & {
+  kind: "pick";
+  items: string[];
+  min?: number;
+  max?: number;
+  summary: string;
+  /** Clients may add their own entries; they count toward `max`. */
+  allowCustom?: boolean;
+};
 export type Top5Tool = Base & { kind: "top5" };
 export type TimeframeTool = Base & { kind: "timeframe"; items: string[] };
 export type KiskiiTool = Base & { kind: "kiskii"; steps: { step: string; q: string }[] };
@@ -15,7 +23,7 @@ export const TOOLS: Tool[] = [
   {
     kind: "pick", id: "drit", name: "DRiT", full: "Daily Respect in Treatment", lesson: 1, rule: "Choose 5–7",
     intro: "Choose the 5–7 DRiT behaviors that matter most to you. If one that feels important is missing, add it to your list.",
-    summary: SUMMARY.drit, min: 5, max: 7,
+    summary: SUMMARY.drit, min: 5, max: 7, allowCustom: true,
     items: ["Helps with daily responsibilities","Cleans up after meals","Takes initiative without being asked","Sends a check-in message during the day","Says ‘good morning’ and ‘good night’","Communicates if busy or unavailable","Speaks with a calm and respectful tone","Uses ‘please’ and ‘thank you’","Shows physical affection (hug, touch, kiss)","Smiles and shows warmth","Uses loving and kind words","Gives full attention when speaking","Puts phone away during conversations","Listens without interrupting","Asks about your day","Notices your emotional state","Adjusts when you are tired or stressed","Avoids yelling, insults, or dismissiveness","Keeps communication respectful during conflict","Follows through on what they say","Shows consistency day-to-day","Includes you in decisions","Acts as a partner","Makes you feel safe and respected","Brings thoughtful gifts or small surprises","Plans or suggests going to dinner together","Shares meals together","Spends quality time during activities outside","Plays games together (like cards)","Cooks for me","Cleans up after I cook","Takes out the trash without being asked","Gives me a good night kiss","Cuddles with me while we sleep"],
   },
   {

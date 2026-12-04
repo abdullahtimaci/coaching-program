@@ -15,6 +15,19 @@ export const EMPTY_ANSWERS: Answers = { sel: [], txt: {} };
 export const STATUS_LABEL: Record<ToolStatus, string> = { done: "Complete", active: "In progress", todo: "Not started" };
 
 const MAX_TEXT = 2000;
+export const MAX_CUSTOM_LENGTH = 120;
+
+/** Tidies a client-typed entry; returns the standard item if it matches one (case-insensitive). */
+export function normalizeCustom(tool: Tool, raw: string): string | null {
+  if (tool.kind !== "pick" || !tool.allowCustom) return null;
+  const v = raw.replace(/\s+/g, " ").trim();
+  if (v.length < 2 || v.length > MAX_CUSTOM_LENGTH) return null;
+  return tool.items.find((it) => it.toLowerCase() === v.toLowerCase()) ?? v;
+}
+
+/** True for a selected entry the client typed themselves. */
+export const isCustom = (tool: Tool, item: string | number) =>
+  tool.kind === "pick" && typeof item === "string" && !tool.items.includes(item);
 export const TIMEFRAME_CHOICES = ["Non-negotiable", "Open"] as const;
 export const BELIEVER_CHOICES = ["Ready", "Believer"] as const;
 
@@ -49,7 +62,14 @@ export function sanitize(tool: Tool, raw: unknown): Answers {
 
   let sel: (string | number)[] = [];
   if (tool.kind === "pick") {
-    sel = [...new Set(rawSel.filter((v): v is string => typeof v === "string" && tool.items.includes(v)))];
+    const seen = new Set<string>();
+    for (const v of rawSel) {
+      if (typeof v !== "string") continue;
+      const item = tool.items.includes(v) ? v : normalizeCustom(tool, v);
+      if (!item || seen.has(item.toLowerCase())) continue;
+      seen.add(item.toLowerCase());
+      sel.push(item);
+    }
     if (tool.max) sel = sel.slice(0, tool.max);
   } else if (tool.kind === "kiskii") {
     sel = [...new Set(rawSel.filter((v): v is number => Number.isInteger(v) && (v as number) >= 0 && (v as number) < tool.steps.length))];

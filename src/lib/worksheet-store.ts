@@ -12,8 +12,9 @@ import { EMPTY_ANSWERS, sanitize, type Answers } from "./worksheet";
  * - db: signed-in client, saved to the portal database
  * - staff: coach/admin using it as a live handout, not saved
  * - off: signed-in client but the database isn't configured yet
+ * - view: a coach reading their client's answers (read-only)
  */
-export type SaveMode = "local" | "db" | "staff" | "off";
+export type SaveMode = "local" | "db" | "staff" | "off" | "view";
 
 export const dbConfigured = () => Boolean(process.env.DATABASE_URL);
 
