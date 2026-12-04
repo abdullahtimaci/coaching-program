@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "../styles/tokens.css";
+import "../styles/portal.css";
 
 // Fonts load from Google Fonts at runtime (next/font needs build-time access to Google, which this sandbox blocks).
 export const metadata: Metadata = {

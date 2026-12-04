@@ -1,0 +1,115 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Icon, type IconName } from "./Icon";
+import { ROLES, useRole, type Role } from "./role";
+import { SAMPLE_ADMIN, SAMPLE_CLIENT_USER, SAMPLE_COACH } from "@/lib/sample";
+
+type Item = { href: string; label: string; icon: IconName; exact?: boolean };
+type Group = { label: string; items: Item[] };
+
+const METHOD: Item[] = [
+  { href: "/method/today", label: "Today", icon: "home" },
+  { href: "/method/curriculum", label: "Curriculum", icon: "book" },
+  { href: "/method/clients", label: "Clients", icon: "users" },
+  { href: "/method/toolkit", label: "Client Toolkit", icon: "tool" },
+];
+const GROW: Item[] = [
+  { href: "/grow", label: "Growth Home", icon: "trend", exact: true },
+  { href: "/grow/playbook", label: "Playbook", icon: "book" },
+  { href: "/grow/leads", label: "Leads", icon: "funnel" },
+  { href: "/grow/scripts", label: "Script Library", icon: "chat" },
+  { href: "/grow/profile", label: "Profile & Packages", icon: "id" },
+];
+const ACCOUNT: Item[] = [{ href: "/account/license", label: "License", icon: "award" }];
+
+const NAV: Record<Role, Group[]> = {
+  coach: [
+    { label: "The Timaci Method", items: METHOD },
+    { label: "Grow Your Practice", items: GROW },
+    { label: "Account", items: ACCOUNT },
+  ],
+  // Clients see their own program only (handout view of lessons).
+  client: [
+    { label: "My Program", items: [METHOD[0], METHOD[1]] },
+  ],
+  admin: [
+    { label: "The Timaci Method", items: METHOD },
+    { label: "Grow Your Practice", items: GROW },
+    { label: "Account", items: ACCOUNT },
+    { label: "Admin", items: [{ href: "/admin", label: "Admin overview", icon: "shield" }] },
+  ],
+};
+
+const ROLE_LABEL: Record<Role, string> = { coach: "Coach", client: "Client", admin: "Admin" };
+
+export function Sidebar() {
+  const pathname = usePathname();
+  const { role, setRole } = useRole();
+  const isOn = (it: Item) => (it.exact ? pathname === it.href : pathname === it.href || pathname.startsWith(it.href + "/"));
+
+  const me =
+    role === "client"
+      ? { initials: SAMPLE_CLIENT_USER.initials, name: SAMPLE_CLIENT_USER.name, title: "Client" }
+      : role === "admin"
+        ? SAMPLE_ADMIN
+        : SAMPLE_COACH;
+  const lic = SAMPLE_COACH.license;
+
+  return (
+    <aside className="sb">
+      <Link href="/method/today" className="sb-brand">
+        <Image src="/brand/mark-white.png" alt="" width={40} height={34} className="sb-mark" priority />
+        <div>
+          <div className="sb-word">timaci<span>.pro</span></div>
+          <div className="sb-tag">LOVE, STRUCTURED.</div>
+        </div>
+      </Link>
+
+      <nav className="sb-nav" aria-label="Main">
+        {NAV[role].map((g) => (
+          <div key={g.label} style={{ display: "contents" }}>
+            <div className="sb-grp">{g.label}</div>
+            {g.items.map((it) => (
+              <Link key={it.href} href={it.href} className={"sb-item" + (isOn(it) ? " on" : "")} aria-current={isOn(it) ? "page" : undefined}>
+                <Icon name={it.icon} /> <span>{it.label}</span>
+              </Link>
+            ))}
+          </div>
+        ))}
+      </nav>
+
+      <div className="sb-foot">
+        {role !== "client" && (
+          <Link href="/account/license" className="sb-lic">
+            <div className="sb-lic-k">Timaci Licensed Coach</div>
+            <div className="sb-lic-v">Level {lic.level}</div>
+            <div className="sb-lic-bar"><i style={{ width: `${lic.progress * 100}%` }} /></div>
+            <div className="sb-lic-s">Renewal in {lic.renewalDays} days</div>
+          </Link>
+        )}
+
+        <div className="sb-role">
+          <div className="sb-role-k">Demo role</div>
+          <div className="sb-role-seg" role="radiogroup" aria-label="Demo role">
+            {ROLES.map((r) => (
+              <button key={r} type="button" role="radio" aria-checked={role === r} className={role === r ? "on" : ""} onClick={() => setRole(r)}>
+                {ROLE_LABEL[r]}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="sb-me">
+          <div className="av av-o">{me.initials}</div>
+          <div>
+            <div className="sb-me-n">{me.name}</div>
+            <div className="sb-me-r">{me.title}</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+}
