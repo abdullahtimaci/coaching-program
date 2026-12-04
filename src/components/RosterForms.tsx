@@ -86,19 +86,64 @@ export function ClientSettingsForm({ id, stage, currentLesson, identity, note, l
   );
 }
 
-/** Admin moves a client to another coach. */
-export function ReassignForm({ id, coachUserId, coaches }: { id: string; coachUserId: string; coaches: { userId: string; name: string | null; email: string | null }[] }) {
+/**
+ * Admin moves a client to another coach, in two steps: choose a coach, then review a
+ * confirmation (client, current coach, new coach, what changes) and click "Confirm reassignment".
+ */
+export function ReassignForm({ id, clientName, partnerName, coachUserId, coaches }: {
+  id: string;
+  clientName: string;
+  /** Set when the client is in a couple: both partners move together */
+  partnerName?: string;
+  coachUserId: string;
+  coaches: { userId: string; name: string | null; email: string | null }[];
+}) {
   const [state, action, pending] = useActionState(reassignClientAction.bind(null, id), null);
+  const [target, setTarget] = useState(coachUserId);
+  const [confirming, setConfirming] = useState(false);
+  const label = (uid: string) => {
+    const c = coaches.find((x) => x.userId === uid);
+    return c ? c.name || c.email || uid : "Unknown coach";
+  };
+  const current = label(coachUserId);
+  const next = label(target);
+  const done = state?.ok;
+
   return (
-    <form action={action} className="card settings">
+    <form action={action} className="card settings" onSubmit={() => setConfirming(false)}>
       <div className="card-h"><h2 className="h-s">Assigned coach</h2><span className="pill pill-o">Admin</span></div>
-      <label>Coach
-        <select name="coachUserId" defaultValue={coachUserId}>
+      <p className="muted sm">Current coach: <b>{current}</b></p>
+      <label>New coach
+        <select value={target} onChange={(e) => { setTarget(e.target.value); setConfirming(false); }} disabled={confirming || pending}>
           {!coaches.some((c) => c.userId === coachUserId) && <option value={coachUserId}>Unknown coach</option>}
           {coaches.map((c) => <option key={c.userId} value={c.userId}>{c.name || c.email || c.userId}</option>)}
         </select>
       </label>
-      <button type="submit" className="btn btn-k" disabled={pending}>{pending ? "Moving…" : "Reassign"}</button>
+      <input type="hidden" name="coachUserId" value={target} />
+      <input type="hidden" name="expectedCoachUserId" value={coachUserId} />
+
+      {!confirming ? (
+        <button type="button" className="btn btn-k" disabled={target === coachUserId || pending || done} onClick={() => setConfirming(true)}>
+          Review reassignment
+        </button>
+      ) : (
+        <div className="re-confirm" role="alertdialog" aria-labelledby={`re-h-${id}`} aria-describedby={`re-d-${id}`}>
+          <h3 id={`re-h-${id}`} className="re-h">Reassign {clientName}?</h3>
+          <dl className="re-dl">
+            <dt>Client</dt><dd>{clientName}{partnerName && ` and partner ${partnerName}`}</dd>
+            <dt>Current coach</dt><dd>{current}</dd>
+            <dt>New coach</dt><dd>{next}</dd>
+          </dl>
+          <p id={`re-d-${id}`} className="re-what">
+            The client&apos;s coach-only notes move with the client; {current} loses access to this client.
+            {partnerName && " Both partners move together."}
+          </p>
+          <div className="re-actions">
+            <button type="submit" className="btn btn-p" disabled={pending}>{pending ? "Reassigning…" : "Confirm reassignment"}</button>
+            <button type="button" className="btn btn-g" onClick={() => setConfirming(false)} disabled={pending}>Cancel</button>
+          </div>
+        </div>
+      )}
       <Result state={state} />
     </form>
   );

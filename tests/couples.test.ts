@@ -166,5 +166,9 @@ describe("roster", () => {
     assert.equal(await getClient(db, anna, priyaRow), null);
     const [c] = await db.select().from(schema.couples).where(eq(schema.couples.id, priya.coupleId));
     assert.equal(c.coachUserId, "user_ben", "couple record moved too");
+    const { listReassignments } = await import("../src/lib/clients-repo");
+    const log = await listReassignments(db, admin);
+    assert.deepEqual(log.map((e) => e.clientName).sort(), ["Owen Shah", "Priya Shah"], "one log entry per partner");
+    assert.ok(log.every((e) => e.fromCoach === "Anna" && e.toCoach === "Ben" && e.admin === "Admin"));
   });
 });

@@ -457,6 +457,19 @@ a.ls-tool:hover { border-color: var(--orange); background: var(--soft); }
 .ad-stage:first-of-type { border-top: none; margin-top: 0; padding-top: 0; }
 .ad-stage-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
 
+/* Reassign confirmation */
+.re-confirm { border: 1.5px solid var(--black); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #fff; }
+.re-h { font-family: var(--font-display); font-weight: 800; font-size: 17px; color: var(--ink); }
+.re-dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 14px; }
+.re-dl dt { color: var(--muted); }
+.re-dl dd { margin: 0; font-weight: 600; color: var(--ink); }
+.re-what { font-size: 14px; color: var(--ink); }
+.re-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.re-log { display: flex; flex-direction: column; }
+.re-log-r { padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.re-log-r:first-child { border-top: none; }
+.re-log-r time { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
 /* Roster forms */
 .invite-f { display: grid; grid-template-columns: 1.2fr 1.5fr 1fr auto; gap: 12px; align-items: end; }
 .invite label, .settings label { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); }

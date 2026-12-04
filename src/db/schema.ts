@@ -83,6 +83,24 @@ export const coachGrowth = pgTable("coach_growth", {
   publishedAt: timestamp("published_at", { withTimezone: true }),
 });
 
+/**
+ * Audit log of reassignments: who moved which client from which coach to which, and when.
+ * No foreign key on client_id so history survives if the client is later removed.
+ */
+export const reassignmentLog = pgTable(
+  "reassignment_log",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    clientId: uuid("client_id").notNull(),
+    clientName: text("client_name").notNull(),
+    adminUserId: text("admin_user_id").notNull(),
+    fromCoachUserId: text("from_coach_user_id").notNull(),
+    toCoachUserId: text("to_coach_user_id").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("reassignment_log_created_idx").on(t.createdAt)],
+);
+
 export type PublishedProfile = { headline: string; niche: string; story: string; packages: PackageSettings; photoUrl: string | null };
 
 /**

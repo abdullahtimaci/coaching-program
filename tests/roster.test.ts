@@ -77,6 +77,18 @@ describe("roster", () => {
     await reassignClient(db, admin, daniId, "user_anna");
   });
 
+  test("reassignment: stale and no-op moves refused; every move is logged with admin and both coaches", async () => {
+    const { listReassignments } = await import("../src/lib/clients-repo");
+    await assert.rejects(reassignClient(db, admin, daniId, "user_ben", "user_ben"), /coach changed since you opened/);
+    await assert.rejects(reassignClient(db, admin, daniId, "user_anna", "user_anna"), /already has this client/);
+    const log = await listReassignments(db, admin);
+    assert.equal(log.length, 2, "the two moves from the previous test (to Ben and back)");
+    assert.deepEqual([log[0].fromCoach, log[0].toCoach, log[0].admin, log[0].clientName], ["Ben Coach", "Anna Goodwin", "Admin", "Danielle Moreau"]);
+    assert.deepEqual([log[1].fromCoach, log[1].toCoach], ["Anna Goodwin", "Ben Coach"]);
+    assert.ok(log[0].at >= log[1].at, "newest first");
+    await assert.rejects(listReassignments(db, anna), /Only admins/);
+  });
+
   test("sign-up links the account by invite record ID (or email), once", async () => {
     assert.equal(await linkClientAccount(db, { clerkUserId: "user_dani", email: "other@example.com", clientRecordId: daniId }), daniId);
     assert.equal((await getClient(db, anna, daniId))?.clientUserId, "user_dani");

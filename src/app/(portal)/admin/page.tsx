@@ -4,7 +4,7 @@ import { RoleGate } from "@/components/role";
 import { Eyebrow, Pill, STAGE_TONE, TopBar } from "@/components/ui";
 import { getDb } from "@/db";
 import { adminOverview, buildOverview, type AdminOverview, type OverviewClient } from "@/lib/admin-repo";
-import { STAGES } from "@/lib/clients-repo";
+import { STAGES, listReassignments, type ReassignmentEntry } from "@/lib/clients-repo";
 import { getViewer, isLive } from "@/lib/live";
 import { lessonByN, pad } from "@/lib/method";
 import { SAMPLE_CLIENTS } from "@/lib/sample";
@@ -29,7 +29,9 @@ export default function AdminPage() {
 async function LiveAdmin() {
   const v = await getViewer();
   if (!v || v.role !== "admin") return null;
-  return <Overview data={await adminOverview(getDb(), v)} />;
+  const db = getDb();
+  const [data, log] = await Promise.all([adminOverview(db, v), listReassignments(db, v, 20)]);
+  return <Overview data={data} log={log} />;
 }
 
 /** Demo: the sample roster from the design prototype under one coach. */
@@ -51,7 +53,27 @@ function ClientLine({ c }: { c: OverviewClient }) {
   );
 }
 
-function Overview({ data, sample }: { data: AdminOverview; sample?: boolean }) {
+function ReassignmentLog({ log }: { log: ReassignmentEntry[] }) {
+  return (
+    <section className="card" aria-labelledby="ad-log">
+      <div className="card-h"><h2 className="h-s" id="ad-log">Recent reassignments</h2><span className="muted sm">Logged</span></div>
+      {log.length === 0 ? (
+        <p className="muted">No reassignments yet.</p>
+      ) : (
+        <div className="re-log">
+          {log.map((e) => (
+            <div key={e.id} className="re-log-r">
+              <time dateTime={e.at}>{new Date(e.at).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "UTC" })} UTC</time>
+              <Link href={`/method/clients/${e.clientId}`} className="lnk">{e.clientName}</Link>: {e.fromCoach} → {e.toCoach} <span className="muted">by {e.admin}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function Overview({ data, sample, log = [] }: { data: AdminOverview; sample?: boolean; log?: ReassignmentEntry[] }) {
   const { totals } = data;
   return (
     <div className="pg-in">
@@ -108,6 +130,7 @@ function Overview({ data, sample }: { data: AdminOverview; sample?: boolean }) {
               <p className="muted">None. Every client has a coach.</p>
             )}
           </section>
+          <ReassignmentLog log={log} />
           <section className="card" aria-labelledby="ad-stages">
             <div className="card-h"><h2 className="h-s" id="ad-stages">Clients by stage</h2></div>
             {STAGES.map((s) => (

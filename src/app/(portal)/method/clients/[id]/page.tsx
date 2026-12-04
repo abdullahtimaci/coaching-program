@@ -6,6 +6,7 @@ import { ClientSettingsForm, ReassignForm } from "@/components/RosterForms";
 import { TopBar } from "@/components/ui";
 import { getDb } from "@/db";
 import { clientAnswers, getClient, listCoaches } from "@/lib/clients-repo";
+import { coupleOfClient } from "@/lib/couples-repo";
 import { getViewer, isLive } from "@/lib/live";
 import { LESSONS } from "@/lib/method";
 import { profileFromAnswers } from "@/lib/profile";
@@ -33,7 +34,13 @@ async function LiveProfile({ params }: Props) {
   const db = getDb();
   const row = v && (await getClient(db, v, id));
   if (!v || !row) notFound();
-  const [saved, coaches] = await Promise.all([clientAnswers(db, v, id), v.role === "admin" ? listCoaches(db) : null]);
+  const [saved, coaches, couple] = await Promise.all([
+    clientAnswers(db, v, id),
+    v.role === "admin" ? listCoaches(db) : null,
+    v.role === "admin" ? coupleOfClient(db, id) : null,
+  ]);
+  const partnerId = couple ? (couple.partnerAClientId === id ? couple.partnerBClientId : couple.partnerAClientId) : null;
+  const partner = partnerId ? await getClient(db, v, partnerId) : null;
   const crumbs = [{ label: "Clients", href: "/method/clients" }, { label: row.name }];
   const joined = Boolean(row.clientUserId);
   return (
@@ -49,7 +56,7 @@ async function LiveProfile({ params }: Props) {
           <>
             <ClientSettingsForm id={row.id} stage={row.stage} currentLesson={row.currentLesson} identity={row.identity} note={row.note}
               lessons={LESSONS.map((l) => ({ n: l.n, title: l.title }))} />
-            {coaches && <ReassignForm id={row.id} coachUserId={row.coachUserId} coaches={coaches} />}
+            {coaches && <ReassignForm id={row.id} clientName={row.name} partnerName={partner?.name} coachUserId={row.coachUserId} coaches={coaches} />}
           </>
         }
       />

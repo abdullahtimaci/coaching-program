@@ -109,10 +109,15 @@ export async function updateClientAction(id: string, _prev: ActionResult | null,
   });
 }
 
-/** Admin moves a client to another coach. */
+/**
+ * Admin moves a client to another coach, after the confirmation step. The coach the admin saw
+ * is checked on the server so a stale page can't move the client twice. Logged.
+ */
 export async function reassignClientAction(id: string, _prev: ActionResult | null, form: FormData): Promise<ActionResult> {
   return run(async () => {
-    await reassignClient(getDb(), await requireViewer(), id, String(form.get("coachUserId")));
-    return "Client reassigned.";
+    const moved = await reassignClient(
+      getDb(), await requireViewer(), id, String(form.get("coachUserId")), String(form.get("expectedCoachUserId")),
+    );
+    return moved > 1 ? "Both partners reassigned. Logged." : "Client reassigned. Logged.";
   });
 }

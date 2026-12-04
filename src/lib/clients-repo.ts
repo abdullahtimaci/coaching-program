@@ -2,7 +2,7 @@
 // - coaches see and change only their own clients
 // - admins see all clients and can reassign them
 // - clients never read the roster
-import { and, asc, eq, inArray, isNull, or } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull, or } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import * as schema from "../db/schema";
 import type { Role } from "./access";
@@ -131,25 +131,54 @@ export async function listCoaches(db: Db) {
     .orderBy(asc(users.name));
 }
 
-/** Admin only: move a client to another coach. Couples move together (both partners). */
-export async function reassignClient(db: Db, v: Viewer, id: string, coachUserId: string) {
+/**
+ * Admin only: move a client to another coach. Couples move together (both partners).
+ * `expectedFromCoach` is the coach the admin saw on the confirmation step; if the client has
+ * moved since, nothing changes. Every moved client is written to the reassignment log.
+ */
+export async function reassignClient(db: Db, v: Viewer, id: string, coachUserId: string, expectedFromCoach?: string) {
   if (v.role !== "admin") throw new RosterError("Only admins can reassign clients.");
-  await requireOwned(db, v, id);
+  const row = await requireOwned(db, v, id);
+  if (expectedFromCoach !== undefined && row.coachUserId !== expectedFromCoach) {
+    throw new RosterError("This client's coach changed since you opened the page. Reload and try again.");
+  }
+  if (row.coachUserId === coachUserId) throw new RosterError("That coach already has this client.");
   const [coach] = await db
     .select({ id: users.clerkUserId })
     .from(users)
     .where(and(eq(users.clerkUserId, coachUserId), inArray(users.role, ["coach", "admin"])))
     .limit(1);
   if (!coach) throw new RosterError("That person isn't a coach.");
-  const { couples } = schema;
+  const { couples, reassignmentLog } = schema;
   const [couple] = await db
     .select()
     .from(couples)
     .where(or(eq(couples.partnerAClientId, id), eq(couples.partnerBClientId, id)))
     .limit(1);
   const ids = couple ? [couple.partnerAClientId, couple.partnerBClientId] : [id];
+  const moving = await db.select().from(clients).where(inArray(clients.id, ids));
   await db.update(clients).set({ coachUserId }).where(inArray(clients.id, ids));
   if (couple) await db.update(couples).set({ coachUserId }).where(eq(couples.id, couple.id));
+  await db.insert(reassignmentLog).values(
+    moving.map((c) => ({ clientId: c.id, clientName: c.name, adminUserId: v.userId, fromCoachUserId: c.coachUserId, toCoachUserId: coachUserId })),
+  );
+  return moving.length;
+}
+
+export type ReassignmentEntry = { id: string; at: string; clientId: string; clientName: string; admin: string; fromCoach: string; toCoach: string };
+
+/** Admin only: the reassignment log, newest first, with names. */
+export async function listReassignments(db: Db, v: Viewer, limit = 20): Promise<ReassignmentEntry[]> {
+  if (v.role !== "admin") throw new RosterError("Only admins can see the reassignment log.");
+  const { reassignmentLog: log } = schema;
+  const rows = await db.select().from(log).orderBy(desc(log.createdAt)).limit(limit);
+  const ids = [...new Set(rows.flatMap((r) => [r.adminUserId, r.fromCoachUserId, r.toCoachUserId]))];
+  const people = ids.length ? await db.select({ id: users.clerkUserId, name: users.name, email: users.email }).from(users).where(inArray(users.clerkUserId, ids)) : [];
+  const name = (id: string) => { const p = people.find((x) => x.id === id); return p?.name || p?.email || "Former coach"; };
+  return rows.map((r) => ({
+    id: r.id, at: r.createdAt.toISOString(), clientId: r.clientId, clientName: r.clientName,
+    admin: name(r.adminUserId), fromCoach: name(r.fromCoachUserId), toCoach: name(r.toCoachUserId),
+  }));
 }
 
 /**
