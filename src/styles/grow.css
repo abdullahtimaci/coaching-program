@@ -84,8 +84,10 @@
 .fl input, .fl textarea { border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 14px; outline: none; font-size: 15px; resize: vertical; background: #fff; }
 .fl input:focus, .fl textarea:focus { border-color: var(--orange); }
 .pkr { display: grid; grid-template-columns: 22px 1fr 1.2fr 92px; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
-.pkr .pkr-n, .pkr input[type=range], .pkr .pkr-v { opacity: .5; }
-.pkr.on .pkr-n, .pkr.on input[type=range], .pkr.on .pkr-v { opacity: 1; }
+/* Unselected rows: grey text (still readable, 5:1) and a dimmed slider. */
+.pkr input[type=range] { opacity: .5; }
+.pkr.on input[type=range] { opacity: 1; }
+.pkr:not(.on) .pkr-n b, .pkr:not(.on) .pkr-v { color: var(--muted); }
 .pkr.on .pk-b { background: var(--black); border-color: var(--black); }
 .pkr-n b { display: block; font-family: var(--font-display); font-weight: 800; }
 .pkr-n span { font-size: 12px; color: var(--muted); }
@@ -140,3 +142,6 @@
   .pkr input[type=range] { grid-column: 2 / -1; grid-row: 2; }
   .pb-photo { flex-wrap: wrap; }
 }
+
+/* iPhone Safari zooms on focus below 16px (same rule as portal.css; this file loads later). */
+@media (max-width: 759px) { .fl input, .fl textarea { font-size: 16px; } }

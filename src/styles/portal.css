@@ -258,7 +258,8 @@ a.ls-tool:hover { border-color: var(--orange); background: var(--soft); }
 .path-done .path-s { color: var(--plum); }
 .path-active { border-color: var(--orange); box-shadow: 0 0 0 3px var(--warm-tint); }
 .path-active .path-s { color: var(--warm-text); }
-.path-todo { opacity: .6; }
+.path-todo { border-style: dashed; }
+.path-todo .path-n, .path-todo .path-t { color: var(--muted); }
 
 /* Placeholder screens (later phases) */
 .soon { border: 1px dashed var(--line); border-radius: var(--radius-card); padding: 40px; background: var(--soft); max-width: 720px; }
@@ -661,4 +662,22 @@ a.ls-tool:hover { border-color: var(--orange); background: var(--soft); }
   .tk-c { min-height: 0; }
   .t5-r { padding: 12px; gap: 10px; }
   .t5-r input::placeholder { font-size: 13px; }
+}
+
+/* Not found / error pages (src/components/StatusPage.tsx) */
+.st-wrap { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; background: var(--white); }
+.st-card { max-width: 520px; display: flex; flex-direction: column; }
+.st-logo { margin-bottom: 32px; }
+.st-h { font-family: var(--font-display); font-weight: 900; font-size: clamp(30px, 4vw, 44px); line-height: 1.05; letter-spacing: -.02em; margin: 12px 0 0; color: var(--ink); text-wrap: balance; }
+.st-p { color: var(--muted); margin-top: 14px; font-size: 16px; text-wrap: pretty; }
+.st-p p { margin: 0; }
+.st-ref { margin-top: 10px !important; font-size: 13px; }
+.st-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.st-in { padding-top: 64px; }
+@media (max-width: 759px) { .st-in { padding-top: 36px; } .st-act .btn { flex: 1 1 auto; justify-content: center; } }
+
+/* iPhone Safari zooms the page when a text field under 16px gets focus. Phones only. */
+@media (max-width: 759px) {
+  .invite input, .invite select, .settings select, .settings textarea,
+  .ws-add input, .tf-ws-r input, .rc textarea { font-size: 16px; }
 }
