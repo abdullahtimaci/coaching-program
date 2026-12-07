@@ -52,7 +52,7 @@ async function LiveClients() {
           <span className="av">{c.name.split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("")}</span>
           <Link href={`/method/clients/${c.id}`}>
             <b>{c.name}</b>
-            <span className="tbl-sub">{v.role === "admin" ? `Coach: ${c.coachName ?? "unknown"}` : c.email}</span>
+            <span className="tbl-sub" title={v.role === "admin" ? undefined : c.email}>{v.role === "admin" ? `Coach: ${c.coachName ?? "unknown"}` : c.email}</span>
           </Link>
         </span>
         <span><Pill tone={STAGE_TONE[c.stage]}>{c.stage}</Pill></span>

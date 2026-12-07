@@ -96,7 +96,7 @@ export function CouplesCheckin({ month: serverMonth, initial, completed }: { mon
             <div className="cp-ci-s" aria-label={`${names[other(me)]}${preview ? " (sample partner)" : ""}: ${theirs[i] || "not answered"}`}>
               {who(other(me))}<span className="cp-ci-who">{names[other(me)]}</span>
               {preview && <SampleLabel title="Sample partner and ratings, not a real couple" />}
-              {[1, 2, 3, 4, 5].map((v) => <span key={v} className={"cp-ci-v" + (theirs[i] === v ? " on" : "")} aria-hidden="true">{v}</span>)}
+              <span className="cp-ci-vals">{[1, 2, 3, 4, 5].map((v) => <span key={v} className={"cp-ci-v" + (theirs[i] === v ? " on" : "")} aria-hidden="true">{v}</span>)}</span>
             </div>
           </div>
         ))}

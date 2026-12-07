@@ -615,6 +615,7 @@ a.ls-tool:hover { border-color: var(--orange); background: var(--soft); }
   .tbl-r > :nth-child(5) { grid-column: 1; }
   .tbl-r > :nth-child(6) { grid-column: 2; justify-self: end; }
   .tbl-c a { min-width: 0; overflow-wrap: anywhere; }
+  .tbl-c .tbl-sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; }
 
   /* Client profile */
   .cl-hero { grid-template-columns: auto minmax(0, 1fr); gap: 16px 18px; }
