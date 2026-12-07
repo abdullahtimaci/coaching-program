@@ -1,7 +1,7 @@
 // 24-grid stroke icons from the design prototype (1.8 stroke).
 export type IconName =
   | "home" | "book" | "users" | "tool" | "award" | "search" | "arrow" | "back" | "check"
-  | "play" | "cal" | "plus" | "close" | "trend" | "funnel" | "chat" | "id" | "copy" | "lock" | "shield" | "heart";
+  | "play" | "cal" | "plus" | "close" | "trend" | "funnel" | "chat" | "id" | "copy" | "lock" | "shield" | "heart" | "menu";
 
 const PATHS: Record<IconName, React.ReactNode> = {
   home: <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />,
@@ -17,6 +17,7 @@ const PATHS: Record<IconName, React.ReactNode> = {
   cal: (<><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></>),
   plus: <path d="M12 5v14M5 12h14" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   trend: (<><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></>),
   funnel: <path d="M3 5h18l-7 8v6l-4 2v-8z" />,
   chat: <path d="M4 5h16v11H9l-5 4z" />,

@@ -123,3 +123,20 @@
   .sc-grid, .pb { grid-template-columns: 1fr; }
   .pb-prev { position: static; }
 }
+
+/* Phones: Growth Home, Leads, Scripts, Profile & Packages */
+@media (max-width: 759px) {
+  .g-stats { align-items: stretch; width: 100%; }
+  .g-stats .sample-l { align-self: flex-end; }
+  .g-fs { padding: 14px; }
+  .g-fs-v { font-size: 30px; }
+  .g-src-r { grid-template-columns: 96px minmax(0, 1fr) 40px; gap: 10px; font-size: 13px; }
+  /* Leads: columns scroll sideways, the next one peeks in as the scroll cue. */
+  .kb { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; scroll-padding: 0 16px; }
+  .kb-col { min-height: 260px; scroll-snap-align: start; }
+  .drw { padding: 28px 20px; }
+  .sc { padding: 18px; }
+  .pkr { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px 12px; }
+  .pkr input[type=range] { grid-column: 2 / -1; grid-row: 2; }
+  .pb-photo { flex-wrap: wrap; }
+}

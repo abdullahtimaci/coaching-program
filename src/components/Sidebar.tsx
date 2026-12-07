@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { Icon, type IconName } from "./Icon";
 import { UserButton } from "@clerk/nextjs";
 import { ROLES, useRole, type Role } from "./role";
@@ -65,8 +66,38 @@ export function Sidebar() {
           : SAMPLE_COACH;
   const lic = SAMPLE_COACH.license;
 
+  // Phones and tablets (< 960px): the sidebar is a slide-in menu opened from the top bar.
+  const [open, setOpen] = useState(false);
+  const menuBtn = useRef<HTMLButtonElement>(null);
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    closeBtn.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setOpen(false); menuBtn.current?.focus(); }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+  // Following any link inside the menu closes it.
+  const closeOnLink = (e: React.MouseEvent) => { if ((e.target as Element).closest("a")) setOpen(false); };
+
   return (
-    <aside className="sb">
+    <>
+    <div className="sb-mbar">
+      <button ref={menuBtn} type="button" className="sb-menu" aria-label="Open menu" aria-expanded={open} aria-controls="sb" onClick={() => setOpen(true)}>
+        <Icon name="menu" size={22} />
+      </button>
+      <Link href="/method/today" className="sb-mbar-brand">
+        <Image src="/brand/mark-white.png" alt="" width={30} height={26} />
+        <span className="sb-word">timaci<span>.pro</span></span>
+      </Link>
+    </div>
+    <div className={"sb-scrim" + (open ? " open" : "")} onClick={() => setOpen(false)} aria-hidden="true" />
+    <aside id="sb" className={"sb" + (open ? " open" : "")} onClick={closeOnLink} aria-label="Menu">
+      <button ref={closeBtn} type="button" className="sb-x" aria-label="Close menu" onClick={() => { setOpen(false); menuBtn.current?.focus(); }}>
+        <Icon name="close" size={20} />
+      </button>
       <Link href="/method/today" className="sb-brand">
         <Image src="/brand/mark-white.png" alt="" width={40} height={34} className="sb-mark" priority />
         <div>
@@ -122,5 +153,6 @@ export function Sidebar() {
         )}
       </div>
     </aside>
+    </>
   );
 }

@@ -507,3 +507,157 @@ a.ls-tool:hover { border-color: var(--orange); background: var(--soft); }
 .pro-logo-w span { color: var(--orange); }
 .pro-logo-t { font-family: var(--font-display); font-weight: 700; font-size: 9px; letter-spacing: .3em; color: var(--muted); margin-top: 6px; }
 .ws-logo.pro-logo { height: auto; display: flex; width: max-content; }
+
+/* ===== Responsive: tablets and phones =====
+   Desktop (>= 960px) is unchanged. Below 960px the sidebar becomes a slide-in menu opened
+   from a dark top bar; below 760px grids collapse to one column and padding tightens. */
+.sb-mbar, .sb-scrim, .sb-x { display: none; }
+.lgrid { grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); }
+
+@media (max-width: 959px) {
+  .app { display: block; }
+  .sb-mbar { display: flex; align-items: center; gap: 6px; position: sticky; top: 0; z-index: 30; height: 56px; padding: 0 16px 0 6px; background: var(--black); color: #fff; --focus: var(--tangerine); }
+  .sb-menu, .sb-x { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: #fff; flex: none; text-align: center; }
+  .sb-menu:hover, .sb-x:hover { background: rgba(255,255,255,.08); }
+  .sb-mbar-brand { display: flex; align-items: center; gap: 8px; color: #fff; }
+  .sb-mbar-brand img { width: 30px; height: auto; }
+  .sb-mbar-brand .sb-word { font-size: 19px; }
+  .sb { position: fixed; top: 0; left: 0; bottom: 0; height: auto; width: min(304px, 86vw); z-index: 50; padding-top: 18px; transform: translateX(-100%); visibility: hidden; transition: transform .22s ease, visibility 0s linear .22s; }
+  .sb.open { transform: none; visibility: visible; transition: transform .22s ease; box-shadow: 0 0 60px rgba(0,0,0,.4); }
+  .sb-x { position: absolute; top: 12px; right: 10px; z-index: 2; }
+  .sb-brand { padding-right: 52px; padding-bottom: 20px; }
+  .sb-item { padding: 11px 12px; }
+  .sb-scrim { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(14,11,13,.45); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .sb-scrim.open { opacity: 1; pointer-events: auto; }
+  html:has(.sb.open) { overflow: hidden; }
+
+  .tb { position: static; padding: 12px 24px; gap: 10px 16px; flex-wrap: wrap; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .tb-crumbs { flex-wrap: wrap; row-gap: 2px; font-size: 13px; }
+  .tb-search { display: none; }
+  .pg-in { padding: 28px 24px 72px; }
+  .ws { padding: 28px 24px 72px; }
+  .ls-hero { padding: 28px 24px 0; }
+  .ls-tf { margin: 28px -24px 0; padding: 20px 24px; }
+  .ls-body { grid-template-columns: 1fr; gap: 32px; padding: 32px 24px 80px; }
+  /* Lesson contents, worksheet link and prev/next move below the lesson text. */
+  .ls-toc { position: static; order: 2; padding-top: 24px; border-top: 1px solid var(--line); }
+  .ls-body { display: flex; flex-direction: column; }
+  /* Client profile: one column until there is room for two. */
+  .g-wide { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 959px) and (prefers-reduced-motion: reduce) {
+  .sb, .sb.open, .sb-scrim { transition: none; }
+}
+
+@media (max-width: 759px) {
+  .tb { padding: 10px 16px; }
+  .pg-in { padding: 22px 16px 64px; gap: 22px; }
+  .ws { padding: 22px 16px 64px; gap: 24px; }
+  .card { padding: 20px 18px; }
+  .h-xl { font-size: clamp(32px, 9vw, 42px); }
+  .h-l { font-size: 30px; }
+  .h-m { font-size: 21px; }
+  .lede { font-size: 16px; }
+
+  /* Today */
+  .hero { gap: 20px; }
+  /* Stats share a row and wrap when a number is too wide (hairlines via the 1px gap). */
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 1px; background: var(--line); width: 100%; }
+  .st { flex: 1 1 0; min-width: min-content; padding: 14px; border: none; background: #fff; }
+  .st-v { font-size: 28px; white-space: nowrap; }
+  .card-h { flex-wrap: wrap; gap: 6px 12px; }
+  .grid-2, .g-wide { grid-template-columns: minmax(0, 1fr); }
+  .sess-row { grid-template-columns: 52px minmax(0, 1fr) 16px; gap: 10px; }
+  .sess-row > .av, .sess-row > .pill { display: none; }
+  .eight { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .eight-mark { max-width: 300px; width: 100%; justify-self: center; }
+  .steps8 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .s8 { min-height: 96px; }
+
+  /* Curriculum and lesson */
+  .phase-h { gap: 12px; }
+  .phase-id { width: 44px; height: 44px; font-size: 16px; }
+  .ls-hero { padding: 22px 16px 0; }
+  .ls-hero::after { width: 260px; height: 260px; right: -60px; top: -40px; }
+  .ls-hero-in { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ls-num-big { font-size: 96px; }
+  .ls-sub-t { font-size: 16px; }
+  .ls-tf { margin: 24px -16px 0; padding: 18px 16px; }
+  .tf { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .tf-arrow { width: 36px; height: 36px; transform: rotate(90deg); }
+  .tf-f { font-size: 17px; }
+  .tf-t { font-size: 19px; }
+  .ls-body { padding: 24px 16px 72px; gap: 24px; }
+  .ls-sec { padding: 22px 0; }
+  .ls-sec-b { font-size: 15.5px; }
+  .ls-objective .ls-p:first-child, .ls-obj { font-size: 18px; }
+  .ls-ul { grid-template-columns: minmax(0, 1fr); }
+  .tf-row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 14px; }
+  .tf-row svg { transform: rotate(90deg); }
+  .ls-q { font-size: 16px; padding: 14px 16px 14px 20px; }
+  .principle { padding: 32px 20px 24px; border-radius: 20px; }
+  .principle img { width: 44px; right: 18px; top: 22px; }
+  .principle p { font-size: 21px; margin-bottom: 22px; }
+  .hflag-id { margin-left: 0; }
+
+  /* License */
+  .lic { grid-template-columns: minmax(0, 1fr); border-radius: 20px; }
+  .lic-l { padding: 28px 20px 20px; }
+  .lic-id { flex-wrap: wrap; gap: 14px 28px; }
+  .path { grid-template-columns: minmax(0, 1fr); }
+
+  /* Clients table: each row becomes a card */
+  .tbl-h { display: none; }
+  .tbl-r { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; padding: 16px; }
+  .tbl-r > :nth-child(1) { grid-column: 1; grid-row: 1; min-width: 0; }
+  .tbl-r > :nth-child(2) { grid-column: 2; grid-row: 1; }
+  .tbl-r > :nth-child(3), .tbl-r > :nth-child(4) { grid-column: 1 / -1; }
+  .tbl-r > :nth-child(5) { grid-column: 1; }
+  .tbl-r > :nth-child(6) { grid-column: 2; justify-self: end; }
+  .tbl-c a { min-width: 0; overflow-wrap: anywhere; }
+
+  /* Client profile */
+  .cl-hero { grid-template-columns: auto minmax(0, 1fr); gap: 16px 18px; }
+  .cl-hero .av-xl { width: 64px; height: 64px; font-size: 22px; }
+  .cl-ring { grid-column: 1 / -1; justify-self: start; }
+  .tfgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Toolkit and worksheets */
+  .tk { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tk-c { padding: 16px; min-height: 170px; }
+  .tk-n { font-size: 22px; margin-top: 18px; }
+  .ws-h { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .ws-logo { margin-bottom: 18px; }
+  .ws-pick { grid-template-columns: minmax(0, 1fr); }
+  .ws-sum { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px; }
+  .ws-limit { margin: -10px 0; }
+  .t5-r { grid-template-columns: 38px minmax(0, 1fr); gap: 12px; padding: 12px 14px; }
+  .t5-r > span:first-child { width: 34px; height: 34px; font-size: 16px; }
+  .t5-r div, .t5-r input { font-size: 17px; }
+  .t5-r em { grid-column: 2; }
+  .t5-r input::placeholder { font-size: 14px; }
+  .ws-count { justify-self: start; }
+  .tf-ws-r { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 16px; }
+  .kk-r { grid-template-columns: minmax(0, 1fr) 22px; gap: 6px 14px; padding: 16px; }
+  .kk-n { grid-column: 1 / -1; }
+  .kk-q { font-size: 18px; }
+  .rc { grid-template-columns: minmax(0, 1fr); }
+  .rb { grid-template-columns: minmax(0, 1fr); }
+  .rb-c { padding: 22px; }
+  .rb-k { font-size: 24px; }
+  .ws-add { flex-wrap: wrap; }
+  .ws-add input { flex-basis: 100%; }
+
+  /* Roster and admin */
+  .invite-f { grid-template-columns: minmax(0, 1fr); }
+  .invite-f .btn { justify-content: center; }
+  .ad-c { grid-template-columns: minmax(0, 1fr) auto 40px; }
+  .ad-c > :nth-child(4) { display: none; }
+}
+
+@media (max-width: 419px) {
+  .tk { grid-template-columns: minmax(0, 1fr); }
+  .tk-c { min-height: 0; }
+  .t5-r { padding: 12px; gap: 10px; }
+  .t5-r input::placeholder { font-size: 13px; }
+}
