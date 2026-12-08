@@ -6,6 +6,10 @@ Neon database. See `docs/setup-auth-and-database.md` for how each piece works.
 
 Owners: **Abdullah** (developer) · **Anna** (Timaci, business decisions and billing).
 
+**How-to:** `docs/launch-guide.md` (click-by-click). **Check:** `npm run prelaunch -- .env.production.local`.
+**Safety net:** a Vercel Production build fails, and publishes nothing, until steps 1, 4 and 5 are set
+(live Clerk keys, webhook secret, database URLs). See `src/lib/prod-env.ts`.
+
 Status values: Not started · Blocked (by another step) · Not chosen · Needs approval.
 
 ## Order
@@ -28,7 +32,7 @@ production keys only for a domain you own and verify with DNS records.
 | 6 | **Vercel plan** | Vercel → Team settings → Billing. Hobby is for personal, non-commercial use, so a paid client portal needs **Pro**. Confirm which team owns the production project and who pays. | Anna (billing) · Abdullah (setup) | Not decided |
 | 7 | **Remove review accounts** | The review accounts (test emails on the Clerk **development** instance, listed privately by Abdullah) and their rows in the staging database (`users`, `clients`, `worksheet_answers`, `coach_growth`, `reassignment_log`, `couples`, `couple_lessons_done`, `couple_reflections`, `couple_agreements`, `couple_checkins`). They don't exist in production, and no staging data is copied there. Remove them only when Anna or Abdullah asks. | Abdullah | In place, kept on request |
 | 8 | **Domain** | Not chosen. When it is: Vercel → Project → Domains → add it; then add the DNS records Clerk lists for the production instance (Clerk Frontend API, Account Portal, email/DKIM). | Anna | Not chosen |
-| 9 | **Merge staging into main** | Open a pull request `staging` → `main` after steps 1–6 are done; production deploys from `main`. | Anna | Needs approval |
+| 9 | **Merge staging into main** | The pull request `staging` → `main` is open; merge it after steps 1–6 are done and `npm run prelaunch` passes. Production deploys from `main`. | Anna | Needs approval (PR open, not merged) |
 
 ## Before the merge (open decisions that affect production content)
 

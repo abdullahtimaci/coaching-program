@@ -30,6 +30,8 @@ Couples Program. Next.js (App Router) + TypeScript.
   The builder only bounds prices; nothing is published or charged.
 - Couples Program (/couples, mobile-first): partners' reflections are read only by their
   author (src/lib/couples-repo.ts, tests/couples.test.ts). Coaches get a read-only preview.
+- Production: Vercel Production builds fail without live Clerk keys, webhook secret and DB URLs
+  (src/lib/prod-env.ts, checked in next.config.ts). Launch steps: docs/launch-guide.md; `npm run prelaunch`.
 
 ## Git
 - Work on the `staging` branch. Commit per screen with a clear message.
