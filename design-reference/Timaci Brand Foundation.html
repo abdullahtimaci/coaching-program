@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timaci — Brand Foundation</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#FF6B12;
+  --tangerine:#FF8A2B;
+  --magenta:#D6246E;
+  --violet:#8E1F8C;
+  --plum:#5A0E55;
+  --ink:#2A1027;
+  --paper:#FFFFFF;
+  --blush:#FBEFEA;
+  --line:#EFE2DC;
+  --muted:#7D6A75;
+  --grad:linear-gradient(120deg,var(--orange) 0%,var(--magenta) 55%,var(--violet) 100%);
+  --display:'Nunito',sans-serif;
+  --body:'DM Sans',sans-serif;
+  --mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:72px 48px 120px}
+.eyebrow{font-family:var(--display);font-weight:800;letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--orange)}
+.eyebrow.p{color:var(--magenta)}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(48px,7vw,96px);line-height:.95;letter-spacing:-.02em;margin:18px 0 22px}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:560px;color:var(--muted);font-size:18px;text-wrap:pretty}
+section{margin-top:112px}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:baseline;border-top:1px solid var(--line);padding-top:24px;margin-bottom:40px}
+.sec-head h2{font-family:var(--display);font-weight:800;font-size:34px;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);max-width:620px;margin-top:8px;text-wrap:pretty}
+.num{font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+/* logos */
+.logos{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.logo-card{background:#fff;border:1px solid var(--line);border-radius:20px;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.logo-card img{width:88%;mix-blend-mode:multiply}
+.logo-card .tag{position:absolute;left:18px;bottom:14px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.lockups{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.lockup{border-radius:20px;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative}
+.lockup .wm{font-family:var(--display);font-weight:800;font-size:56px;letter-spacing:-.01em;line-height:1}
+.lockup .tl{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.32em}
+.lockup .tag{position:absolute;left:18px;bottom:14px;font-family:var(--mono);font-size:12px;opacity:.7}
+.l1{background:var(--plum);color:#fff}
+.l1 .wm b{color:var(--tangerine);font-weight:800}
+.l2{background:var(--grad);color:#fff}
+.l3{background:var(--blush);color:var(--orange)}
+.l3 .wm i{font-style:normal;color:var(--plum)}
+
+/* palette */
+.palette{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;grid-template-rows:260px 150px;gap:16px}
+.sw{border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;position:relative}
+.sw .n{font-family:var(--display);font-weight:800;font-size:20px}
+.sw .h{font-family:var(--mono);font-size:12px;opacity:.85;margin-top:2px}
+.sw .r{position:absolute;top:18px;left:20px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.sw.grad{grid-column:1/-1;grid-row:2;background:var(--grad)}
+.neutrals{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:16px}
+.neutrals .sw{height:120px;color:var(--ink);border:1px solid var(--line)}
+.ratio{margin-top:28px;display:flex;height:14px;border-radius:99px;overflow:hidden}
+.ratio div{height:100%}
+.ratio-legend{display:flex;gap:28px;margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+/* type */
+.type{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:36px}
+.tcard .meta{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:28px}
+.specimen-d{font-family:var(--display);font-weight:900;font-size:120px;line-height:.9;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.specimen-b{font-family:var(--body);font-weight:500;font-size:96px;line-height:.9;letter-spacing:-.03em;color:var(--plum)}
+.chars{margin-top:24px;font-size:20px;color:var(--muted);letter-spacing:.04em;word-break:break-all}
+.scale{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 36px}
+.row{display:grid;grid-template-columns:150px 1fr;align-items:baseline;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:none}
+.row .k{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.t-h1{font-family:var(--display);font-weight:900;font-size:64px;line-height:1;letter-spacing:-.02em}
+.t-h2{font-family:var(--display);font-weight:800;font-size:40px;line-height:1.05;letter-spacing:-.01em}
+.t-h3{font-family:var(--display);font-weight:800;font-size:24px}
+.t-eb{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--orange)}
+.t-body{font-size:17px;max-width:620px;text-wrap:pretty}
+.t-small{font-size:14px;color:var(--muted)}
+
+/* elements */
+.els{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.el{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.el .k{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.btn{font-family:var(--display);font-weight:800;font-size:16px;border:none;border-radius:999px;padding:15px 28px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:var(--grad);color:#fff;box-shadow:0 8px 24px -10px rgba(214,36,110,.6)}
+.btn-s{background:var(--plum);color:#fff}
+.btn-g{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 2px var(--plum)}
+.chip{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.06em;padding:6px 12px;border-radius:99px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.rule{display:flex;align-items:center;gap:14px;width:100%;font-family:var(--display);font-weight:700;letter-spacing:.3em;font-size:12px;color:var(--orange)}
+.rule::before,.rule::after{content:"";flex:1;height:1.5px;background:var(--orange)}
+.rule::after{background:var(--plum)}
+.rule span{background:linear-gradient(90deg,var(--orange),var(--plum));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mini{width:100%;border-radius:16px;background:var(--blush);padding:20px}
+.mini .q{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.2;color:var(--plum)}
+.mini .a{margin-top:10px;font-size:14px;color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:var(--line);width:100%;overflow:hidden}
+.bar i{display:block;height:100%;width:64%;background:var(--grad);border-radius:99px}
+
+.notes{margin-top:112px;background:var(--plum);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1fr 1.4fr;gap:48px}
+.notes h3{font-family:var(--display);font-weight:900;font-size:40px;line-height:1.05}
+.notes h3 span{color:var(--tangerine)}
+.notes ul{list-style:none;display:grid;gap:18px}
+.notes li{display:grid;grid-template-columns:32px 1fr;gap:12px;color:#F3DDEA;text-wrap:pretty}
+.notes li b{color:#fff;font-weight:600}
+.notes li .d{font-family:var(--mono);font-size:12px;color:var(--tangerine);padding-top:3px}
+
+@media (max-width:860px){
+  .wrap{padding:48px 22px 80px}
+  .logos,.type,.els,.notes{grid-template-columns:1fr}
+  .lockups{grid-template-columns:1fr}
+  .palette{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .palette .sw{min-height:140px}
+  .sw.grad{grid-row:auto}
+  .neutrals{grid-template-columns:1fr 1fr}
+  .sec-head{grid-template-columns:1fr;gap:6px}
+  .specimen-d{font-size:80px}.specimen-b{font-size:64px}
+  .notes{padding:32px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Timaci · Brand Foundation · v0.1</div>
+    <h1>Love,<br><span>structured.</span></h1>
+    <p class="lede">The visual system behind Timaci and Timaci Academy, taken from your logos. Every screen, page and course document will be built on it. It's a working draft, so mark anything that feels off.</p>
+  </header>
+
+  <section data-screen-label="01 Logos">
+    <div class="sec-head"><div class="num">01 / Logo</div><div><h2>Two marks, one family</h2><p><b>The mark is the number 8, made from two hearts coming together.</b> It stands for balance, prosperity and karma: two people meeting to build a beautiful union. It's also why the Method has eight steps. <b>timaci</b> is the matchmaking brand. <b>timaci.academy</b> is the training arm for coaches and matchmakers. The plum “.academy” is what sets the two apart.</p></div></div>
+    <div class="logos">
+      <div class="logo-card"><img src="assets/logo-timaci.png" alt="timaci logo"><span class="tag">Primary · timaci</span></div>
+      <div class="logo-card"><img src="assets/logo-timaci-academy.png" alt="timaci.academy logo"><span class="tag">Sub-brand · timaci.academy</span></div>
+    </div>
+    <div class="lockups">
+      <div class="lockup l1"><div class="wm">timaci<b>.academy</b></div><div class="tl">LOVE, STRUCTURED.</div><span class="tag">On plum</span></div>
+      <div class="lockup l2"><div class="wm">timaci</div><div class="tl">LOVE, STRUCTURED.</div><span class="tag">On gradient</span></div>
+      <div class="lockup l3"><div class="wm">timaci<i>.academy</i></div><div class="tl">LOVE, STRUCTURED.</div><span class="tag">On blush</span></div>
+    </div>
+  </section>
+
+  <section data-screen-label="02 Color">
+    <div class="sec-head"><div class="num">02 / Color</div><div><h2>Warm to deep</h2><p>The mark's gradient runs from bright orange to deep plum. Orange carries the energy, plum carries the authority, and magenta joins them. Use the gradient as a highlight, not as a background everywhere.</p></div></div>
+    <div class="palette">
+      <div class="sw" style="background:var(--orange)"><span class="r">Primary</span><div class="n">Timaci Orange</div><div class="h">#FF6B12</div></div>
+      <div class="sw" style="background:var(--magenta)"><span class="r">Accent</span><div class="n">Magenta</div><div class="h">#D6246E</div></div>
+      <div class="sw" style="background:var(--violet)"><span class="r">Accent</span><div class="n">Violet</div><div class="h">#8E1F8C</div></div>
+      <div class="sw" style="background:var(--plum)"><span class="r">Primary</span><div class="n">Academy Plum</div><div class="h">#5A0E55</div></div>
+      <div class="sw grad"><span class="r">Signature</span><div class="n">Structured Gradient</div><div class="h">120° · Orange → Magenta → Violet</div></div>
+    </div>
+    <div class="neutrals">
+      <div class="sw" style="background:var(--paper)"><div class="n">White</div><div class="h">#FFFFFF</div></div>
+      <div class="sw" style="background:var(--blush)"><div class="n">Blush</div><div class="h">#FBEFEA</div></div>
+      <div class="sw" style="background:var(--line)"><div class="n">Line</div><div class="h">#EFE2DC</div></div>
+      <div class="sw" style="background:var(--muted);color:#fff;border:none"><div class="n">Muted</div><div class="h">#7D6A75</div></div>
+      <div class="sw" style="background:var(--ink);color:#fff;border:none"><div class="n">Ink</div><div class="h">#2A1027</div></div>
+    </div>
+    <div class="ratio"><div style="flex:60;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)"></div><div style="flex:20;background:var(--plum)"></div><div style="flex:12;background:var(--orange)"></div><div style="flex:8;background:var(--grad)"></div></div>
+    <div class="ratio-legend"><span>60 White</span><span>20 Plum / Ink</span><span>12 Orange</span><span>8 Gradient</span></div>
+  </section>
+
+  <section data-screen-label="03 Type">
+    <div class="sec-head"><div class="num">03 / Type</div><div><h2>Friendly, firm</h2><p>Nunito matches the soft, rounded strokes of the wordmark. DM Sans keeps longer course content easy to read. Wide-spaced caps echo the tagline.</p></div></div>
+    <div class="type">
+      <div class="tcard"><div class="meta"><span>Display</span><span>Nunito · 800 / 900</span></div><div class="specimen-d">Aa Gg</div><div class="chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div></div>
+      <div class="tcard"><div class="meta"><span>Text</span><span>DM Sans · 400 / 500 / 600</span></div><div class="specimen-b">Aa Gg</div><div class="chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div></div>
+    </div>
+    <div class="scale">
+      <div class="row"><span class="k">Eyebrow · 13 / +30%</span><span class="t-eb">Module 03 · The intake</span></div>
+      <div class="row"><span class="k">H1 · 64 / 900</span><span class="t-h1">Build a matchmaking practice</span></div>
+      <div class="row"><span class="k">H2 · 40 / 800</span><span class="t-h2">Structure is the romance.</span></div>
+      <div class="row"><span class="k">H3 · 24 / 800</span><span class="t-h3">Running your first client intake</span></div>
+      <div class="row"><span class="k">Body · 17 / 400</span><span class="t-body">Great matches come from a clear process, not luck. Here you'll learn the intake framework our matchmakers use to understand what a client says they want, and what they actually need.</span></div>
+      <div class="row"><span class="k">Small · 14 / 400</span><span class="t-small">12 min lesson · Worksheet included</span></div>
+    </div>
+  </section>
+
+  <section data-screen-label="04 Elements">
+    <div class="sec-head"><div class="num">04 / Elements</div><div><h2>Building blocks</h2><p>A first pass at the UI language for the academy, the member portal and the sales pages: pill buttons, soft cards, and the tagline divider used as a recurring motif.</p></div></div>
+    <div class="els">
+      <div class="el"><span class="k">Buttons</span><button class="btn btn-p">Enroll now</button><button class="btn btn-s">Continue lesson</button><button class="btn btn-g">View curriculum</button></div>
+      <div class="el"><span class="k">Tags &amp; progress</span>
+        <div class="chips"><span class="chip" style="background:#FFE6D6;color:#C2480A">Coaching</span><span class="chip" style="background:#FBDCE8;color:var(--magenta)">Matchmaking</span><span class="chip" style="background:#EFDDEE;color:var(--plum)">Certified</span></div>
+        <div style="width:100%;margin-top:8px"><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px"><span>Module 3 of 5</span><span>64%</span></div><div class="bar"><i></i></div></div>
+      </div>
+      <div class="el"><span class="k">Divider motif &amp; card</span><div class="rule"><span>LOVE, STRUCTURED.</span></div><div class="mini"><div class="q">“What does a great Sunday look like for you?”</div><div class="a">Intake question 07 · Lifestyle</div></div></div>
+    </div>
+  </section>
+
+  <div class="notes">
+    <h3>My assumptions.<br><span>Please check these.</span></h3>
+    <ul>
+      <li><span class="d">01</span><span><b>Colors were sampled from the logo image.</b> If you have official hex values or a style guide, send them and I'll swap them in.</span></li>
+      <li><span class="d">02</span><span><b>Nunito stands in for the wordmark typeface.</b> If you know the actual font, I'll use it instead.</span></li>
+      <li><span class="d">03</span><span><b>timaci = the matchmaking brand, timaci.academy = training for coaches and matchmakers.</b> Correct me if the split is different.</span></li>
+      <li><span class="d">04</span><span><b>Next step:</b> once you answer the questions above (what the program includes and which pieces to start with), I'll apply this system to those designs.</span></li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>

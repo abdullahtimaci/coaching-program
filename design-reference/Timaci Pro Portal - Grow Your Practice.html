@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>timaci.pro — Grow Your Practice</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portal/portal.css">
+<link rel="stylesheet" href="portal/grow.css">
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="portal/lessons-data.js"></script>
+<script src="portal/tools-data.js"></script>
+<script src="portal/marketing-data.js"></script>
+<script type="text/babel" src="portal/shell.jsx"></script>
+<script type="text/babel" src="portal/grow-screens.jsx"></script>
+<script type="text/babel">
+function GrowApp() {
+  const [route, setRoute] = React.useState(() => localStorage.getItem('timaci-grow-route') || 'grow');
+  const go = r => { setRoute(r); localStorage.setItem('timaci-grow-route', r); const m = document.querySelector('.main'); if (m) m.scrollTop = 0; };
+  const [a, b] = route.split('/');
+  let screen;
+  if (a === 'playbook' && b && gypLesson(+b)) screen = <GrowLesson n={+b} go={go} key={b} />;
+  else if (a === 'playbook') screen = <Playbook go={go} />;
+  else if (a === 'leads') screen = <Leads go={go} />;
+  else if (a === 'scripts') screen = <Scripts go={go} />;
+  else if (a === 'profile') screen = <ProfileBuilder go={go} />;
+  else screen = <GrowHome go={go} />;
+  return (
+    <div className="app">
+      <Sidebar route={route} go={go} app="grow" />
+      <main className="main" data-screen-label={route}>{screen}</main>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<GrowApp />);
+</script>
+</body>
+</html>
