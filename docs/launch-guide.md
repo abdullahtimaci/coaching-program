@@ -21,9 +21,12 @@ Click-by-click steps to put the portal live. The status of each item lives in
 
 ## Steps
 
-### 1. Domain (Anna)
-Choose the address, e.g. `portal.timaci.pro`. Whoever manages the timaci.pro DNS will
-add records in steps 4 and 6.
+### 1. Domain: `portal.timaci.pro` (chosen)
+DNS for timaci.pro is managed at **Hostinger** (nameservers `nebula/aurora.dns-parking.com`):
+hPanel → Domains → timaci.pro → **DNS / Nameservers**. Steps 4 and 6 add records there.
+The subdomain had no records when chosen, and timaci.pro has no CAA records, so certificates
+from Vercel and Clerk are not restricted. Do not change the existing `timaci.pro` A records:
+they serve the main website.
 
 ### 2. Vercel plan (Anna, billing)
 Vercel → Team Settings → Billing → **Pro**. Hobby is for non-commercial use only.
@@ -43,7 +46,7 @@ Vercel → Team Settings → Billing → **Pro**. Hobby is for non-commercial us
 ### 4. Clerk production instance
 1. Clerk dashboard → the app → instance switcher (top) → **Create production instance**.
    Choose "Clone development instance settings" if offered. Even then, check every item below.
-2. Enter the domain from step 1. Clerk → **Domains** lists DNS records (Frontend API,
+2. Enter `portal.timaci.pro`. Clerk → **Domains** lists DNS records (Frontend API,
    Account Portal, email/DKIM). Add them at the DNS provider and wait until each shows
    **Verified**.
 3. **Configure → Restrictions → Sign-up mode: Restricted** (invite-only).
@@ -58,7 +61,7 @@ Vercel → Team Settings → Billing → **Pro**. Hobby is for non-commercial us
 
 ### 5. Clerk webhook
 Clerk (production) → **Webhooks → Add endpoint**
-- URL: `https://<domain>/api/webhooks/clerk`
+- URL: `https://portal.timaci.pro/api/webhooks/clerk`
 - Events: `user.created`, `user.updated`, `user.deleted`
 - Copy the **Signing Secret** (`whsec_…`).
 
@@ -74,7 +77,7 @@ Clerk (production) → **Webhooks → Add endpoint**
    | `DATABASE_URL` | pooled Neon URL |
    | `DATABASE_URL_UNPOOLED` | direct Neon URL |
 
-2. Project → **Settings → Domains → Add** the domain, and add the DNS record Vercel shows.
+2. Project → **Settings → Domains → Add** `portal.timaci.pro`, and add the CNAME record Vercel shows (name `portal`) in Hostinger. Copy the value from Vercel exactly.
 3. Project → **Settings → Git**: Production Branch is `main`.
 
 ### 7. Run the pre-launch check
@@ -97,7 +100,7 @@ portal's Clients page. Re-run step 7: "No admin yet" turns into PASS.
    and nothing goes live.
 3. After the deploy, run:
    ```
-   npm run prelaunch -- .env.production.local https://<domain>
+   npm run prelaunch -- .env.production.local https://portal.timaci.pro
    ```
    This confirms signed-out visitors go to sign-in and the webhook rejects unsigned calls.
 4. Sign in as the admin with a real email and check: Today loads, Clients is empty,
