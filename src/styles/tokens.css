@@ -1,7 +1,12 @@
 /* Timaci design tokens, from design_handoff_timaci_platform README.md */
 :root {
+  /* Brand orange: large accents, buttons, borders, icons. 2.85:1 on white, so NOT for small text. */
   --orange: #FF6B12;
+  /* Orange for small text: 5.47:1 on white, 4.73:1 on --warm-tint (WCAG AA). */
+  --orange-text: #B84300;
   --tangerine: #FF8A2B;
+  /* Keyboard focus ring: brand orange that reaches 3:1 (5.47:1 on white). Tangerine on black areas. */
+  --focus: #B84300;
   --magenta: #D6246E;
   --violet: #8E1F8C;
   --plum: #5A0E55;
@@ -12,7 +17,7 @@
   --line: #EEE6EC;
   --muted: #7A6875;
   --warm-tint: #FFEBDD;
-  --warm-text: #C2480A;
+  --warm-text: #B84300; /* was #C2480A (4.30:1 on --warm-tint, below AA) */
   --warm-note-bg: #FFF4EC;
   --warm-note-border: #E8C9B4;
   --warm-note-text: #7A3A0F;

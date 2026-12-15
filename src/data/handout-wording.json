@@ -1,0 +1,4 @@
+{
+  "_readme": "Client wording for coach-facing lead-in lines hidden in the Client handout. Key = line ID from docs/handout-wording-needed.md (lesson.section.index), value = the client-facing text. A filled line replaces the hidden one in the handout. lessons.json is never edited.",
+  "lines": {}
+}

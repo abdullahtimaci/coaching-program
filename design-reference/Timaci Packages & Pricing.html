@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timaci — Packages & Pricing Recommendation</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#FF6B12;--magenta:#D6246E;--violet:#8E1F8C;--plum:#5A0E55;--black:#0E0B0D;--ink:#24101F;--soft:#FAF7F9;--line:#EEE6EC;--muted:#7A6875;
+--grad:linear-gradient(120deg,#FF6B12 0%,#D6246E 55%,#8E1F8C 100%);--d:'Nunito',sans-serif;--b:'DM Sans',sans-serif;--m:'DM Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--ink);font-family:var(--b);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.top{background:var(--black);color:#fff;padding:18px 48px;display:flex;align-items:center;gap:14px}
+.top img{height:34px}
+.top b{font-family:var(--d);font-weight:800;font-size:19px}.top b span{color:#FF8A2B}
+.top em{margin-left:auto;font-style:normal;font-family:var(--m);font-size:12px;color:rgba(255,255,255,.55)}
+.gl{height:4px;background:var(--grad)}
+.w{max-width:1160px;margin:0 auto;padding:64px 48px 120px}
+.eb{font-family:var(--d);font-weight:800;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--orange)}
+h1{font-family:var(--d);font-weight:900;font-size:clamp(40px,5.5vw,72px);line-height:1;letter-spacing:-.025em;margin:16px 0 20px;text-wrap:balance}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:var(--d);font-weight:900;font-size:36px;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h3{font-family:var(--d);font-weight:800;font-size:20px;line-height:1.2}
+.lede{font-size:19px;color:var(--muted);max-width:720px;text-wrap:pretty}
+section{margin-top:96px}
+.sh{display:grid;grid-template-columns:120px 1fr;gap:28px;border-top:1px solid var(--line);padding-top:22px;margin-bottom:34px}
+.sh .n{font-family:var(--m);font-size:13px;color:var(--orange)}
+.sh p{color:var(--muted);max-width:720px;margin-top:10px;text-wrap:pretty}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.v{border:1px solid var(--line);border-radius:20px;padding:24px;position:relative;overflow:hidden}
+.v::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.v .k{font-family:var(--d);font-weight:800;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.v .big{font-family:var(--d);font-weight:900;font-size:26px;line-height:1.15;margin:10px 0 8px;color:var(--black)}
+.v p{font-size:14.5px;color:var(--muted);text-wrap:pretty}
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:14.5px}
+th{background:var(--soft);font-family:var(--d);font-weight:800;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:left;padding:14px 18px}
+td{padding:14px 18px;border-top:1px solid var(--line);vertical-align:top}
+td.p{font-family:var(--d);font-weight:800;color:var(--black);white-space:nowrap}
+td .s{display:block;font-size:12.5px;color:var(--muted)}
+tr.you td{background:#FFF6EF}
+.tag{display:inline-block;font-family:var(--d);font-weight:800;font-size:10.5px;letter-spacing:.08em;padding:3px 9px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.t-hi{background:#FFE6D6;color:#B4450C}.t-ok{background:#E8F4EC;color:#24723F}.t-mid{background:#F1E0F0;color:var(--violet)}
+.bar{position:relative;height:64px;margin:30px 0 8px;border-radius:12px;background:var(--soft)}
+.band{position:absolute;top:14px;height:36px;border-radius:9px;display:flex;align-items:center;padding:0 12px;font-size:12px;font-weight:600;white-space:nowrap}
+.mk{position:absolute;top:-6px;bottom:-6px;width:3px;border-radius:3px;background:var(--black)}
+.mk span{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-family:var(--m);font-size:11.5px;white-space:nowrap;color:var(--black)}
+.axis{display:flex;justify-content:space-between;font-family:var(--m);font-size:11.5px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:1px solid var(--line);border-radius:20px;padding:26px}
+.box.dark{background:var(--black);color:#fff;border-color:var(--black)}
+.box.dark p,.box.dark li{color:rgba(255,255,255,.72)}
+.box h3{margin-bottom:8px}
+.box p{color:var(--muted);font-size:15px;text-wrap:pretty}
+.box ul{margin-top:12px;padding-left:18px;color:var(--muted);font-size:15px}
+.box li{margin:4px 0}
+.ladder{display:flex;flex-direction:column;gap:14px}
+.pk{display:grid;grid-template-columns:230px 1fr 210px;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.pk-l{padding:24px;background:var(--soft);display:flex;flex-direction:column;gap:6px}
+.pk-l .st{font-family:var(--m);font-size:11.5px;color:var(--orange)}
+.pk-l h3{font-size:22px}
+.pk-l .ses{font-size:13.5px;color:var(--muted)}
+.pk-l .ls{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px;padding-top:12px}
+.pk-l .ls i{font-style:normal;font-family:var(--m);font-size:11px;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.pk-l .ls i.on{background:var(--black);color:#fff;border-color:var(--black)}
+.pk-m{padding:24px 26px}
+.pk-m .k{font-family:var(--d);font-weight:800;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.pk-m ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:14.5px}
+.pk-m li{padding-left:18px;position:relative}
+.pk-m li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.pk-m .out{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--plum);font-family:var(--d);font-weight:700}
+.pk-r{padding:24px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:10px;justify-content:center}
+.pr{display:flex;flex-direction:column}
+.pr span{font-family:var(--d);font-weight:800;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.pr b{font-family:var(--d);font-weight:900;font-size:24px;color:var(--black);line-height:1.15}
+.pr.ms b{font-size:18px;color:var(--plum)}
+.pr small{font-size:12px;color:var(--muted)}
+.now{font-size:12px;color:var(--muted);padding-top:8px;border-top:1px solid var(--line)}
+.now s{color:var(--muted)}
+.pk.feat{border:1.5px solid var(--black)}
+.pk.feat .pk-l{background:var(--black);color:#fff}
+.pk.feat .pk-l .ses{color:rgba(255,255,255,.6)}
+.pk.feat .pk-l .ls i{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.5)}
+.pk.feat .pk-l .ls i.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.rule-box{display:grid;grid-template-columns:260px 1fr;gap:12px 32px;align-items:start;border:1.5px solid var(--black);border-radius:20px;padding:24px 26px;margin-bottom:22px}
+.rule-box p{color:var(--muted);font-size:15px;text-wrap:pretty}.rule-box p b{color:var(--black)}
+.rule-scale{grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr 1.4fr;gap:6px;margin-top:6px}
+.rule-scale span{border-radius:10px;padding:10px 14px;font-family:var(--d);font-weight:800;font-size:15px}
+.rule-scale em{display:block;font-style:normal;font-family:var(--b);font-weight:500;font-size:12.5px;opacity:.75}
+.rule-scale .ok{background:var(--black);color:#fff}
+.rule-scale .no{background:repeating-linear-gradient(135deg,#FAF7F9 0 8px,#F1E9EF 8px 16px);color:var(--muted)}
+@media (max-width:900px){.rule-box{grid-template-columns:1fr}.rule-scale{grid-template-columns:1fr}}
+.addons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ad{border:1px solid var(--line);border-radius:18px;padding:22px}
+.ad .pr{margin-top:12px}
+.ad p{font-size:14.5px;color:var(--muted);margin-top:6px;text-wrap:pretty}
+.ad .new{font-family:var(--d);font-weight:800;font-size:10.5px;letter-spacing:.18em;color:var(--magenta);text-transform:uppercase}
+ol.fix{list-style:none;counter-reset:f;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ol.fix li{counter-increment:f;border:1px solid var(--line);border-radius:16px;padding:20px 20px 20px 64px;position:relative;font-size:15px;color:var(--muted);text-wrap:pretty}
+ol.fix li::before{content:counter(f);position:absolute;left:20px;top:18px;width:30px;height:30px;border-radius:50%;background:var(--black);color:#fff;display:grid;place-items:center;font-family:var(--d);font-weight:900;font-size:14px}
+ol.fix b{display:block;color:var(--black);font-family:var(--d);font-weight:800;font-size:16.5px;margin-bottom:4px}
+.src{font-size:13.5px;color:var(--muted);columns:2;column-gap:40px}
+.src a{color:var(--plum)}
+.src p{break-inside:avoid;margin-bottom:8px}
+.note{margin-top:22px;font-size:13.5px;color:var(--muted);font-style:italic}
+@media (max-width:900px){.w{padding:40px 22px 80px}.verdict,.two,.addons,ol.fix{grid-template-columns:1fr}.pk{grid-template-columns:1fr}.pk-r{border-left:none;border-top:1px solid var(--line)}.pk-m ul{grid-template-columns:1fr}.sh{grid-template-columns:1fr;gap:6px}.src{columns:1}}
+@media print{.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<div class="top"><img src="assets/mark-white.png" alt=""><b>timaci<span>.academy</span></b><em>Internal · Pricing recommendation · Dec 2026</em></div>
+<div class="gl"></div>
+<div class="w">
+
+<header>
+  <div class="eb">Packages & Pricing Review</div>
+  <h1>Keep the structure.<br><span>Change who sets the price.</span></h1>
+  <p class="lede">Your packages already follow the 20-lesson coach system, and that's the strongest thing about them. The main problem is the price per session: about $1,000, which is top-of-market founder pricing, applied to every licensed coach. Here's what the market charges and the lineup I recommend.</p>
+  <div class="verdict">
+    <div class="v"><div class="k">Coaching tiers</div><div class="big">Too high for new licensed coaches</div><p>At ~$1,000/session you're about 2–4× the typical $150–$500 single-session range. That's fine for Anna as founder, but hard for a new coach to justify.</p></div>
+    <div class="v"><div class="k">VIP Matchmaking</div><div class="big">Priced right, if you name the introductions</div><p>$24,999 sits inside the $15K–$50K range for full-service matchmaking. Say exactly how many curated introductions are included.</p></div>
+    <div class="v"><div class="k">Gaps</div><div class="big">Entry offer too steep at $1,999</div><p>Add a $1,195+ Clarity package as the first paid step. Nothing goes in the $200–$1,000 zone. There's also nothing for couples or after the program ends.</p></div>
+  </div>
+</header>
+
+<section>
+  <div class="sh"><div class="n">01 / Market</div><div><h2>What the market charges</h2><p>US rates collected from published 2026 guides and providers. Prices vary a lot with location, experience and track record. Treat these as ranges, not rules.</p></div></div>
+  <table>
+    <tr><th>Service</th><th>Typical market price</th><th>Timaci today</th><th>Read</th></tr>
+    <tr><td>Single coaching session<span class="s">Relationship / dating coach</span></td><td class="p">$75 – $300<span class="s">experienced: $150 – $500</span></td><td class="p">$200 – $350<span class="s">30-min strategy session</span></td><td>High for 30 min <span class="tag t-hi">HIGH</span></td></tr>
+    <tr><td>3–6 months, one-to-one<span class="s">Weekly or bi-weekly sessions</span></td><td class="p">$3,000 – $10,000</td><td class="p">$7,999 – $13,999<span class="s">8 – 12 sessions</span></td><td>Top of range, with fewer sessions <span class="tag t-hi">HIGH</span></td></tr>
+    <tr><td>Senior / premium full engagement</td><td class="p">$15,000 – $30,000+</td><td class="p">$24,999<span class="s">20 sessions + dates</span></td><td>In range <span class="tag t-ok">OK</span></td></tr>
+    <tr><td>Introductions-only matchmaking<span class="s">e.g. Tawkify, 3 matches</span></td><td class="p">$4,400 – $6,000<span class="s">≈ $1,470 per introduction</span></td><td class="p">—</td><td>Not offered <span class="tag t-mid">GAP</span></td></tr>
+    <tr><td>Boutique local matchmaking<span class="s">4–8 introductions over 6–12 months</span></td><td class="p">$5,000 – $15,000</td><td class="p">—</td><td>Within reach for licensed matchmakers <span class="tag t-mid">GAP</span></td></tr>
+    <tr><td>Executive / national matchmaking</td><td class="p">$15,000 – $50,000</td><td class="p">$24,999</td><td>In range <span class="tag t-ok">OK</span></td></tr>
+  </table>
+
+  <div style="margin-top:44px">
+    <h3>Price per session: Timaci vs. market</h3>
+    <div class="bar">
+      <div class="band" style="left:5%;width:20%;background:#EEE6EC;color:var(--muted)">Typical coach $75–$300</div>
+      <div class="band" style="left:12%;width:38%;top:14px;background:transparent;border:1.5px dashed var(--violet);color:var(--violet);justify-content:flex-end">Experienced $150–$500</div>
+      <div class="mk" style="left:34%"><span>Licensed ~$350/session (inside packages)</span></div>
+      <div class="mk" style="left:87%;background:var(--orange)"><span style="color:var(--orange)">Timaci today ~$1,000</span></div>
+    </div>
+    <div class="axis"><span>$0</span><span>$250</span><span>$500</span><span>$750</span><span>$1,000+</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><div class="n">02 / Model</div><div><h2>One package system, two price levels</h2><p>Keep every package's name, lessons and deliverables the same across the whole network. That's what keeps the Method consistent. Let the price follow the coach's license level, the way law and consulting firms charge differently for partners and associates.</p></div></div>
+  <div class="two">
+    <div class="box"><div class="eb">Level I–II</div><h3 style="margin-top:6px">Timaci Licensed Coach / Matchmaker</h3><p>Coaches like Hannah, who are building a client base. Pricing at the upper-experienced band (~$300–$450/session) is believable and still premium. The certified Method justifies charging more than a generic coach.</p><ul><li>A price range set by Timaci, so no coach undercuts the brand</li><li>Coaches can move up within the range as they log results</li></ul></div>
+    <div class="box dark"><div class="eb" style="color:#FF8A2B">Level III / Founder</div><h3 style="margin-top:6px">Master Coach: Anna Goodwin</h3><p>The method's creator, author and ~20 years of experience. Your current prices (~$1,000/session) fit here, in line with senior private coaching at $15K–$30K+.</p><ul><li>Limited spots, apply-only</li><li>Positions the licensed tiers as the accessible way into Timaci</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><div class="n">03 / Packages</div><div><h2>What goes in each package</h2><p>Every package is built from your Suggested Coach Delivery Flow: one lesson per session, each with a concrete worksheet or deliverable. The black squares show which of the 20 lessons each package covers.</p></div></div>
+  <div class="rule-box"><div><div class="eb">Pricing rule</div><h3 style="margin-top:6px">No offers between $200 and $1,000</h3></div><p>For a new brand, that range is a dead zone: too expensive to be an impulse buy, too cheap to signal premium. Every offer is either an <b>easy yes (under $200)</b> or a <b>committed investment ($1,000+)</b>. Monthly memberships stay under $200/month.</p><div class="rule-scale"><span class="ok">$0–$200<em>Course · Strategy Session</em></span><span class="no">$200–$1,000<em>Dead zone, no offers</em></span><span class="ok">$1,000+<em>Clarity and up</em></span></div></div>
+  <div class="ladder" id="ladder"></div>
+  <p class="note">Recommended prices are a starting point based on the market data above. Test them during your Early Access period.</p>
+</section>
+
+<section>
+  <div class="sh"><div class="n">04 / Add</div><div><h2>Three offers you're missing</h2><p>Each one comes straight from lessons you already have.</p></div></div>
+  <div class="addons">
+    <div class="ad"><div class="new">New · Couples</div><h3 style="margin-top:6px">Couples Alignment</h3><p>6 sessions. Rencya 7 Keys (L7), Exclusivity (L15), Build (L16), Conflict & Repair (L17), Deepening (L18), Stability (L19). Right now every package is for singles.</p><div class="pr"><span>Licensed</span><b>$2,400 – $2,995</b></div><div class="pr ms"><span>Master</span><b>$5,999</b></div></div>
+    <div class="ad"><div class="new">New · Recurring</div><h3 style="margin-top:6px">Timaci Circle</h3><p>A monthly membership after graduation: one Kiskii check-in (DRiT, Top 5 and expectations reviewed, from the Kiskii sheet), a monthly group call and access to the worksheets. This is Lesson 19 in practice.</p><div class="pr"><span>Monthly</span><b>$149 – $199</b></div><small style="color:var(--muted);font-size:12.5px">or $1,490 – $1,990 yearly (2 months free)</small></div>
+    <div class="ad"><div class="new">New · Matchmaking</div><h3 style="margin-top:6px">Introductions Add-on</h3><p>For Foundation or Launch clients who want matchmaking without VIP. 3 vetted introductions, each pre-screened with Kiskii, plus a Post-Date Analysis session (L13) after each date.</p><div class="pr"><span>Per 3 introductions</span><b>$3,500 – $4,500</b></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><div class="n">05 / Fix</div><div><h2>Quick fixes for the current page</h2></div></div>
+  <ol class="fix">
+    <li><b>“All 15 lessons” vs. 20</b>The page says 15; your coach system has 20. Use one number everywhere, or name the course “The 8 Steps” if the Teachable course really is 15 lessons.</li>
+    <li><b>Credit the Strategy Session</b>Count the session fee toward any package booked within 7 days, and make it 45–60 min. Cap it at $200 so it stays an easy first yes.</li>
+    <li><b>Give the starter package a clear deliverable</b>“Draft relationship structure” is vague. Replace it with: “You leave with your DRiT, Natural Gifts and Top 5 Needs.”</li>
+    <li><b>Spell out what VIP includes</b>Explain why the price per session goes up: “Includes 6 curated, Kiskii-screened introductions with feedback after every date.”</li>
+    <li><b>Offer payment plans from $2,500 up</b>For example, “or 3 monthly payments.” In this price range, a lower monthly amount often matters more than the total.</li>
+    <li><b>Show the timeframe</b>8 sessions ≈ 2 months, 12 ≈ 3 months, 20 ≈ 5–6 months. Clients want to know how long it takes.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sh"><div class="n">06 / Sources</div><div><h2>Research sources</h2></div></div>
+  <div class="src">
+    <p><a href="https://timaci.pro/professional/hannah-smith/" target="_blank">Timaci Licensed Professional: Hannah Smith</a> (current packages)</p>
+    <p><a href="https://dannesek.com/insights/dating-coach-cost" target="_blank">Dan Nesek: What Does a Dating Coach Cost? (Oct 2026)</a></p>
+    <p><a href="https://www.murphymatchmaking.com/how-much-do-matchmakers-cost/" target="_blank">Murphy Matchmaking: 2026 Price Breakdown</a></p>
+    <p><a href="https://www.hotly.com/blog/how-much-do-dating-coaches-charge" target="_blank">Hotly: How much do dating coaches charge (2026)</a></p>
+    <p><a href="https://leadsnow.ai/relationship-coach-cost/" target="_blank">Relationship Coach Cost: US Prices 2026</a></p>
+    <p><a href="https://www.ixcoach.com/learn/relationship-coaching-for-women" target="_blank">Relationship Coaching for Women: 2026 Costs</a></p>
+    <p><a href="https://www.intimid.net/blog-post/tawkify-review" target="_blank">Tawkify Review 2026: packages & per-introduction cost</a></p>
+    <p><a href="https://datingbyblaine.com/matchmaker/cost" target="_blank">How Much Does a Matchmaker Cost? 2026</a></p>
+    <p><a href="https://www.musecoaching.com/blogs/how-to-become-a-dating-coach" target="_blank">Muse Coaching: Dating coach hourly rates (137 US coaches)</a></p>
+  </div>
+</section>
+
+</div>
+
+<script>
+const P = [
+  { st:'Start here', name:'Strategy Session', ses:'1 session · 45–60 min', ls:[], inc:['Situation & pattern assessment','Preview of DRiT and Top 5','Recommended package & path','Credited toward any package (7 days)'], out:'You leave knowing your next step.', lic:'$150 – $200', ms:'$200', now:'$200 – $350 · 30 min' },
+  { st:'Self-guided', name:'Timaci™ Course', ses:'On-demand', ls:[], inc:['The Timaci Method video lessons','All 8 client worksheets','The Timaci Method ebook','Upgrade credit toward coaching'], out:'You learn the Method on your own.', lic:'$97 – $197', ms:'Same', now:'$97' },
+  { st:'Step 1 · New', name:'Timaci Clarity', ses:'3 sessions · ~3 weeks', ls:[1,2,3], inc:['L1 Emotional Readiness: Home Chemistry + DRiT','L2 Natural Gifts: identity & value','L3 Top 5 Needs','DRiT sharing script'], out:'Deliverable: your Timaci Profile (DRiT, Gifts, Top 5).', lic:'$1,195 – $1,495', ms:'$2,999', now:'Replaces Accelerator $1,999 / 2 sessions' },
+  { st:'Phase I', name:'Timaci Foundation', ses:'8 sessions · ~2 months', ls:[1,2,3,4,5,6,7,8], inc:['L1–3 Profile: DRiT, Gifts, Top 5','L4 Manifestation vision','L5 Time Frame & Cohabitation','L6 Kiskii question practice','L7 Rencya 7 Keys worksheet','L8 Timaci Believer identity'], out:'Deliverable: a complete, shareable relationship structure.', lic:'$2,800 – $3,600', ms:'$7,999', now:'Timaci Core $7,999' },
+  { st:'Phase I–II', name:'Foundation + Launch', ses:'12 sessions · ~3 months', ls:[1,2,3,4,5,6,7,8,9,10,11,12], feat:true, inc:['Everything in Foundation','L9 Profile & dating setup','L10 Dating App Strategy (2–3 apps, focus rule)','L11 Live Kiskii conversation','L12 First Date Strategy & daily schedule','Profile review & photo direction'], out:'Deliverable: a live profile, an app plan and a first-date system.', lic:'$4,200 – $5,400', ms:'$11,999 – $13,999', now:'Core + Dating Prep $13,999' },
+  { st:'Full Method', name:'Timaci Complete', ses:'20 sessions · ~5–6 months', ls:[...Array(20)].map((_,i)=>i+1), inc:['Everything in Launch','L13 Post-Date Analysis','L14 Multi-Date Progression','L15 Exclusivity & Commitment','L16–18 Build, Repair, Deepen','L19–20 Stability & Timaci Lifestyle'], out:'Coaching only, from first date to a committed relationship.', lic:'$6,800 – $8,500', ms:'$17,999', now:'New: VIP without matchmaking' },
+  { st:'Signature', name:'VIP Matchmaking', ses:'20 sessions + introductions · 12 months', ls:[...Array(20)].map((_,i)=>i+1), inc:['Everything in Complete','6 curated, Kiskii-screened introductions','Feedback session after every date (L13)','Rencya negotiation guidance','Personal maintenance plan (L19)','3 months of Timaci Circle included'], out:'Full-service matchmaking + the complete Method.', lic:'$14,999 – $19,999', ms:'$24,999 – $34,999', now:'VIP $24,999 · introductions not specified' },
+];
+document.getElementById('ladder').innerHTML = P.map(p => `
+  <div class="pk${p.feat?' feat':''}">
+    <div class="pk-l"><div class="st">${p.st}</div><h3>${p.name}</h3><div class="ses">${p.ses}</div>
+      ${p.ls.length?`<div class="ls">${[...Array(20)].map((_,i)=>`<i class="${p.ls.includes(i+1)?'on':''}">${i+1}</i>`).join('')}</div>`:''}</div>
+    <div class="pk-m"><div class="k">What's included</div><ul>${p.inc.map(i=>`<li>${i}</li>`).join('')}</ul><div class="out">${p.out}</div></div>
+    <div class="pk-r"><div class="pr"><span>Licensed</span><b>${p.lic}</b></div><div class="pr ms"><span>Master / Founder</span><b>${p.ms}</b></div><div class="now">Today: ${p.now}</div></div>
+  </div>`).join('');
+</script>
+</body>
+</html>
